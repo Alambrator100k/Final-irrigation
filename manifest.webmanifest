@@ -1,0 +1,11 @@
+{
+  "name": "الفاينل القادم — الري والصرف",
+  "short_name": "فاينل الري",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f4f7f7",
+  "theme_color": "#0e7490",
+  "dir": "rtl",
+  "lang": "ar",
+  "icons": []
+}

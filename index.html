@@ -1,0 +1,1991 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0e7490">
+<meta name="description" content="غرفة حل الفاينل — الري والصرف: كل أسئلة الفاينل محلولة ومشروحة، تصحيح مباشر وتصحيح في الآخر، رسمات ومسائل جداول.">
+<title>الفاينل القادم — الري والصرف | غرفة الحل والتصحيح</title>
+<style>/* ===== Final exam room — Irrigation & Drainage ===== */
+:root{
+  --bg:#f4f7f7; --card:#ffffff; --text:#1e2a2e; --muted:#647379;
+  --primary:#0e7490; --primary-dark:#155e75; --accent:#b45309; --accent-soft:#fef3c7;
+  --border:#dde6e7; --soft:#eef4f5; --success:#047857; --success-soft:#e7f6ef;
+  --danger:#b91c1c; --danger-soft:#fdecec; --warn:#92400e;
+  --shadow:0 2px 10px rgba(15,40,50,.06); --shadow-lg:0 10px 30px rgba(15,40,50,.10);
+  --radius:14px; --radius-sm:10px;
+  --fs:16px; --font:'Segoe UI',Tahoma,system-ui,sans-serif;
+  --maxw:1080px;
+}
+[data-theme="dark"]{
+  --bg:#0e1416; --card:#161e21; --text:#e6edee; --muted:#98a6aa;
+  --primary:#22b8cf; --primary-dark:#67e0f0; --accent:#f59e0b; --accent-soft:#3a2a10;
+  --border:#243134; --soft:#1b2427; --success:#34d399; --success-soft:#10241d;
+  --danger:#f87171; --danger-soft:#2a1414; --warn:#fbbf24;
+  --shadow:0 2px 10px rgba(0,0,0,.4); --shadow-lg:0 10px 30px rgba(0,0,0,.5);
+}
+[data-theme="sepia"]{
+  --bg:#f6efe0; --card:#fffaf0; --text:#3a2f1f; --muted:#7d6b50;
+  --primary:#0f6d84; --primary-dark:#0b5468; --accent:#a35a08; --accent-soft:#f6e6c4;
+  --border:#e3d5ba; --soft:#f3e8d4; --success:#15803d; --success-soft:#e6f2e4;
+  --danger:#a51c1c; --danger-soft:#f7e4e0; --shadow:0 2px 10px rgba(90,70,30,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--font);font-size:var(--fs);background:var(--bg);color:var(--text);
+  line-height:1.8;-webkit-text-size-adjust:100%;
+}
+a{color:var(--primary)}
+svg.ico{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ---------- header ---------- */
+header{
+  position:sticky;top:0;z-index:40;background:var(--card);border-bottom:1px solid var(--border);
+  box-shadow:var(--shadow);
+}
+.hd{max-width:var(--maxw);margin:0 auto;padding:10px 14px;display:flex;align-items:center;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
+.brand .logo{width:38px;height:38px;border-radius:11px;background:linear-gradient(160deg,var(--primary),#0b5566);
+  display:grid;place-items:center;color:#fff;flex:none}
+.brand .logo svg{width:22px;height:22px;stroke:#fff}
+.brand h1{font-size:1.02rem;line-height:1.3;font-weight:800;letter-spacing:-.2px}
+.brand p{font-size:.72rem;color:var(--muted);line-height:1.2;margin-top:1px}
+.icon-btn{
+  width:38px;height:38px;border-radius:10px;border:1px solid var(--border);background:var(--soft);
+  color:var(--text);display:grid;place-items:center;cursor:pointer;flex:none;transition:.15s;
+}
+.icon-btn:hover{border-color:var(--primary);color:var(--primary);background:var(--card)}
+.icon-btn.on{background:var(--primary);color:#fff;border-color:var(--primary)}
+.icon-btn .badge{position:absolute;transform:translate(12px,-12px);background:var(--accent);color:#fff;
+  font-size:.6rem;min-width:15px;height:15px;border-radius:8px;display:grid;place-items:center;padding:0 3px;font-weight:700}
+.lang-btn{font-weight:800;font-size:.78rem;letter-spacing:.3px;width:auto;padding:0 10px}
+
+/* ---------- tabs ---------- */
+nav.tabs{position:sticky;top:59px;z-index:35;background:var(--card);border-bottom:1px solid var(--border)}
+.tabs-in{max-width:var(--maxw);margin:0 auto;display:flex;gap:4px;overflow-x:auto;padding:6px 10px;scrollbar-width:none}
+.tabs-in::-webkit-scrollbar{display:none}
+.tabs-in a{
+  display:flex;align-items:center;gap:6px;padding:7px 12px;border-radius:9px;text-decoration:none;
+  color:var(--muted);font-size:.85rem;font-weight:600;white-space:nowrap;transition:.15s;border:1px solid transparent;
+}
+.tabs-in a svg{width:16px;height:16px}
+.tabs-in a:hover{background:var(--soft);color:var(--primary)}
+.tabs-in a.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+
+/* ---------- layout ---------- */
+main{max-width:var(--maxw);margin:0 auto;padding:18px 14px 90px}
+section.view{display:none;animation:fade .25s ease}
+section.view.show{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.page-head{margin:6px 0 16px}
+.page-head h2{font-size:1.35rem;font-weight:800;letter-spacing:-.3px;display:flex;align-items:center;gap:8px}
+.page-head h2 svg{width:22px;height:22px;color:var(--primary)}
+.page-head p{color:var(--muted);font-size:.9rem;margin-top:4px}
+
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);margin-bottom:14px}
+.card h3{font-size:1rem;font-weight:800;display:flex;align-items:center;gap:7px;margin-bottom:8px}
+.card h3 svg{width:18px;height:18px;color:var(--primary)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.muted{color:var(--muted)}
+.small{font-size:.82rem}
+.tiny{font-size:.75rem}
+.hl{background:var(--accent-soft);padding:0 4px;border-radius:4px;font-weight:700}
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:.72rem;font-weight:700;padding:2px 9px;border-radius:20px;
+  background:var(--soft);color:var(--primary);border:1px solid var(--border)}
+.pill.amber{background:var(--accent-soft);color:var(--warn);border-color:transparent}
+.pill.ok{background:var(--success-soft);color:var(--success)}
+.pill.bad{background:var(--danger-soft);color:var(--danger)}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:9px 16px;border-radius:10px;
+  border:1px solid var(--primary);background:var(--primary);color:#fff;font-family:inherit;font-size:.87rem;
+  font-weight:700;cursor:pointer;transition:.15s;
+}
+.btn:hover{background:var(--primary-dark);border-color:var(--primary-dark)}
+.btn svg{width:16px;height:16px}
+.btn.ghost{background:transparent;color:var(--primary)}
+.btn.ghost:hover{background:var(--soft)}
+.btn.soft{background:var(--soft);color:var(--text);border-color:var(--border)}
+.btn.soft:hover{border-color:var(--primary);color:var(--primary);background:var(--card)}
+.btn.sm{padding:6px 11px;font-size:.8rem;border-radius:9px}
+.btn.danger{background:var(--danger);border-color:var(--danger)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+
+/* ---------- exercise block ---------- */
+.ex-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:space-between;
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;margin-bottom:14px;box-shadow:var(--shadow)}
+.ex-head .t{font-weight:800;font-size:.95rem;display:flex;align-items:center;gap:7px}
+.ex-head .t svg{width:18px;height:18px;color:var(--primary)}
+.modes{display:flex;gap:6px;background:var(--soft);padding:4px;border-radius:11px}
+.modes button{
+  border:none;background:transparent;font-family:inherit;font-size:.8rem;font-weight:700;color:var(--muted);
+  padding:6px 12px;border-radius:8px;cursor:pointer;display:flex;align-items:center;gap:5px;transition:.15s;
+}
+.modes button svg{width:15px;height:15px}
+.modes button.active{background:var(--card);color:var(--primary);box-shadow:var(--shadow)}
+
+.qcard{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:14px 15px;
+  margin-bottom:12px;box-shadow:var(--shadow);position:relative;transition:.2s}
+.qcard.right{border-color:var(--success)}
+.qcard.wrong{border-color:var(--danger)}
+.qtop{display:flex;gap:9px;align-items:flex-start}
+.qnum{
+  flex:none;width:28px;height:28px;border-radius:8px;background:var(--soft);color:var(--primary);
+  display:grid;place-items:center;font-weight:800;font-size:.8rem;margin-top:2px;
+}
+.qtext{font-weight:700;font-size:.95rem;flex:1}
+.qtext .en-line{display:block;font-weight:500;font-size:.82rem;color:var(--muted);margin-top:2px;direction:ltr;text-align:left}
+.qacts{display:flex;gap:5px;flex:none}
+.qacts .mini{width:30px;height:30px;border-radius:8px;border:1px solid var(--border);background:var(--soft);
+  color:var(--primary);display:grid;place-items:center;cursor:pointer;transition:.15s}
+.qacts .mini svg{width:15px;height:15px}
+.qacts .mini:hover{color:var(--primary);border-color:var(--primary)}
+.qacts .mini.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.qacts .mini.on svg{stroke:#fff}
+
+.opts{display:grid;gap:7px;margin-top:11px}
+.opt{
+  display:flex;gap:9px;align-items:flex-start;padding:9px 12px;border:1.5px solid var(--border);
+  border-radius:var(--radius-sm);background:var(--card);cursor:pointer;transition:.13s;font-size:.9rem;text-align:start;
+  width:100%;font-family:inherit;color:inherit;
+}
+.opt:hover{border-color:var(--primary);background:var(--soft)}
+.opt .k{flex:none;width:22px;height:22px;border-radius:6px;background:var(--soft);color:var(--text);border:1px solid var(--border);
+  display:grid;place-items:center;font-size:.74rem;font-weight:800;margin-top:1px}
+.opt .tx{flex:1}
+.opt.sel{border-color:var(--primary);background:var(--soft)}
+.opt.sel .k{background:var(--primary);color:#fff}
+.opt.good{border-color:var(--success);background:var(--success-soft)}
+.opt.good .k{background:var(--success);color:#fff}
+.opt.bad{border-color:var(--danger);background:var(--danger-soft)}
+.opt.bad .k{background:var(--danger);color:#fff}
+.opt.locked{cursor:default}
+.opt.locked:hover{border-color:var(--border);background:var(--card)}
+.opt.good.locked:hover{border-color:var(--success);background:var(--success-soft)}
+.opt.bad.locked:hover{border-color:var(--danger);background:var(--danger-soft)}
+.tf-row{display:flex;gap:8px;margin-top:11px}
+.tf-row .opt{flex:1;justify-content:center;align-items:center;font-weight:700}
+
+.note{
+  margin-top:10px;display:flex;gap:8px;align-items:flex-start;background:var(--accent-soft);
+  border-radius:var(--radius-sm);padding:8px 11px;font-size:.83rem;color:var(--warn);line-height:1.7;
+}
+.note svg{width:15px;height:15px;flex:none;margin-top:4px;stroke:currentColor}
+.explain{
+  margin-top:10px;border:1px dashed var(--border);border-radius:var(--radius-sm);padding:10px 12px;
+  background:var(--soft);font-size:.87rem;
+}
+.explain .lbl{font-weight:800;color:var(--primary);display:flex;align-items:center;gap:6px;margin-bottom:4px;font-size:.82rem}
+.explain .lbl svg{width:15px;height:15px}
+.explain ul{margin:6px 0 0 0;padding-inline-start:18px}
+.explain li{margin-bottom:3px}
+.explain .ans-line{font-weight:800;color:var(--success)}
+.explain .ans-line.bad{color:var(--danger)}
+[hidden]{display:none!important}
+
+.sec-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0 6px}
+.score-box{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:14px;margin-top:14px;
+  box-shadow:var(--shadow);
+}
+.score-box .big{font-size:1.5rem;font-weight:800;color:var(--primary)}
+.score-box ul{margin:8px 0 0;padding-inline-start:18px;font-size:.87rem}
+.score-box li{margin-bottom:3px}
+.bar{height:8px;border-radius:6px;background:var(--soft);overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--primary),#22b8cf);border-radius:6px;transition:width .4s}
+
+/* ---------- tables ---------- */
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:.82rem;min-width:520px;background:var(--card)}
+th,td{border:1px solid var(--border);padding:6px 8px;text-align:center;vertical-align:middle}
+th{background:var(--soft);font-weight:800;font-size:.78rem}
+td.rowh{background:var(--soft);font-weight:700;text-align:start;white-space:nowrap}
+td input{
+  width:100%;min-width:62px;border:1px solid var(--border);border-radius:7px;background:var(--card);
+  color:var(--text);font-family:inherit;font-size:.85rem;padding:5px 6px;text-align:center;
+}
+td input:focus{outline:2px solid var(--primary);outline-offset:-1px;border-color:var(--primary)}
+td input.good{border-color:var(--success);background:var(--success-soft);color:var(--success);font-weight:700}
+td input.bad{border-color:var(--danger);background:var(--danger-soft);color:var(--danger);font-weight:700}
+td.given{color:var(--muted);background:var(--soft)}
+td.total{font-weight:800;background:var(--soft)}
+.cellhint{display:block;font-size:.66rem;color:var(--muted);margin-top:2px}
+
+/* ---------- essays ---------- */
+textarea.answer{
+  width:100%;min-height:120px;border:1.5px solid var(--border);border-radius:var(--radius-sm);background:var(--card);
+  color:var(--text);font-family:inherit;font-size:.9rem;line-height:1.8;padding:10px 12px;resize:vertical;
+}
+textarea.answer:focus{outline:2px solid var(--primary);outline-offset:-1px}
+.sum-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 6px}
+.sum-tabs button{
+  border:1px solid var(--border);background:var(--card);color:var(--muted);font-family:inherit;font-size:.8rem;
+  font-weight:700;padding:6px 12px;border-radius:9px;cursor:pointer;display:flex;align-items:center;gap:5px;
+}
+.sum-tabs button svg{width:14px;height:14px}
+.sum-tabs button.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+.sum-body{background:var(--soft);border-radius:var(--radius-sm);padding:12px;font-size:.88rem}
+.sum-body ul{padding-inline-start:18px;margin-top:6px}
+.sum-body li{margin-bottom:4px}
+.pts{display:grid;gap:5px;margin-top:8px}
+.pt{display:flex;gap:8px;align-items:flex-start;font-size:.85rem;padding:6px 9px;border-radius:8px;background:var(--card);border:1px solid var(--border)}
+.pt.hit{border-color:var(--success);background:var(--success-soft)}
+.pt.miss{border-color:var(--border);opacity:.75}
+.pt .m{flex:none;width:18px;height:18px;border-radius:5px;display:grid;place-items:center;font-size:.7rem;font-weight:800;
+  background:var(--soft);color:var(--muted);margin-top:3px}
+.pt.hit .m{background:var(--success);color:#fff}
+.pt.miss .m{background:var(--danger-soft);color:var(--danger)}
+
+/* ---------- drawings ---------- */
+.draw-wrap{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:720px){.draw-wrap{grid-template-columns:1fr}}
+.canvas-box{position:relative;border:1.5px dashed var(--border);border-radius:var(--radius-sm);overflow:hidden;background:#fff}
+canvas.draw{display:block;width:100%;height:320px;touch-action:none;cursor:crosshair}
+.draw-tools{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.draw-tools button{
+  border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:8px;padding:5px 10px;
+  font-family:inherit;font-size:.78rem;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:5px;
+}
+.draw-tools button svg{width:14px;height:14px}
+.draw-tools button.active{border-color:var(--primary);color:var(--primary);background:var(--soft)}
+.figref{background:#0f2027;border-radius:var(--radius-sm);padding:8px;display:grid;place-items:center}
+.figref svg{max-width:100%;height:auto;display:block}
+.checklist{list-style:none;display:grid;gap:6px;margin-top:8px}
+.checklist li{display:flex;gap:8px;align-items:flex-start;font-size:.85rem;padding:6px 9px;border:1px solid var(--border);border-radius:8px;background:var(--card)}
+.checklist input{margin-top:6px;accent-color:var(--primary);width:16px;height:16px;flex:none}
+.checklist li.done{border-color:var(--success);background:var(--success-soft)}
+
+/* ---------- settings panel ---------- */
+.sheet{position:fixed;inset:0;z-index:60;display:none}
+.sheet.open{display:block}
+.sheet .ov{position:absolute;inset:0;background:rgba(8,20,24,.45);backdrop-filter:blur(2px)}
+.sheet .panel{
+  position:absolute;inset-inline-end:0;top:0;bottom:0;width:min(340px,92vw);background:var(--card);
+  border-inline-start:1px solid var(--border);padding:18px;overflow-y:auto;box-shadow:var(--shadow-lg);
+}
+.sheet .panel h3{font-size:1rem;font-weight:800;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center}
+.sgroup{margin-bottom:18px}
+.sgroup>label{display:block;font-size:.78rem;font-weight:800;color:var(--muted);margin-bottom:7px;letter-spacing:.3px}
+.swatches{display:flex;gap:8px}
+.sw{width:38px;height:38px;border-radius:10px;border:2px solid var(--border);cursor:pointer;display:grid;place-items:center;font-size:.7rem;font-weight:800;color:var(--muted)}
+.sw.active{border-color:var(--primary);color:var(--primary)}
+.sw.light{background:#fff;color:#1e2a2e}
+.sw.dark{background:#161e21;color:#e6edee}
+.sw.sepia{background:#fffaf0;color:#3a2f1f}
+input[type=range]{width:100%;accent-color:var(--primary)}
+select,input[type=text]{
+  width:100%;padding:8px 10px;border:1px solid var(--border);border-radius:9px;background:var(--card);
+  color:var(--text);font-family:inherit;font-size:.87rem;
+}
+.switch-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;font-size:.87rem}
+.toggle{position:relative;width:44px;height:24px;border-radius:20px;background:var(--border);border:none;cursor:pointer;flex:none;transition:.2s}
+.toggle::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.2s}
+.toggle.on{background:var(--primary)}
+.toggle.on::after{transform:translateX(20px)}
+[dir="ltr"] .toggle.on::after{transform:translateX(20px)}
+[dir="rtl"] .toggle.on::after{transform:translateX(-20px)}
+
+/* ---------- misc ---------- */
+.toast{
+  position:fixed;bottom:18px;inset-inline-start:50%;transform:translateX(-50%) translateY(20px);
+  background:var(--text);color:var(--bg);padding:9px 16px;border-radius:20px;font-size:.83rem;font-weight:700;
+  opacity:0;pointer-events:none;transition:.25s;z-index:80;max-width:90vw;text-align:center;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+footer{max-width:var(--maxw);margin:0 auto;padding:0 14px 40px;color:var(--muted);font-size:.76rem;text-align:center}
+.saved-item{border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px 12px;margin-bottom:9px;background:var(--card)}
+.saved-item .q{font-weight:700;font-size:.88rem;margin-bottom:4px}
+.saved-item .a{font-size:.84rem;color:var(--success);font-weight:700}
+.empty{text-align:center;color:var(--muted);padding:30px 10px;font-size:.88rem}
+.search-wrap{display:flex;gap:8px;margin-bottom:12px}
+.search-wrap input{flex:1}
+mark{background:var(--accent-soft);color:inherit;border-radius:3px;padding:0 2px}
+@media print{
+  header,nav.tabs,.qacts,.modes,.btn,.ex-head .modes,footer,.draw-tools{display:none!important}
+  .view{display:block!important}
+  .qcard{break-inside:avoid;box-shadow:none}
+  body{background:#fff}
+}
+@media(max-width:560px){
+  :root{--fs:15px}
+  .brand h1{font-size:.86rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .brand .logo{width:32px;height:32px;border-radius:9px}
+  .brand .logo svg{width:18px;height:18px}
+  .brand p{display:none}
+  #btnPrint{display:none}
+  .hd{gap:6px;padding:8px 10px}
+  table{min-width:0;font-size:.76rem}
+  th,td{padding:5px 5px}
+  td input{min-width:44px;padding:4px 3px;font-size:.78rem}
+  .given-grid{grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:6px}
+  .gk{font-size:.66rem}
+  .gv{font-size:.79rem}
+  .icon-btn{width:34px;height:34px}
+  nav.tabs{top:55px}
+  main{padding:12px 10px 80px}
+  .card{padding:13px}
+  .qcard{padding:12px}
+  .qnum{width:25px;height:25px;font-size:.74rem}
+  .qtext{font-size:.9rem}
+  .opt{font-size:.85rem;padding:8px 10px}
+  .ex-head{padding:10px 12px}
+}
+
+/* given data grid */
+.given-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;margin-top:10px}
+.grow{background:var(--soft);border:1px solid var(--border);border-radius:10px;padding:7px 10px}
+.gk{display:block;font-size:.7rem;font-weight:700;color:var(--muted);letter-spacing:.2px}
+.gv{display:block;font-size:.85rem;font-weight:700;margin-top:1px;line-height:1.6}
+</style>
+</head>
+<body>
+<header>
+  <div class="hd">
+    <div class="brand">
+      <div class="logo"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.7 6.3 9a8 8 0 1 0 11.4 0Z"/></svg></div>
+      <div style="min-width:0">
+        <h1 id="brandTitle">الفاينل القادم — الري والصرف</h1>
+        <p id="brandSub">غرفة حل الأسئلة والتصحيح</p>
+      </div>
+    </div>
+    <button class="icon-btn lang-btn" id="langBtn" title="AR / EN">EN</button>
+    <button class="icon-btn" id="btnSearch" aria-label="بحث"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button>
+    <button class="icon-btn" id="btnSaved" aria-label="المحفوظات"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3-5.8 3 1.1-6.5L2.6 9.8l6.5-.9Z"/></svg></button>
+    <button class="icon-btn" id="btnPrint" aria-label="طباعة"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v8H6z"/></svg></button>
+    <button class="icon-btn" id="btnSettings" aria-label="الإعدادات"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 15H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 10 4.1V4a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0 1.2 2.9H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg></button>
+  </div>
+</header>
+
+<nav class="tabs"><div class="tabs-in" id="navTabs"></div></nav>
+
+<div id="searchWrap" hidden style="max-width:1080px;margin:10px auto 0;padding:0 14px">
+  <div class="search-wrap"><input type="text" id="searchInput" placeholder="اكتب كلمة من السؤال…"></div>
+</div>
+
+<main>
+  <section class="view show" id="view-overview"><div id="ovBody"></div></section>
+
+  <section class="view" id="view-mcq">
+    <div class="page-head"><h2 id="mcqTitle">اختيار من متعدد</h2>
+      <p id="pMcq">الأسئلة 31 – 50 من بنك الفاينل — كل سؤال بشرح الحل وملاحظة تسهّله.</p></div>
+    <div class="ex-head" id="mcqHead"></div>
+    <div id="mcqList"></div>
+    <div id="mcqScore"></div>
+    <div class="sec-actions" id="mcqEndBar" hidden>
+      <button class="btn" id="mcqCheckBtn">صحّح الإجابات</button>
+      <button class="btn soft" id="mcqResetBtn">ابدأ من جديد</button>
+    </div>
+  </section>
+
+  <section class="view" id="view-tf">
+    <div class="page-head"><h2 id="tfTitle">صح / خطأ</h2>
+      <p id="pTf">الأسئلة 15 – 20 — كل جملة بتتصحح مع السبب.</p></div>
+    <div class="ex-head" id="tfHead"></div>
+    <div id="tfList"></div>
+    <div id="tfScore"></div>
+    <div class="sec-actions" id="tfEndBar" hidden>
+      <button class="btn" id="tfCheckBtn">صحّح الإجابات</button>
+      <button class="btn soft" id="tfResetBtn">ابدأ من جديد</button>
+    </div>
+  </section>
+
+  <section class="view" id="view-ess">
+    <div class="page-head"><h2 id="essTitle">المقالي</h2>
+      <p id="pEss">المقالي 1 – 3: اكتب إجابتك وتتصحح على النقط، وشوف الإجابة النموذجية بملخصين — قصير ومطوّل.</p></div>
+    <div class="ex-head" id="essHead"></div>
+    <div id="essList"></div>
+    <div id="essScore"></div>
+    <div class="sec-actions" id="essEndBar" hidden>
+      <button class="btn" id="essCheckBtn">صحّح الإجابات</button>
+      <button class="btn soft" id="essResetBtn">ابدأ من جديد</button>
+    </div>
+  </section>
+
+  <section class="view" id="view-prob">
+    <div class="page-head"><h2 id="probTitle">مسائل الجدول</h2>
+      <p id="pProb">المسألتين اللي جايين في الفاينل: جداول فاضية تملأها، وتتصحح خانة خانة، وبعدين الحل الكامل.</p></div>
+    <div class="ex-head" id="probHead"></div>
+    <div id="probList"></div>
+  </section>
+
+  <section class="view" id="view-draw">
+    <div class="page-head"><h2 id="drawTitle">الرسمات</h2>
+      <p id="drawIntro">ارسم بإيدك على الشاشة، وبعدين قارن بالرسمة الأصلية.</p></div>
+    <div id="drawList"></div>
+  </section>
+
+  <section class="view" id="view-saved">
+    <div class="page-head"><h2 id="savedTitle">الأسئلة المحفوظة</h2>
+      <p id="pSaved">كل سؤال حفظته بالإجابة والملاحظة.</p></div>
+    <div class="sec-actions"><button class="btn soft sm" id="clearSaved">امسح الكل</button></div>
+    <div id="savedList"></div>
+  </section>
+</main>
+
+<footer id="footTxt">غرفة حل الفاينل — الري والصرف · شغالة أوفلاين بعد أول فتح · إجاباتك محفوظة على جهازك</footer>
+
+<div class="sheet" id="sheet">
+  <div class="ov" id="sheetOv"></div>
+  <div class="panel">
+    <h3><span id="sTitle">الإعدادات</span><button class="icon-btn" id="sheetClose" aria-label="قفل"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></h3>
+    <div class="sgroup"><label id="sTheme">المظهر</label>
+      <div class="swatches">
+        <button class="sw light active" data-th="light">نهاري</button>
+        <button class="sw dark" data-th="dark">ليلي</button>
+        <button class="sw sepia" data-th="sepia">ورقي</button>
+      </div>
+    </div>
+    <div class="sgroup"><label><span id="sFont">حجم الخط</span> — <span id="fsVal">16</span></label>
+      <input type="range" id="fsRange" min="14" max="22" step="1" value="16">
+    </div>
+    <div class="sgroup"><label id="sLang">اللغة</label>
+      <button class="btn soft" id="sheetLang" style="width:100%">AR / EN</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>/* ================= بيانات غرفة حل الفاينل — الري والصرف =================
+   المصدر: ملف الفاينل الخاص بأيمن (بنك BATU — أ.د. هاني مهنا ود. أحمد السرجاني)،
+   الجزء الخاص بالري والصرف: اختياري 31–50، صح/خطأ 15–20، المسائل 3 و4، مقالي 1–3.
+   الشرح والملاحظات مراجَعة على محاضرة الري والصرف (السلايدات والملاحظات المصورة).
+*/
+window.MCQ = [
+  {n:31,lesson:1,topic:{ar:'الماء والنبات',en:'Water & plant'},
+   ar:{q:'تقريبًا كام في المية من الماء اللي النبات بيمتصه بيتفقد بالنتح؟',
+     opts:['أقل من 5%','من 25% إلى 35%','من 50% إلى 65%','أكتر من 95%'],ans:3,
+     why:'النتح هو الباب الرئيسي لفقد الماء: أكتر من 95% من الماء الممتص بيخرج بخار من الثغور، وأقل من 5% بس بيفضل في النبات لبناء الخلايا والسكريات. الاختيار (أ) هو النسبة المقلوبة (الباقي مش المفقود)، و25–35% و50–65% أرقام مش موجودة في شرح المادة أصلًا.',
+     note:'أي رقم عن النتح = فوق 95%. الباقي في النبات أقل من 5%.'},
+   en:{q:'Approximately what percentage of the water absorbed by plants is lost through transpiration?',
+     opts:['Less than 5%','25% – 35%','50% – 65%','More than 95%'],ans:3,
+     why:'Transpiration is the main exit for water: over 95% of the absorbed water leaves as vapour through the stomata, and under 5% stays in the plant for building cells and sugars. Option (a) is the inverted number (what stays, not what is lost), and 25–35% and 50–65% appear nowhere in the course.',
+     note:'Any number about transpiration is above 95%. What stays in the plant is under 5%.'}},
+
+  {n:32,lesson:2,topic:{ar:'موارد المياه',en:'Water resources'},
+   ar:{q:'إجمالي إمداد مصر السنوي من الماء العذب التقليدي، وأكبر مصدر فيه؟',
+     opts:['80 مليار م³؛ التحلية','59.25 مليار م³؛ نهر النيل (55.50 مليار م³)','45.0 مليار م³؛ المياه الجوفية العميقة','20.0 مليار م³؛ الأمطار والسيول'],ans:1,
+     why:'الإمداد التقليدي في مصر 59.25 مليار م³/سنة، ونهر النيل لوحده 55.50 مليار م³ (حوالي 93.7% من التقليدي، حصة ثابتة مخزنة خلف السد العالي)، والجوفية العميقة 2.10 مليار (3.5%)، والأمطار والسيول 1.30 مليار (2.2%). التحلية موجودة لكنها من المصادر غير التقليدية ومش أكبر مصدر، والرقم 80 هو الطلب الوطني مش الإمداد.',
+     note:'احفظ الرقمين مع بعض: 59.25 = الإجمالي التقليدي، 55.50 = نصيب النيل. و80 = الطلب.'},
+   en:{q:'What is Egypt\'s total annual conventional fresh water supply, and its largest single source?',
+     opts:['80 BCM; desalination','59.25 BCM; the Nile (55.50 BCM)','45.0 BCM; deep groundwater','20.0 BCM; rain and flash floods'],ans:1,
+     why:'Conventional supply is 59.25 BCM/yr, and the Nile alone is 55.50 BCM (about 93.7% of it, a fixed quota stored behind the High Dam). Deep groundwater is 2.10 BCM (3.5%) and rain and floods 1.30 BCM (2.2%). Desalination is non-conventional, and 80 BCM is the national demand, not the supply.',
+     note:'Learn the pair: 59.25 is the total conventional supply, 55.50 is the Nile share. 80 is demand.'}},
+
+  {n:33,lesson:3,topic:{ar:'نظم الري',en:'Irrigation systems'},
+   ar:{q:'أي نظام ري كفاءة إضافته 70%–85% ويناسب الأراضي الرملية أو المتموجة الجديدة؟',
+     opts:['الري السطحي (أحواض/خطوط)','الري بالرش','الري بالتنقيط','الري تحت السطحي'],ans:1,
+     why:'الرش كفاءته 70–85%، وبيشتغل على الأراضي الرملية والمتموجة لأنك مش محتاج تسوية أرض ولا مجاري سطحية. السطحي أقل (50–65%) ومحتاج أرض مستوية، والتنقيط وتحت السطحي كفاءتهم 85–95% يعني أعلى من الرقم المطلوب في السؤال.',
+     note:'الكفاءات بالترتيب: سطحي 50–65، رش 70–85، تنقيط وتحت سطحي 85–95.'},
+   en:{q:'Which irrigation system has an application efficiency of 70%–85% and suits sandy or undulating new lands?',
+     opts:['Surface irrigation (basin/furrow)','Sprinkler irrigation','Drip irrigation','Subsurface irrigation'],ans:1,
+     why:'Sprinkler runs at 70–85% and works on sandy and undulating land because it needs no land levelling and no surface channels. Surface is lower (50–65%) and needs level land, while drip and subsurface are 85–95%, above the figure the question asks for.',
+     note:'Efficiencies in order: surface 50–65, sprinkler 70–85, drip and subsurface 85–95.'}},
+
+  {n:34,lesson:4,topic:{ar:'شبكة الري',en:'Irrigation network'},
+   ar:{q:'في شبكة ري مضغوطة، مرحلة رأس التحكم (Control Head) بتشمل إيه؟',
+     opts:['طلمبة طاردة مركزية ومدخل الترعة','خطوط رئيسية مدفونة uPVC بس','الفلترة ووحدة التسميد والعدادات والمحابس','النقاطات والرشاشات الصغيرة'],ans:2,
+     why:'رأس التحكم هو محطة المعالجة والقياس: فلاتر (رملية/شبكية)، وحدة تسميد (Fertigation)، عدادات ضغط وتصرف، ومحابس — وكل ده قبل ما الماء يدخل الخط الرئيسي. الطلمبة دي وحدة الضخ (مرحلة قبلها)، والخطوط الرئيسية مرحلة بعدها، والنقاطات والرشاشات هي أجهزة الإضافة في آخر الشبكة.',
+     note:'الترتيب: ضخ ← رأس تحكم (فلترة+تسميد+عدادات) ← رئيسية ← فرعية ← إضافة.'},
+   en:{q:'In a pressurized irrigation network, what does the control head stage include?',
+     opts:['A centrifugal pump and the canal intake','Buried uPVC mainlines only','Filtration, a fertigation unit, meters and valves','Drippers and small sprinklers'],ans:2,
+     why:'The control head is the treatment and measurement station: filters (sand or screen), a fertigation unit, pressure and flow meters, and valves, all before the water enters the mainline. The pump is the pumping unit (an earlier stage), the mainlines come after, and drippers and sprinklers are the application devices at the far end.',
+     note:'Order: pump, then control head (filters, fertigation, meters), then mainlines, sub-mains, application.'}},
+
+  {n:35,lesson:5,topic:{ar:'السعة الحقلية',en:'Soil field capacity'},
+   ar:{q:'الرطوبة اللي التربة بتحتفظ بيها بقوى الشعرية ضد الجاذبية عند حوالي −0.33 بار اسمها؟',
+     opts:['التشبع (Saturation)','السعة الحقلية (Field Capacity)','نقطة الذبول الدائم (PWP)','الماء الميسر الكلي (TAW)'],ans:1,
+     why:'السعة الحقلية هي الماء اللي بيفضل في التربة بعد ما الماء الحر يتصرف بالجاذبية، عند شد حوالي −0.33 بار (بعد 24–48 ساعة من الري أو المطر). التشبع عند شد صفر وكل المسام مليانة، وPWP عند −15 بار (الشد اللي الجذور مش قادرة تسحب بعده)، وTAW هو الفرق بين FC وPWP مضروب في عمق الجذور، مش نقطة شد واحدة.',
+     note:'الأرقام الثلاثة: تشبع 0، سعة حقلية −0.33، ذبول −15 بار.'},
+   en:{q:'Soil moisture held by capillary forces against gravity at about −0.33 bar is called:',
+     opts:['Saturation','Field Capacity','Permanent Wilting Point (PWP)','Total Available Water (TAW)'],ans:1,
+     why:'Field capacity is the water left after free water drains by gravity, at about −0.33 bar (24–48 hours after irrigation or rain). Saturation is at zero tension with every pore full, PWP is at −15 bar (the tension roots cannot pull against), and TAW is the difference between FC and PWP times root depth, not a single tension point.',
+     note:'Three numbers: saturation 0, field capacity −0.33, wilting point −15 bar.'}},
+
+  {n:36,lesson:6,topic:{ar:'سعة المعدات',en:'Machinery capacity'},
+   ar:{q:'قانون السعة الحقلية النظرية TFC بالفدان/ساعة؟',
+     opts:['TFC = (W × S) ÷ 10','TFC = (W × S) ÷ 4.2','TFC = A ÷ T','TFC = (AFC ÷ Ef) × 100'],ans:1,
+     why:'TFC بالفدان/ساعة = العرض بالمتر × السرعة بالكيلومتر/ساعة ÷ 4.2، لأن 4.2 هو معامل تحويل الفدان. القسمة على 10 هي تحويل الهكتار مش الفدان، وA÷T هي السعة الفعلية AFC، والاختيار الأخير معادلة الكفاءة مقلوبة.',
+     note:'فدان = ÷4.2، هكتار = ÷10. السؤال بيقول «بالفدان» يبقى 4.2.'},
+   en:{q:'Which formula gives the theoretical field capacity (TFC) in feddan per hour?',
+     opts:['TFC = (W × S) ÷ 10','TFC = (W × S) ÷ 4.2','TFC = A ÷ T','TFC = (AFC ÷ Ef) × 100'],ans:1,
+     why:'TFC in fed/hr = working width in metres × speed in km/h ÷ 4.2, because 4.2 converts to feddans. Dividing by 10 converts to hectares, A ÷ T is the actual field capacity, and the last option is the efficiency equation turned around.',
+     note:'Feddan uses 4.2, hectare uses 10. The question says feddan, so 4.2.'}},
+
+  {n:37,lesson:7,topic:{ar:'الاحتياج المائي',en:'Crop water requirement'},
+   ar:{q:'المعادلة الأم لاحتياج المحصول ETc هي؟',
+     opts:['ETc = ETo − Kc','ETc = ETo ÷ Kc','ETc = ETo × Kc','ETc = ETo + المطر'],ans:2,
+     why:'بنضرب طلب الجو (ETo) في معامل المحصول (Kc) عشان نطلع احتياج المحصول الفعلي. الطرح مالوش معنى فيزيائي هنا لأن Kc معامل ضرب، والقسمة بتقلل الرقم لما Kc أكبر من 1 وده عكس اللي بيحصل في التزهير، والمطر بيتخصم بعد كده في ميزان المياه (IR = ETc − rain) مش بيتجمع على ETc.',
+     note:'Kc دايمًا بالضرب. المطر بيظهر في قانون IR بس.'},
+   en:{q:'The master equation for crop evapotranspiration (ETc) is:',
+     opts:['ETc = ETo − Kc','ETc = ETo ÷ Kc','ETc = ETo × Kc','ETc = ETo + rainfall'],ans:2,
+     why:'You multiply the atmospheric demand (ETo) by the crop coefficient (Kc) to get the crop requirement. Subtraction has no physical meaning here because Kc is a multiplier, division would shrink the value when Kc is above 1 (the opposite of what happens at flowering), and rain is subtracted later in the water balance (IR = ETc − rain), not added to ETc.',
+     note:'Kc is always multiplied. Rainfall only appears in the IR equation.'}},
+
+  {n:38,lesson:11,topic:{ar:'الاحتياج المائي',en:'Crop water requirement'},
+   ar:{q:'أي وصف صح للبخر-نتح المرجعي ETo؟',
+     opts:['بيتغير حسب طور نمو المحصول','ثابت للمنطقة بحسب الشهر (مبني على المناخ)','بيساوي المطر الفعال في منطقة الجذور','بيتقاس بالمتر المكعب للفدان'],ans:1,
+     why:'ETo بيعبّر عن طلب الجو، وبيتحسب من بيانات المناخ (حرارة، رطوبة، رياح، إشعاع)، ففي نفس المنطقة والشهر بيبقى رقم واحد لكل المحاصيل وبيتغير من شهر لشهر. اللي بيتغير بالطور هو Kc مش ETo، والمطر الفعال بند منفصل في ميزان المياه، ووحدة ETo هي مم/يوم مش م³/فدان.',
+     note:'ETo = الجو (لكل المحاصيل في الشهر)، Kc = النبات (لكل محصول في الطور).'},
+   en:{q:'Which statement correctly describes reference evapotranspiration (ETo)?',
+     opts:['It changes with the crop growth stage','It is fixed for the area by month (climate-based)','It equals the effective rainfall in the root zone','It is measured in cubic metres per feddan'],ans:1,
+     why:'ETo expresses the atmospheric demand and is computed from climate data (temperature, humidity, wind, radiation), so for one area and one month it is a single number for every crop, changing from month to month. Kc is what changes with the growth stage, effective rainfall is a separate water-balance term, and the unit of ETo is mm/day, not m³/fed.',
+     note:'ETo is the weather (same for every crop in that month); Kc is the plant (per crop, per stage).'}},
+
+  {n:39,lesson:12,topic:{ar:'ميزان المياه',en:'Water balance'},
+   ar:{q:'لو ETc الشهري 115.62 مم والمطر الفعال 24 مم، احتياج الري الصافي؟',
+     opts:['139.62 مم','91.62 مم','4.82 مم','صفر (فايض)'],ans:1,
+     why:'IR = ETc − المطر = 115.62 − 24 = 91.62 مم عجز لازم تتعوّض بالري. 139.62 ده جمع بدل طرح، و4.82 ناتج قسمة أو طرح غلط، والصفر بيحصل لما المطر يزيد على ETc وده مش الحالة هنا.',
+     note:'IR = ETc − المطر. لو الناتج سالب اكتب صفر (فايض).'},
+   en:{q:'If monthly ETc is 115.62 mm and effective rainfall is 24 mm, what is the net irrigation requirement?',
+     opts:['139.62 mm','91.62 mm','4.82 mm','Zero (surplus)'],ans:1,
+     why:'IR = ETc − rainfall = 115.62 − 24 = 91.62 mm of deficit that irrigation must cover. 139.62 is an addition instead of a subtraction, 4.82 comes from dividing or subtracting the wrong way, and zero only happens when rainfall exceeds ETc, which is not this case.',
+     note:'IR = ETc − rainfall. If the result is negative, write zero (surplus).'}},
+
+  {n:40,lesson:12,topic:{ar:'ميزان المياه',en:'Water balance'},
+   ar:{q:'الهكتار بيساوي كام متر مربع؟',
+     opts:['1,000 م²','4,200 م²','10,000 م²','100,000 م²'],ans:2,
+     why:'الهكتار = 10,000 م² (مربع 100 × 100 م)، والفدان = 4,200 م². 1,000 م² = 0.1 هكتار بس، و100,000 م² = 10 هكتار. الخلط بين الهكتار والفدان هو أكتر غلطة بتضاعف الأرقام في مسائل الحجم.',
+     note:'هكتار 10,000 · فدان 4,200. قبل أي ضرب في المساحة اتأكد الوحدة.'},
+   en:{q:'One hectare equals how many square metres?',
+     opts:['1,000 m²','4,200 m²','10,000 m²','100,000 m²'],ans:2,
+     why:'A hectare is 10,000 m² (a 100 × 100 m square) and a feddan is 4,200 m². 1,000 m² is only 0.1 ha and 100,000 m² is 10 ha. Mixing hectare with feddan is the mistake that doubles the volume answers.',
+     note:'Hectare 10,000; feddan 4,200. Check the unit before multiplying by area.'}},
+
+  {n:41,lesson:1,topic:{ar:'الماء والنبات',en:'Water & plant'},
+   ar:{q:'أي وظيفة من وظائف الماء في النبات هي المسؤولة عن حفظ الساق في وضع الانتصاب؟',
+     opts:['الإنبات','ضغط الامتلاء (Turgor Pressure)','تنظيم الحرارة','البناء الضوئي'],ans:1,
+     why:'ضغط الامتلاء بيملأ الفجوات العصارية للخلايا فيولّد ضغط هيدروليكي داخلي بيحافظ على انتصاب الساق وتمدد الأوراق واختراق الجذور للتربة، وعند نقصه النبات بيذبل. الإنبات وتحريك العناصر وظايف كيميائية، وتنظيم الحرارة والبناء الضوئي وظايف تانية للماء لكن مش هي اللي بتحفظ الانتصاب.',
+     note:'أي كلمة «واقف / منتصب / ذابل» في السؤال = ضغط الامتلاء.'},
+   en:{q:'Which function of water in the plant keeps the stem upright?',
+     opts:['Germination','Turgor pressure','Temperature regulation','Photosynthesis'],ans:1,
+     why:'Turgor pressure fills the cell vacuoles and creates an internal hydraulic pressure that keeps the stem upright, the leaves expanded and the roots pushing through soil; when it drops the plant wilts. Germination and nutrient transport are chemical roles, and temperature regulation and photosynthesis are other water functions, but neither holds the stem up.',
+     note:'Any question about upright, standing or wilting means turgor pressure.'}},
+
+  {n:42,lesson:2,topic:{ar:'موارد المياه',en:'Water resources'},
+   ar:{q:'نصيب الفرد السنوي من الماء في مصر حوالي كام متر مكعب؟',
+     opts:['1,500 م³/سنة','1,000 م³/سنة','500 م³/سنة','250 م³/سنة'],ans:2,
+     why:'نصيب الفرد في مصر حوالي 500 م³/سنة، وده أقل من خط الفقر المائي العالمي اللي هو 1,000 م³/سنة. الرقم 1,000 هو الخط نفسه مش نصيبنا، والـ1,500 فوق الخط أصلًا، و250 أقل من الواقع.',
+     note:'500 = نصيب الفرد · 1,000 = خط الفقر المائي. متلخبطش بينهم.'},
+   en:{q:'Egypt\'s annual per-capita share of water is about how many cubic metres?',
+     opts:['1,500 m³/yr','1,000 m³/yr','500 m³/yr','250 m³/yr'],ans:2,
+     why:'The per-capita share is about 500 m³/yr, below the global water-poverty line of 1,000 m³/yr. The 1,000 figure is the line itself, 1,500 is above the line, and 250 is below reality.',
+     note:'500 is the per-capita share, 1,000 is the water-poverty line. Keep them apart.'}},
+
+  {n:43,lesson:3,topic:{ar:'نظم الري',en:'Irrigation systems'},
+   ar:{q:'أي زوج من نظم الري كفاءة إضافته 85%–95%؟',
+     opts:['السطحي والرش','التنقيط وتحت السطحي','الخطوط والأحواض','المحوري والسطحي'],ans:1,
+     why:'التنقيط وتحت السطحي كفاءتهم 85–95% لأن الماء بيوصل لمنطقة الجذور مباشرة بفقد قليل. السطحي (أحواض/خطوط/محوري) 50–65%، والرش 70–85%. الاختيارات التانية كلها فيها نظام سطحي أو رش فمستحيل توصل للرقم.',
+     note:'لو شفت «سطحي» في الاختيار استبعده فورًا لما السؤال عن أعلى كفاءة.'},
+   en:{q:'Which pair of irrigation systems has an application efficiency of 85%–95%?',
+     opts:['Surface and sprinkler','Drip and subsurface','Furrow and basin','Centre-pivot and surface'],ans:1,
+     why:'Drip and subsurface reach 85–95% because water goes straight to the root zone with little loss. Surface (basin, furrow, pivot) is 50–65% and sprinkler 70–85%, so every other option contains a surface or sprinkler system and cannot reach that figure.',
+     note:'If a choice contains "surface" and the question asks for the highest efficiency, eliminate it at once.'}},
+
+  {n:44,lesson:4,topic:{ar:'شبكة الري',en:'Irrigation network'},
+   ar:{q:'المرحلة اللي بتنقل الماء من رأس التحكم للبلوكات هي؟',
+     opts:['وحدة الضخ','رأس التحكم','الخطوط الرئيسية (Mainlines)','أجهزة الإضافة'],ans:2,
+     why:'الخطوط الرئيسية مواسير uPVC أو HDPE مدفونة بتنقل التصرف الكبير بضغط من رأس التحكم لحد البلوكات، وبعدها الخطوط الفرعية بتوزّع جوه البلوك على خطوط الخدمة اللي شايلة النقاطات. وحدة الضخ بترفع الماء من المصدر، ورأس التحكم بيعالج ويقيس، وأجهزة الإضافة آخر مرحلة.',
+     note:'رئيسي = بلوكات · فرعي = خطوط خدمة جوه البلوك.'},
+   en:{q:'Which stage carries water from the control head to the blocks?',
+     opts:['Pumping unit','Control head','Mainlines','Application devices'],ans:2,
+     why:'The mainlines are buried uPVC or HDPE pipes that carry the large flow under pressure from the control head to the blocks; sub-mains then distribute inside the block to the service lines holding the drippers. The pump lifts water from the source, the control head treats and measures, and application devices are the last stage.',
+     note:'Mainlines feed blocks; sub-mains feed the service lines inside a block.'}},
+
+  {n:45,lesson:5,topic:{ar:'السعة الحقلية',en:'Soil field capacity'},
+   ar:{q:'شد التربة عند نقطة الذبول الدائم PWP بيساوي كام؟',
+     opts:['0 بار','−0.33 بار','−5 بار','−15 بار'],ans:3,
+     why:'عند PWP الشد بيوصل −15 بار، وهي أقصى قوة الجذور مش قادرة تسحب بعدها الماء فالنبات بيذبل ومش بيرجع حتى لو رويت. الصفر هو التشبع، و−0.33 هي السعة الحقلية، و−5 رقم مش موجود في السلم.',
+     note:'0 تشبع ← −0.33 سعة حقلية ← −15 ذبول. الترتيب تصاعدي في الشد.'},
+   en:{q:'Soil tension at the permanent wilting point (PWP) equals:',
+     opts:['0 bar','−0.33 bar','−5 bar','−15 bar'],ans:3,
+     why:'At PWP the tension reaches −15 bar, the limit beyond which roots cannot pull water, so the plant wilts and does not recover even if watered. Zero is saturation, −0.33 is field capacity, and −5 does not appear on the scale.',
+     note:'0 saturation, −0.33 field capacity, −15 wilting. Tension rises along that order.'}},
+
+  {n:46,lesson:6,topic:{ar:'سعة المعدات',en:'Machinery capacity'},
+   ar:{q:'لو TFC = 3.00 فدان/ساعة وAFC = 2.40 فدان/ساعة، تكون الكفاءة الحقلية Ef؟',
+     opts:['65%','75%','80%','125%'],ans:2,
+     why:'Ef = (AFC ÷ TFC) × 100 = (2.40 ÷ 3.00) × 100 = 80%. الكفاءة دايمًا أقل من 100% لأن الفعلي أقل من النظري بسبب الوقت الضائع في اللف والدوران والتعبئة؛ الـ125% ناتج قلب الكسر (3.00 ÷ 2.40).',
+     note:'الفعلي فوق النظري في الكسر، والناتج لازم يطلع أقل من 100%.'},
+   en:{q:'If TFC = 3.00 fed/hr and AFC = 2.40 fed/hr, the field efficiency Ef is:',
+     opts:['65%','75%','80%','125%'],ans:2,
+     why:'Ef = (AFC ÷ TFC) × 100 = (2.40 ÷ 3.00) × 100 = 80%. Efficiency is always below 100% because actual capacity is lower than theoretical, owing to turning and loading time; 125% comes from inverting the fraction (3.00 ÷ 2.40).',
+     note:'Actual goes on top, theoretical below, and the answer must come out under 100%.'}},
+
+  {n:47,lesson:11,topic:{ar:'الاحتياج المائي',en:'Crop water requirement'},
+   ar:{q:'إيه سبب تغيّر معامل المحصول Kc خلال الموسم؟',
+     opts:['سرعة الرياح','مساحة الورق وعمق الجذور وطور النمو','كثافة التربة','مساحة المشروع'],ans:1,
+     why:'Kc بيعدّل ETo على خصائص النبات في مرحلته: مساحة الورق (Leaf area) وعمق الجذور (Root depth) وطور النمو (Growth stage). في التأسيس الورق قليل فـKc صغير (0.3–0.5)، وفي منتصف الموسم الورق كامل فـKc بيوصل 1.05–1.15، وفي النضج بيقل تاني. الرياح والتربة من عوامل حساب ETo مش Kc، ومساحة المشروع مالهاش علاقة.',
+     note:'Kc من النبات (ورق + جذور + طور)، ETo من الجو (حرارة + رطوبة + رياح + إشعاع).'},
+   en:{q:'Why does the crop coefficient Kc change through the season?',
+     opts:['Wind speed','Leaf area, root depth and growth stage','Soil bulk density','Project area'],ans:1,
+     why:'Kc adjusts ETo for the plant at its current stage: leaf area, root depth and growth stage. At establishment the canopy is small so Kc is low (0.3–0.5), at mid-season the canopy is full so Kc reaches 1.05–1.15, and at ripening it drops again. Wind and soil belong to the ETo calculation, not Kc, and project area plays no part.',
+     note:'Kc comes from the plant (leaves, roots, stage); ETo comes from the weather.'}},
+
+  {n:48,lesson:11,topic:{ar:'الاحتياج المائي',en:'Crop water requirement'},
+   ar:{q:'أعلى قيمة لمعامل المحصول Kc بتكون في أي طور؟',
+     opts:['التأسيس','النمو الخضري','التزهير (منتصف الموسم)','النضج'],ans:2,
+     why:'Kc بيوصل قمته في منتصف الموسم/التزهير (حوالي 1.05–1.15) لأن الورق كامل والتغطية أكبر والاحتياج أعلى. في التأسيس صغير (0.3–0.5)، وفي النمو الخضري في النص، وفي النضج بينزل (0.4–0.6) لأن النبات بيجهّز المحصول ويجف.',
+     note:'منحنى Kc: بيطلع من التأسيس، قمة عند التزهير، وينزل في النضج.'},
+   en:{q:'At which growth stage is the crop coefficient Kc highest?',
+     opts:['Establishment','Vegetative growth','Flowering (mid-season)','Ripening'],ans:2,
+     why:'Kc peaks at mid-season, around flowering (about 1.05–1.15), because the canopy is full, ground cover is greatest and demand is highest. It is low at establishment (0.3–0.5), in between during vegetative growth, and falls at ripening (0.4–0.6) as the crop matures and dries.',
+     note:'The Kc curve climbs from establishment, peaks at flowering, and drops at ripening.'}},
+
+  {n:49,lesson:12,topic:{ar:'ميزان المياه',en:'Water balance'},
+   ar:{q:'لو ETc = 46.55 مم والمطر الفعال 69 مم، يبقى احتياج الري الصافي IR؟',
+     opts:['115.55 مم','22.45 مم','46.55 مم','صفر (فايض)'],ans:3,
+     why:'IR = ETc − المطر = 46.55 − 69 = −22.45 مم، والناتج السالب معناه فايض مطر مش عجز، فاحتياج الري بيتكتب صفر لأن مفيش مياه ناقصة نضخها. 22.45 هو الفرق بس من غير ما تحوّله لصفر، و115.55 جمع بدل طرح.',
+     note:'قانون واحد: IR = ETc − المطر. سالب؟ اكتب 0 واكتب «فايض».'},
+   en:{q:'If ETc = 46.55 mm and effective rainfall is 69 mm, the net irrigation requirement is:',
+     opts:['115.55 mm','22.45 mm','46.55 mm','Zero (surplus)'],ans:3,
+     why:'IR = ETc − rainfall = 46.55 − 69 = −22.45 mm, and a negative result means a rainfall surplus, not a deficit, so IR is written as zero because there is nothing to pump. 22.45 is the difference before clamping to zero, and 115.55 adds instead of subtracting.',
+     note:'One rule: IR = ETc − rainfall. Negative means write 0 and say surplus.'}},
+
+  {n:50,lesson:12,topic:{ar:'ميزان المياه',en:'Water balance'},
+   ar:{q:'للتحويل من المليمتر للمتر بنعمل إيه؟',
+     opts:['نضرب في 1,000','نقسم على 1,000','نضرب في 4.2','نقسم على 10,000'],ans:1,
+     why:'1 متر = 1,000 مم، فالتحويل من مم لمتر قسمة على 1,000 (306.245 مم = 0.306245 م). الضرب في 1,000 بيرجعك من المتر للمم، و4.2 معامل الفدان، و10,000 مساحة الهكتار بالمتر المربع.',
+     note:'مم ← متر: اقسم على 1,000. وبعدها اضرب في المساحة بالمتر المربع تطلع م³.'},
+   en:{q:'To convert millimetres to metres you:',
+     opts:['Multiply by 1,000','Divide by 1,000','Multiply by 4.2','Divide by 10,000'],ans:1,
+     why:'One metre is 1,000 mm, so mm to m is a division by 1,000 (306.245 mm = 0.306245 m). Multiplying by 1,000 goes the other way, 4.2 is the feddan factor, and 10,000 is the hectare in square metres.',
+     note:'mm to m: divide by 1,000, then multiply by the area in m² to get m³.'}}
+];
+
+window.TF = [
+  {n:15,lesson:2,ans:true,topic:{ar:'موارد المياه',en:'Water resources'},
+   ar:{q:'في مصر نهر النيل بيدي حصة ثابتة 55.50 مليار م³ سنويًا مخزنة خلف السد العالي.',
+     why:'صح. حصة مصر من النيل 55.50 مليار م³ سنويًا وهي ثابتة بموجب الاتفاقيات، والسد العالي هو الخزان الرئيسي اللي بينظّمها وبيحمي مصر من الفيضان المنخفض والعالي.',
+     note:'55.50 ثابتة كل سنة — أي رقم تاني في الاختيار يبقى غلط.'},
+   en:{q:'In Egypt the Nile provides a fixed quota of 55.50 BCM per year, stored behind the High Dam.',
+     why:'True. Egypt\'s Nile quota is 55.50 BCM/yr, fixed by agreements, and the High Dam is the main reservoir that regulates it and protects the country from both low and high floods.',
+     note:'55.50 is fixed every year, so any other figure is wrong.'}},
+
+  {n:16,lesson:3,ans:false,topic:{ar:'نظم الري',en:'Irrigation systems'},
+   ar:{q:'الري السطحي (أحواض/خطوط) بيكفاءة إضافة أعلى من التنقيط.',
+     why:'خطأ. السطحي كفاءته أقل (حوالي 50–65%) بسبب الجريان والتسرب العميق والبخر، والتنقيط 85–95% لأنه بيوصل الماء مباشرة لمنطقة الجذور. القاعدة: كل ما الماء يقرب من الجذر الكفاءة تزيد.',
+     note:'سطحي < رش < تنقيط ≈ تحت سطحي. أي جملة تقول العكس تبقى خطأ.'},
+   en:{q:'Surface irrigation (basin/furrow) has a higher application efficiency than drip.',
+     why:'False. Surface runs at about 50–65% because of runoff, deep percolation and evaporation, while drip is 85–95% since it delivers water straight to the root zone. The closer the water gets to the root, the higher the efficiency.',
+     note:'Surface < sprinkler < drip ≈ subsurface. Any statement reversing this is false.'}},
+
+  {n:17,lesson:3,ans:true,topic:{ar:'نظم الري',en:'Irrigation systems'},
+   ar:{q:'الري تحت السطحي بيدفن النقاطات تحت الأرض، وده بيكاد يلغي البخر من السطح.',
+     why:'صح. النقاطات مدفونة تحت سطح التربة فالماء بيروح لمنطقة الجذور مباشرة، والبخر من السطح بيبقى ضئيل جدًا، وده اللي بيخلي الكفاءة 85–95% ومناسب للمناطق الحارة عالية البخر.',
+     note:'«مدفون» = بخر شبه معدوم = كفاءة 85–95%.'},
+   en:{q:'Subsurface irrigation buries the emitters, which almost eliminates surface evaporation.',
+     why:'True. The emitters sit below the soil surface so water goes straight to the root zone, surface evaporation is minimal, and that is why efficiency is 85–95% and why it suits hot, high-evaporation areas.',
+     note:'Buried emitters mean almost no surface evaporation and 85–95% efficiency.'}},
+
+  {n:18,lesson:11,ans:false,topic:{ar:'الاحتياج المائي',en:'Crop water requirement'},
+   ar:{q:'معامل المحصول Kc بيفضل ثابت على مدار كل أطوار نمو المحصول.',
+     why:'خطأ. Kc متغيّر: بيبدأ صغير في التأسيس (0.3–0.5)، بيزيد في النمو الخضري، بيوصل الذروة في التزهير (1.05–1.15)، وينزل في النضج (0.4–0.6). اللي ثابت في نفس المنطقة والشهر هو ETo مش Kc.',
+     note:'ثابت = ETo. متغيّر بالطور = Kc.'},
+   en:{q:'The crop coefficient Kc stays constant through every growth stage.',
+     why:'False. Kc changes: small at establishment (0.3–0.5), rising during vegetative growth, peaking at flowering (1.05–1.15), and falling at ripening (0.4–0.6). What stays constant for an area and month is ETo, not Kc.',
+     note:'Constant means ETo; changing with the stage means Kc.'}},
+
+  {n:19,lesson:12,ans:true,topic:{ar:'ميزان المياه',en:'Water balance'},
+   ar:{q:'لما المطر الفعال في الشهر يزيد على ETc، احتياج الري الصافي بيبقى صفر (فايض).',
+     why:'صح. IR = ETc − المطر. لو المطر أكبر يبقى الناتج سالب ومعناه فايض، واحتياج الري بيتكتب 0 لأن مفيش مياه ناقصة نضخها — زي أكتوبر: 46.55 − 69 = −22.45.',
+     note:'سالب = صفر + كلمة «فايض». متكتبش رقم سالب في خانة IR.'},
+   en:{q:'When monthly effective rainfall exceeds ETc, the net irrigation requirement is zero (surplus).',
+     why:'True. IR = ETc − rainfall, so a bigger rainfall gives a negative result, which means surplus, and IR is written as 0 because nothing needs pumping, as in October: 46.55 − 69 = −22.45.',
+     note:'Negative means zero plus the word surplus. Never write a negative IR.'}},
+
+  {n:20,lesson:12,ans:false,topic:{ar:'ميزان المياه',en:'Water balance'},
+   ar:{q:'الفدان بيساوي 10,000 متر مربع.',
+     why:'خطأ. الفدان = 4,200 م²، والـ10,000 م² هي الهكتار. الخلط بينهم بيضاعف الأرقام في مسائل الحجم (الفرق ×2.38 تقريبًا).',
+     note:'فدان 4,200 · هكتار 10,000. الغلط هنا بيكبر الناتج النهائي.'},
+   en:{q:'One feddan equals 10,000 square metres.',
+     why:'False. A feddan is 4,200 m²; 10,000 m² is the hectare. Mixing them inflates the volume answer by a factor of about 2.38.',
+     note:'Feddan 4,200; hectare 10,000. This mistake scales the final volume.'}}
+];
+
+/* ================= المقالي + المسائل + الرسمات + نظرة عامة ================= */
+
+window.ESSAYS = [
+  {n:1,lesson:3,
+   ar:{q:'عرّف الري، واذكر أربعة أغراض رئيسية لإضافة مياه الري للمحاصيل.',
+     full:'<b>التعريف:</b> الري هو الإضافة الصناعية للمياه إلى التربة أو إلى منطقة الجذور لتعويض الماء المفقود بالبخر-نتح (ET)، وتوفير الظروف المثالية لنمو المحصول.'+
+       '<ul><li><b>توفير احتياج المحصول المائي:</b> إضافة الماء في الوقت والكمية المناسبين اللي النبات محتاجهم.</li>'+
+       '<li><b>غسيل الأملاح الزائدة:</b> دفع الأملاح أسفل منطقة الجذور بعيد عن جذور المحصول.</li>'+
+       '<li><b>تطرية وتكسير القشرة السطحية:</b> تليين سطح التربة عشان الحرث أو الإنبات.</li>'+
+       '<li><b>توصيل الأسمدة الذائبة (Fertigation):</b> إذابة السماد وإيصاله لجذور النبات مع ماء الري.</li></ul>'+
+       '<b>ملاحظة:</b> التبريد بالنتح وضغط الامتلاء وظايف فسيولوجية للماء جوه النبات، مش من الأغراض الأربعة اللي بتتكتب في تعريف الري.',
+     short:'الري = إضافة صناعية للمياه للتربة أو لمنطقة الجذور لتعويض الفقد بالبخر-نتح.<br>الأغراض الأربعة: (1) توفير احتياج المحصول (2) غسيل الأملاح الزائدة (3) تطرية القشرة السطحية (4) توصيل الأسمدة الذائبة.',
+     long:'ابدأ بالتعريف في سطرين، وبعدين اكتب الأغراض الأربعة كل واحد بسطر فيه المفهوم + مثال قصير: (1) توفير احتياج المحصول المائي — إضافة الماء في الوقت والكمية المناسبين. (2) غسيل الأملاح الزائدة — دفع الأملاح أسفل منطقة الجذور بعيد عن الجذور. (3) تطرية وتكسير القشرة السطحية — تليين السطح عشان الحرث أو الإنبات. (4) توصيل الأسمدة الذائبة Fertigation — إذابة السماد وإيصاله مع ماء الري. واختم بسطر: التبريد بالنتح وضغط الامتلاء وظايف فسيولوجية للماء جوه النبات، مش من الأغراض الأربعة.',
+     pts:[
+       {k:['الإضافة الصناعية','إضافة صناعية','إضافة المياه','المياه إلى التربة'],ar:'التعريف: إضافة صناعية للمياه للتربة أو لمنطقة الجذور',en:'Definition: artificial addition of water to the soil or root zone'},
+       {k:['البخر-نتح','البخر والنتح','النتح','ET'],ar:'التعريف مربوط بتعويض الفقد بالبخر-نتح',en:'Definition linked to replacing evapotranspiration losses'},
+       {k:['احتياج المحصول','احتياجات المحصول','المائي'],ar:'الغرض الأول: توفير احتياج المحصول المائي',en:'Purpose 1: supplying crop water needs'},
+       {k:['غسيل','الأملاح','الاملاح'],ar:'الغرض الثاني: غسيل الأملاح الزائدة',en:'Purpose 2: leaching excess salts'},
+       {k:['القشرة','تطرية','تكسير'],ar:'الغرض الثالث: تطرية وتكسير القشرة السطحية',en:'Purpose 3: softening hard soil crusts'},
+       {k:['الأسمدة','الاسمدة','Fertigation','تسميد'],ar:'الغرض الرابع: توصيل الأسمدة الذائبة',en:'Purpose 4: fertigation, delivering dissolved fertiliser'}
+     ]},
+   en:{q:'Define irrigation, and state four main purposes of applying irrigation water to crops.',
+     full:'<b>Definition:</b> Irrigation is the artificial addition of water to the soil or to the root zone to replace the water lost by evapotranspiration (ET) and to provide the ideal conditions for crop growth.'+
+       '<ul><li><b>Supplying crop water needs:</b> adding water in the right time and the right amount.</li>'+
+       '<li><b>Leaching excess salts:</b> pushing salts below the root zone, away from the roots.</li>'+
+       '<li><b>Softening hard soil crusts:</b> loosening the surface for tillage or germination.</li>'+
+       '<li><b>Fertigation:</b> dissolving fertiliser and delivering it to the roots with the irrigation water.</li></ul>'+
+       '<b>Note:</b> transpiration cooling and turgor pressure are physiological functions of water inside the plant, not one of the four purposes written in the definition.',
+     short:'Irrigation is the artificial addition of water to the soil or root zone to replace ET losses.<br>The four purposes: (1) supply crop water needs (2) leach excess salts (3) soften surface crusts (4) deliver dissolved fertiliser.',
+     long:'Start with a two-line definition, then one line per purpose with the idea plus a short example: (1) supply crop water needs, water at the right time and amount. (2) leach excess salts, pushing them below the root zone. (3) soften hard surface crusts for tillage or germination. (4) fertigation, dissolving fertiliser and delivering it with the water. Close with one line: transpiration cooling and turgor are physiological roles of water inside the plant, not one of the four purposes.',
+     pts:[
+       {k:['artificial','addition of water','soil','root zone'],ar:'التعريف: إضافة صناعية للمياه للتربة أو لمنطقة الجذور',en:'Definition: artificial addition of water to the soil or root zone'},
+       {k:['evapotranspiration','ET'],ar:'التعريف مربوط بتعويض الفقد بالبخر-نتح',en:'Definition linked to replacing evapotranspiration losses'},
+       {k:['crop water','water needs','needs'],ar:'الغرض الأول: توفير احتياج المحصول المائي',en:'Purpose 1: supplying crop water needs'},
+       {k:['salt','leach'],ar:'الغرض الثاني: غسيل الأملاح الزائدة',en:'Purpose 2: leaching excess salts'},
+       {k:['crust','soften','tillage'],ar:'الغرض الثالث: تطرية وتكسير القشرة السطحية',en:'Purpose 3: softening hard soil crusts'},
+       {k:['fertigation','fertiliser','fertilizer'],ar:'الغرض الرابع: توصيل الأسمدة الذائبة',en:'Purpose 4: fertigation, delivering dissolved fertiliser'}
+     ]}},
+
+  {n:2,lesson:3,
+   ar:{q:'قارن بين الأنظمة الأربعة للري (سطحي، رش، تنقيط، تحت سطحي) من حيث طريقة الإضافة، والكفاءة، والتربة والمحصول المناسب.',
+     full:'<div class="tw"><table><thead><tr><th>النظام</th><th>طريقة الإضافة</th><th>الكفاءة</th><th>مناسب لإيه</th></tr></thead><tbody>'+
+       '<tr><td class="rowh">سطحي Surface (أحواض/خطوط)</td><td>الماء بيجري على سطح الأرض بالجاذبية</td><td>50%–65%</td><td>أراضي مستوية ثقيلة، محاصيل حقلية زي القمح والأرز؛ رخيص بس بيهدر ماء</td></tr>'+
+       '<tr><td class="rowh">رش Sprinkler</td><td>الماء بيتوزع كرشاش فوق المحصول زي المطر</td><td>70%–85%</td><td>أراضي رملية أو متموجة (الأراضي الجديدة)، محاصيل كثيفة زي البرسيم والقمح</td></tr>'+
+       '<tr><td class="rowh">تنقيط Drip</td><td>نقاطات بترشّح الماء ببطء عند جذور النبات</td><td>85%–95%</td><td>بساتين وخضروات وأراضي جافة ومياه قليلة؛ يتحمل ملوحة أعلى</td></tr>'+
+       '<tr><td class="rowh">تحت سطحي Subsurface</td><td>أنابيب ونقاطات مدفونة تحت سطح التربة</td><td>85%–95%</td><td>محاصيل طويلة العمر ومناطق بخر عالي؛ تقليل البخر السطحي لأقصى حد</td></tr>'+
+       '</tbody></table></div><b>الخلاصة في سطر:</b> كل ما الماء يقرب من الجذر الكفاءة تزيد والفقد بالبخر والجريان يقل: سطحي < رش < تنقيط ≈ تحت سطحي.',
+     short:'سطحي: جاذبية على السطح، 50–65%، أراضي مستوية ومحاصيل حقلية.<br>رش: رشاش فوق المحصول، 70–85%، أراضي رملية/متموجة.<br>تنقيط: نقاطات عند الجذور، 85–95%، بساتين وخضروات ومياه قليلة.<br>تحت سطحي: نقاطات مدفونة، 85–95%، محاصيل طويلة العمر وبخر عالي.<br>الخلاصة: سطحي < رش < تنقيط ≈ تحت سطحي.',
+     long:'ارسم جدول بأربعة أعمدة: النظام / طريقة الإضافة / الكفاءة / التربة والمحصول المناسب، واملا الصفوف الأربعة. بعد الجدول اكتب سطرين تحليل: (1) كل ما الماء يقرب من الجذر الكفاءة تزيد لأن الفقد بالبخر والجريان والتسرب العميق يقل. (2) الاختيار بينهم مش على الكفاءة بس: السطحي أرخص وأبسط لكنه بيهدر ماء ويحتاج تسوية أرض؛ التنقيط وتحت السطحي أغلى في التركيب لكنهم بيوفروا ماء وبيناسبوا المياه القليلة والأراضي الرملية والملحية.',
+     pts:[
+       {k:['سطحي','Surface'],ar:'السطحي: طريقة الإضافة وكفاءته 50–65%',en:'Surface: how it applies water and its 50–65% efficiency'},
+       {k:['رش','Sprinkler'],ar:'الرش: رشاش فوق المحصول وكفاءته 70–85%',en:'Sprinkler: overhead spray and 70–85% efficiency'},
+       {k:['تنقيط','Drip'],ar:'التنقيط: نقاطات عند الجذور وكفاءته 85–95%',en:'Drip: emitters at the root zone and 85–95% efficiency'},
+       {k:['تحت سطحي','Subsurface'],ar:'تحت السطحي: نقاطات مدفونة وكفاءته 85–95%',en:'Subsurface: buried emitters and 85–95% efficiency'},
+       {k:['50','65','70','85','95'],ar:'أرقام الكفاءة لكل نظام',en:'The efficiency figures for each system'},
+       {k:['التربة','رملية','مستوية','المحصول'],ar:'مناسبة كل نظام للتربة والمحصول',en:'Which soil and crop each system suits'}
+     ]},
+   en:{q:'Compare the four irrigation systems (surface, sprinkler, drip, subsurface) in method of application, efficiency, and suitable soil and crop.',
+     full:'<div class="tw"><table><thead><tr><th>System</th><th>Application method</th><th>Efficiency</th><th>Best suited to</th></tr></thead><tbody>'+
+       '<tr><td class="rowh">Surface (basin/furrow)</td><td>Water flows over the soil surface by gravity</td><td>50%–65%</td><td>Level heavy soils, field crops such as wheat and rice; cheap but wasteful</td></tr>'+
+       '<tr><td class="rowh">Sprinkler</td><td>Water sprayed over the crop like rain</td><td>70%–85%</td><td>Sandy or undulating new lands, dense crops such as clover and wheat</td></tr>'+
+       '<tr><td class="rowh">Drip</td><td>Emitters trickle water slowly at the plant roots</td><td>85%–95%</td><td>Orchards, vegetables, dry areas and scarce water; tolerates higher salinity</td></tr>'+
+       '<tr><td class="rowh">Subsurface</td><td>Pipes and emitters buried below the soil surface</td><td>85%–95%</td><td>Long-season crops and high-evaporation areas; cuts surface evaporation to a minimum</td></tr>'+
+       '</tbody></table></div><b>One-line conclusion:</b> the closer the water gets to the root, the higher the efficiency and the lower the losses to evaporation and runoff: surface < sprinkler < drip ≈ subsurface.',
+     short:'Surface: gravity flow over the surface, 50–65%, level land and field crops.<br>Sprinkler: spray over the crop, 70–85%, sandy or undulating land.<br>Drip: emitters at the roots, 85–95%, orchards, vegetables, scarce water.<br>Subsurface: buried emitters, 85–95%, long-season crops and high evaporation.<br>Conclusion: surface < sprinkler < drip ≈ subsurface.',
+     long:'Draw a four-column table: system, method, efficiency, suitable soil and crop, and fill the four rows. Then add two lines of analysis: (1) the closer the water gets to the root the higher the efficiency, because evaporation, runoff and deep percolation all drop; (2) the choice is not efficiency alone, since surface is cheapest and simplest but wasteful and needs levelling, while drip and subsurface cost more to install but save water and suit sandy, saline and water-scarce conditions.',
+     pts:[
+       {k:['surface','basin','furrow'],ar:'السطحي: طريقة الإضافة وكفاءته 50–65%',en:'Surface: how it applies water and its 50–65% efficiency'},
+       {k:['sprinkler'],ar:'الرش: رشاش فوق المحصول وكفاءته 70–85%',en:'Sprinkler: overhead spray and 70–85% efficiency'},
+       {k:['drip','trickle'],ar:'التنقيط: نقاطات عند الجذور وكفاءته 85–95%',en:'Drip: emitters at the root zone and 85–95% efficiency'},
+       {k:['subsurface','buried'],ar:'تحت السطحي: نقاطات مدفونة وكفاءته 85–95%',en:'Subsurface: buried emitters and 85–95% efficiency'},
+       {k:['50','65','70','85','95'],ar:'أرقام الكفاءة لكل نظام',en:'The efficiency figures for each system'},
+       {k:['soil','sandy','crop'],ar:'مناسبة كل نظام للتربة والمحصول',en:'Which soil and crop each system suits'}
+     ]}},
+
+  {n:3,lesson:4,
+   ar:{q:'اذكر المراحل الخمس لشبكة الري المضغوطة بالترتيب من المصدر لمنطقة الجذور، ووظيفة كل مرحلة.',
+     full:'<ol>'+
+       '<li><b>وحدة الضخ (Pumping Unit):</b> طلمبة — غالبًا طاردة مركزية — بتسحب الماء من المصدر (ترعة أو بئر) وبتديه الضغط اللازم لتحريك الشبكة.</li>'+
+       '<li><b>رأس التحكم (Control Head):</b> الفلترة (فلاتر رملية أو شبكية) لتنقية الماء، ووحدة التسميد (Fertigation) لحقن الأسمدة، والعدادات والمحابس لقياس الضغط والتصرف والتحكم.</li>'+
+       '<li><b>الخطوط الرئيسية (Mainlines):</b> مواسير uPVC أو HDPE مدفونة بتنقل التصرف الكبير بضغط من رأس التحكم للبلوكات.</li>'+
+       '<li><b>الخطوط الفرعية (Sub-mains / Laterals):</b> بتوزّع الماء جوه البلوك على خطوط الخدمة اللي شايلة النقاطات.</li>'+
+       '<li><b>أجهزة الإضافة (Application Devices):</b> النقاطات أو الرشاشات الصغيرة، اللي بتوصل الماء لمنطقة الجذور بالمعدل المطلوب.</li>'+
+       '</ol>',
+     short:'1) وحدة الضخ: سحب الماء وإعطاء الضغط.<br>2) رأس التحكم: فلترة + تسميد + عدادات ومحابس.<br>3) الخطوط الرئيسية: نقل التصرف للبلوكات.<br>4) الخطوط الفرعية: توزيع جوه البلوك.<br>5) أجهزة الإضافة: نقاطات/رشاشات توصل الماء للجذور.',
+     long:'اكتب الخمس مراحل بالترتيب، وكل مرحلة بسطرين: اسم المرحلة بالإنجليزي بين قوسين + وظيفتها + مثال على مكوّناتها. وحدة الضخ (طلمبة طاردة مركزية من ترعة أو بئر) ← رأس التحكم (فلاتر رملية/شبكية + وحدة تسميد Fertigation + عدادات ضغط وتصرف + محابس) ← الخطوط الرئيسية (uPVC/HDPE مدفونة للبلوكات) ← الخطوط الفرعية (توزيع جوه البلوك على خطوط الخدمة) ← أجهزة الإضافة (نقاطات أو رشاشات صغيرة). واختم بجملة: أي مرحلة بتتأخر أو تتشال، الضغط أو التصرف في آخر الشبكة بيتأثر وبالتالي انتظام التوزيع.',
+     pts:[
+       {k:['الضخ','Pumping'],ar:'وحدة الضخ: سحب الماء من المصدر وإعطاء الضغط',en:'Pumping unit: lifting water from the source and building pressure'},
+       {k:['رأس التحكم','التحكم','Control Head'],ar:'رأس التحكم: فلترة وتسميد وعدادات ومحابس',en:'Control head: filtration, fertigation, meters and valves'},
+       {k:['الرئيسية','Mainlines'],ar:'الخطوط الرئيسية: نقل التصرف الكبير للبلوكات',en:'Mainlines: carrying the large flow to the blocks'},
+       {k:['الفرعية','Sub-mains','Laterals'],ar:'الخطوط الفرعية: التوزيع جوه البلوك',en:'Sub-mains: distributing inside the block'},
+       {k:['الإضافة','النقاطات','الرشاشات','Application'],ar:'أجهزة الإضافة: النقاطات أو الرشاشات',en:'Application devices: drippers or small sprinklers'}
+     ]},
+   en:{q:'List the five stages of a pressurized irrigation network in order from the source to the root zone, with the function of each.',
+     full:'<ol>'+
+       '<li><b>Pumping unit:</b> a pump, usually centrifugal, lifts water from the source (canal or well) and gives it the pressure the network needs.</li>'+
+       '<li><b>Control head:</b> filtration (sand or screen filters) to clean the water, a fertigation unit to inject fertiliser, and meters and valves to measure and control pressure and flow.</li>'+
+       '<li><b>Mainlines:</b> buried uPVC or HDPE pipes carrying the large flow under pressure from the control head to the blocks.</li>'+
+       '<li><b>Sub-mains (laterals):</b> distribute the water inside the block to the service lines that hold the emitters.</li>'+
+       '<li><b>Application devices:</b> the drippers or small sprinklers that deliver water to the root zone at the required rate.</li>'+
+       '</ol>',
+     short:'1) Pumping unit: lift water and build pressure.<br>2) Control head: filtration, fertigation, meters and valves.<br>3) Mainlines: carry the flow to the blocks.<br>4) Sub-mains: distribute inside the block.<br>5) Application devices: drippers or sprinklers reach the roots.',
+     long:'Write the five stages in order, two lines each: the stage name in English in brackets, its function, and an example of what it contains. Pumping unit (centrifugal pump from a canal or well), then control head (sand or screen filters, fertigation unit, pressure and flow meters, valves), then mainlines (buried uPVC or HDPE feeding the blocks), then sub-mains (distribution inside the block to the service lines), then application devices (drippers or small sprinklers). Close with one line: if any stage is missing or undersized, pressure and flow at the far end suffer and distribution uniformity drops.',
+     pts:[
+       {k:['pumping','pump'],ar:'وحدة الضخ: سحب الماء من المصدر وإعطاء الضغط',en:'Pumping unit: lifting water from the source and building pressure'},
+       {k:['control head'],ar:'رأس التحكم: فلترة وتسميد وعدادات ومحابس',en:'Control head: filtration, fertigation, meters and valves'},
+       {k:['mainline','main line'],ar:'الخطوط الرئيسية: نقل التصرف الكبير للبلوكات',en:'Mainlines: carrying the large flow to the blocks'},
+       {k:['sub-main','submain','lateral'],ar:'الخطوط الفرعية: التوزيع جوه البلوك',en:'Sub-mains: distributing inside the block'},
+       {k:['application device','dripper','emitter','sprinkler'],ar:'أجهزة الإضافة: النقاطات أو الرشاشات',en:'Application devices: drippers or small sprinklers'}
+     ]}}
+];
+
+/* ================= المسائل ================= */
+window.PROBLEMS = [
+  {id:'p3',lesson:14,
+   ar:{title:'Problem 3 — قمح شتوي · 1800 هكتار',sub:'جدول التقاطع (Intersection Matrix)',
+     given:[['المساحة','1800 هكتار'],['الزراعة','1 نوفمبر'],['مدة الموسم','120 يوم'],
+            ['ETo (مم/يوم)','نوفمبر 4.0 · ديسمبر 3.6 · يناير 3.4 · فبراير 4.2'],
+            ['المطر الفعال (مم)','12 · 18 · 22 · 6'],
+            ['Kc','0.30 · 0.70 · 1.15 · 0.75 · 0.40'],
+            ['مدة الأطوار (يوم)','15 · 35 · 40 · 20 · 10']],
+     notes:['أيام الشهور: نوفمبر 30، ديسمبر 31، يناير 31، فبراير 28 = 120 يوم بالظبط — لو المجموع مش 120 يبقى فيه غلط.',
+            'الطور اللي بيقطع شهرين بيتحسب مرتين بقيمتين مختلفتين من ETo: مرة في الشهر الأول ومرة في الشهر الثاني.',
+            'الترتيب اللي بيصححوا عليه: جدول التقاطع الأول ← بعدين ETc لكل شهر ← بعدين IR = ETc − المطر ← بعدين إجمالي العمق ← بعدين الحجم.',
+            'فبراير 28 يوم مش 30 — لو حسبتها 30 المجموع هيطلع 122 ويبوّظ الإجمالي كله.'],
+     ask:'املأ جدول التقاطع بأيام كل طور في كل شهر، وبعدها ETc وIR لكل شهر، وبعدها الحجم النهائي.'},
+   en:{title:'Problem 3 — Winter wheat · 1800 ha',sub:'Intersection matrix method',
+     given:[['Area','1800 ha'],['Sowing','1 November'],['Season length','120 days'],
+            ['ETo (mm/day)','Nov 4.0 · Dec 3.6 · Jan 3.4 · Feb 4.2'],
+            ['Effective rainfall (mm)','12 · 18 · 22 · 6'],
+            ['Kc','0.30 · 0.70 · 1.15 · 0.75 · 0.40'],
+            ['Stage lengths (days)','15 · 35 · 40 · 20 · 10']],
+     notes:['Month lengths: November 30, December 31, January 31, February 28 = exactly 120 days. If your total is not 120, something is wrong.',
+            'A stage crossing two months is counted twice, with that month\'s own ETo.',
+            'The order the paper is marked in: intersection table, then monthly ETc, then IR = ETc − rainfall, then total depth, then volume.',
+            'February has 28 days, not 30. Using 30 gives 122 and ruins the total.'],
+     ask:'Fill the intersection table with the days of each stage in each month, then monthly ETc and IR, then the final volume.'},
+
+   area:1800, sowing:{ar:'1 نوفمبر',en:'1 November'}, duration:120,
+   months:[{ar:'نوفمبر',en:'November',days:30,eto:4.0},{ar:'ديسمبر',en:'December',days:31,eto:3.6},
+           {ar:'يناير',en:'January',days:31,eto:3.4},{ar:'فبراير',en:'February',days:28,eto:4.2}],
+   stages:[{ar:'التأسيس Est.',en:'Establishment',days:15,kc:0.30},
+           {ar:'النمو الخضري Veg.',en:'Vegetative',days:35,kc:0.70},
+           {ar:'التزهير Flow.',en:'Flowering',days:40,kc:1.15},
+           {ar:'تكوين المحصول Yield',en:'Yield formation',days:20,kc:0.75},
+           {ar:'النضج Ripen.',en:'Ripening',days:10,kc:0.40}],
+   matrix:[[15,0,0,0],[15,20,0,0],[0,11,29,0],[0,0,2,18],[0,0,0,10]],
+   rain:[12,18,22,6],
+   etc:[60.00,95.94,118.49,73.50], ir:[48.00,77.94,96.49,67.50],
+   etcCalc:[['15×0.30×4.0 = 18.00','15×0.70×4.0 = 42.00'],['20×0.70×3.6 = 50.40','11×1.15×3.6 = 45.54'],
+            ['29×1.15×3.4 = 113.39','2×0.75×3.4 = 5.10'],['18×0.75×4.2 = 56.70','10×0.40×4.2 = 16.80']],
+   totals:{etc:347.93,rain:58,ir:289.93}, volume:5218740, perHa:2899.3, depthM:0.28993,
+   steps:{ar:[
+     ['الخطوة 1 — أيام كل شهر','نوفمبر 30 · ديسمبر 31 · يناير 31 · فبراير 28 = 120 يوم ✓'],
+     ['الخطوة 2 — جدول التقاطع','التأسيس 15 (نوفمبر) · الخضري 15+20 (نوفمبر+ديسمبر) · التزهير 11+29 (ديسمبر+يناير) · التكوين 2+18 (يناير+فبراير) · النضج 10 (فبراير)'],
+     ['الخطوة 3 — نوفمبر (ETo 4.0)','تأسيس 15 × 0.30 × 4.0 = 18.00 · خضري 15 × 0.70 × 4.0 = 42.00 → ETc = 60.00 مم · IR = 60.00 − 12 = 48.00 مم'],
+     ['الخطوة 4 — ديسمبر (ETo 3.6)','خضري 20 × 0.70 × 3.6 = 50.40 · تزهير 11 × 1.15 × 3.6 = 45.54 → ETc = 95.94 مم · IR = 95.94 − 18 = 77.94 مم'],
+     ['الخطوة 5 — يناير (ETo 3.4)','تزهير 29 × 1.15 × 3.4 = 113.39 · تكوين 2 × 0.75 × 3.4 = 5.10 → ETc = 118.49 مم · IR = 118.49 − 22 = 96.49 مم'],
+     ['الخطوة 6 — فبراير (ETo 4.2)','تكوين 18 × 0.75 × 4.2 = 56.70 · نضج 10 × 0.40 × 4.2 = 16.80 → ETc = 73.50 مم · IR = 73.50 − 6 = 67.50 مم'],
+     ['الخطوة 7 — إجمالي العمق','48.00 + 77.94 + 96.49 + 67.50 = 289.93 مم = 0.28993 م'],
+     ['الخطوة 8 — الحجم','1800 × 10,000 = 18,000,000 م² · ثم 0.28993 × 18,000,000 = 5,218,740 م³'],
+     ['الخطوة 9 — نصيب الهكتار','289.93 × 10 = 2,899.3 م³/هكتار']
+   ],en:[
+     ['Step 1 — month lengths','November 30 · December 31 · January 31 · February 28 = 120 days ✓'],
+     ['Step 2 — intersection table','Establishment 15 (Nov) · Vegetative 15+20 (Nov+Dec) · Flowering 11+29 (Dec+Jan) · Yield 2+18 (Jan+Feb) · Ripening 10 (Feb)'],
+     ['Step 3 — November (ETo 4.0)','Est 15 × 0.30 × 4.0 = 18.00 · Veg 15 × 0.70 × 4.0 = 42.00 → ETc = 60.00 mm · IR = 60.00 − 12 = 48.00 mm'],
+     ['Step 4 — December (ETo 3.6)','Veg 20 × 0.70 × 3.6 = 50.40 · Flowering 11 × 1.15 × 3.6 = 45.54 → ETc = 95.94 mm · IR = 95.94 − 18 = 77.94 mm'],
+     ['Step 5 — January (ETo 3.4)','Flowering 29 × 1.15 × 3.4 = 113.39 · Yield 2 × 0.75 × 3.4 = 5.10 → ETc = 118.49 mm · IR = 118.49 − 22 = 96.49 mm'],
+     ['Step 6 — February (ETo 4.2)','Yield 18 × 0.75 × 4.2 = 56.70 · Ripening 10 × 0.40 × 4.2 = 16.80 → ETc = 73.50 mm · IR = 73.50 − 6 = 67.50 mm'],
+     ['Step 7 — total depth','48.00 + 77.94 + 96.49 + 67.50 = 289.93 mm = 0.28993 m'],
+     ['Step 8 — volume','1800 × 10,000 = 18,000,000 m² · then 0.28993 × 18,000,000 = 5,218,740 m³'],
+     ['Step 9 — per hectare','289.93 × 10 = 2,899.3 m³/ha']
+   ]}},
+
+  {id:'p4',lesson:14,
+   ar:{title:'Problem 4 — ذرة صيفية · 1400 هكتار',sub:'يوم الزراعة نفسه محسوب',
+     given:[['المساحة','1400 هكتار'],['الزراعة','15 مايو (اليوم نفسه محسوب)'],['مدة الموسم','105 يوم'],
+            ['ETo (مم/يوم)','مايو 5.8 · يونيو 6.4 · يوليو 7.0 · أغسطس 6.2'],
+            ['المطر الفعال (مم)','10 · 4 · 0 · 0'],
+            ['Kc','0.35 · 0.75 · 1.20 · 0.85 · 0.50'],
+            ['مدة الأطوار (يوم)','15 · 25 · 30 · 25 · 10']],
+     notes:['يوم الزراعة محسوب: من 15 لـ 31 مايو = 17 يوم (31 − 15 + 1). لو حسبتها 16 كل حاجة بعدها تختلف.',
+            'أغسطس ملهاش طول كامل: الباقي = 105 − (17+30+31) = 27 يوم.',
+            'لما المطر = 0 يبقى IR = ETc بالظبط، متكتبش صفر في خانة IR.',
+            'الذرة الصيفية بتاخد ضعف مياه القمح تقريبًا لأن ETo في الصيف أعلى وKc التزهير 1.20.'],
+     ask:'املأ جدول التقاطع، وبعدها ETc وIR لكل شهر، وبعدها الحجم النهائي.'},
+   en:{title:'Problem 4 — Summer maize · 1400 ha',sub:'Sowing day counted inclusively',
+     given:[['Area','1400 ha'],['Sowing','15 May (day counted)'],['Season length','105 days'],
+            ['ETo (mm/day)','May 5.8 · Jun 6.4 · Jul 7.0 · Aug 6.2'],
+            ['Effective rainfall (mm)','10 · 4 · 0 · 0'],
+            ['Kc','0.35 · 0.75 · 1.20 · 0.85 · 0.50'],
+            ['Stage lengths (days)','15 · 25 · 30 · 25 · 10']],
+     notes:['The sowing day counts: 15 to 31 May is 17 days (31 − 15 + 1). Using 16 shifts everything after it.',
+            'August is not a full month: the remainder is 105 − (17+30+31) = 27 days.',
+            'When rainfall is 0, IR equals ETc exactly; do not write zero in the IR column.',
+            'Summer maize needs about double the wheat water because summer ETo is higher and flowering Kc is 1.20.'],
+     ask:'Fill the intersection table, then monthly ETc and IR, then the final volume.'},
+
+   area:1400, sowing:{ar:'15 مايو',en:'15 May'}, duration:105,
+   months:[{ar:'مايو',en:'May',days:17,eto:5.8},{ar:'يونيو',en:'June',days:30,eto:6.4},
+           {ar:'يوليو',en:'July',days:31,eto:7.0},{ar:'أغسطس',en:'August',days:27,eto:6.2}],
+   stages:[{ar:'التأسيس Est.',en:'Establishment',days:15,kc:0.35},
+           {ar:'النمو الخضري Veg.',en:'Vegetative',days:25,kc:0.75},
+           {ar:'التزهير Flow.',en:'Flowering',days:30,kc:1.20},
+           {ar:'تكوين المحصول Yield',en:'Yield formation',days:25,kc:0.85},
+           {ar:'النضج Ripen.',en:'Ripening',days:10,kc:0.50}],
+   matrix:[[15,0,0,0],[2,23,0,0],[0,7,23,0],[0,0,8,17],[0,0,0,10]],
+   rain:[10,4,0,0],
+   etc:[39.15,164.16,240.80,120.59], ir:[29.15,160.16,240.80,120.59],
+   etcCalc:[['15×0.35×5.8 = 30.45','2×0.75×5.8 = 8.70'],['23×0.75×6.4 = 110.40','7×1.20×6.4 = 53.76'],
+            ['23×1.20×7.0 = 193.20','8×0.85×7.0 = 47.60'],['17×0.85×6.2 = 89.59','10×0.50×6.2 = 31.00']],
+   totals:{etc:564.70,rain:14,ir:550.70}, volume:7709800, perHa:5507, depthM:0.5507,
+   steps:{ar:[
+     ['الخطوة 1 — أيام كل شهر','مايو من 15 لـ 31 = 17 يوم (اليوم محسوب) · يونيو 30 · يوليو 31 · أغسطس 105 − 78 = 27 يوم'],
+     ['الخطوة 2 — جدول التقاطع','تأسيس 15 (مايو) · خضري 2+23 (مايو+يونيو) · تزهير 7+23 (يونيو+يوليو) · تكوين 8+17 (يوليو+أغسطس) · نضج 10 (أغسطس)'],
+     ['الخطوة 3 — مايو (ETo 5.8)','تأسيس 15 × 0.35 × 5.8 = 30.45 · خضري 2 × 0.75 × 5.8 = 8.70 → ETc = 39.15 مم · IR = 39.15 − 10 = 29.15 مم'],
+     ['الخطوة 4 — يونيو (ETo 6.4)','خضري 23 × 0.75 × 6.4 = 110.40 · تزهير 7 × 1.20 × 6.4 = 53.76 → ETc = 164.16 مم · IR = 164.16 − 4 = 160.16 مم'],
+     ['الخطوة 5 — يوليو (ETo 7.0)','تزهير 23 × 1.20 × 7.0 = 193.20 · تكوين 8 × 0.85 × 7.0 = 47.60 → ETc = 240.80 مم · IR = 240.80 مم (مفيش مطر)'],
+     ['الخطوة 6 — أغسطس (ETo 6.2)','تكوين 17 × 0.85 × 6.2 = 89.59 · نضج 10 × 0.50 × 6.2 = 31.00 → ETc = 120.59 مم · IR = 120.59 مم'],
+     ['الخطوة 7 — إجمالي العمق','29.15 + 160.16 + 240.80 + 120.59 = 550.70 مم = 0.5507 م'],
+     ['الخطوة 8 — الحجم','1400 × 10,000 = 14,000,000 م² · ثم 0.5507 × 14,000,000 = 7,709,800 م³'],
+     ['الخطوة 9 — نصيب الهكتار','550.70 × 10 = 5,507 م³/هكتار']
+   ],en:[
+     ['Step 1 — month lengths','15 to 31 May = 17 days (day counted) · June 30 · July 31 · August 105 − 78 = 27 days'],
+     ['Step 2 — intersection table','Est 15 (May) · Veg 2+23 (May+Jun) · Flowering 7+23 (Jun+Jul) · Yield 8+17 (Jul+Aug) · Ripening 10 (Aug)'],
+     ['Step 3 — May (ETo 5.8)','Est 15 × 0.35 × 5.8 = 30.45 · Veg 2 × 0.75 × 5.8 = 8.70 → ETc = 39.15 mm · IR = 39.15 − 10 = 29.15 mm'],
+     ['Step 4 — June (ETo 6.4)','Veg 23 × 0.75 × 6.4 = 110.40 · Flowering 7 × 1.20 × 6.4 = 53.76 → ETc = 164.16 mm · IR = 164.16 − 4 = 160.16 mm'],
+     ['Step 5 — July (ETo 7.0)','Flowering 23 × 1.20 × 7.0 = 193.20 · Yield 8 × 0.85 × 7.0 = 47.60 → ETc = 240.80 mm · IR = 240.80 mm (no rain)'],
+     ['Step 6 — August (ETo 6.2)','Yield 17 × 0.85 × 6.2 = 89.59 · Ripening 10 × 0.50 × 6.2 = 31.00 → ETc = 120.59 mm · IR = 120.59 mm'],
+     ['Step 7 — total depth','29.15 + 160.16 + 240.80 + 120.59 = 550.70 mm = 0.5507 m'],
+     ['Step 8 — volume','1400 × 10,000 = 14,000,000 m² · then 0.5507 × 14,000,000 = 7,709,800 m³'],
+     ['Step 9 — per hectare','550.70 × 10 = 5,507 m³/ha']
+   ]}}
+];
+
+
+/* ================= الرسمات ================= */
+window.DRAWINGS = [
+  {
+    id: 'systems',
+    svg: '<svg viewBox="0 0 1000 400" role="img" style="direction:ltr;width:100%;height:auto;display:block"><defs><linearGradient id="gwater_systems" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#63c6e6"/><stop offset="1" stop-color="#1c7fa3"/></linearGradient><linearGradient id="gsoil_systems" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a6a48"/><stop offset="1" stop-color="#5b452c"/></linearGradient><marker id="ar_systems" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4fb3d9"/></marker><marker id="arw_systems" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#e9f1f6"/></marker></defs><rect x="20" y="46" width="225" height="300" rx="12" fill="#0f2027" stroke="#1f3a48" stroke-width="2"/><text x="132" y="82" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="24" font-weight="700" fill="#e9f1f6" opacity="1">الري السطحي</text><text x="132" y="108" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="17" font-weight="400" fill="#9fc4e8" opacity="1">Surface · 50–65%</text><rect x="20" y="250" width="225" height="96" fill="url(#gsoil_systems)"/><rect x="265" y="46" width="225" height="300" rx="12" fill="#0f2027" stroke="#1f3a48" stroke-width="2"/><text x="377" y="82" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="24" font-weight="700" fill="#e9f1f6" opacity="1">الرش</text><text x="377" y="108" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="17" font-weight="400" fill="#9fc4e8" opacity="1">Sprinkler · 70–85%</text><rect x="265" y="250" width="225" height="96" fill="url(#gsoil_systems)"/><rect x="510" y="46" width="225" height="300" rx="12" fill="#0f2027" stroke="#1f3a48" stroke-width="2"/><text x="622" y="82" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="24" font-weight="700" fill="#e9f1f6" opacity="1">التنقيط</text><text x="622" y="108" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="17" font-weight="400" fill="#9fc4e8" opacity="1">Drip · 85–95%</text><rect x="510" y="250" width="225" height="96" fill="url(#gsoil_systems)"/><rect x="755" y="46" width="225" height="300" rx="12" fill="#0f2027" stroke="#1f3a48" stroke-width="2"/><text x="867" y="82" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="24" font-weight="700" fill="#e9f1f6" opacity="1">تحت السطحي</text><text x="867" y="108" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="17" font-weight="400" fill="#9fc4e8" opacity="1">Subsurface · 85–95%</text><rect x="755" y="250" width="225" height="96" fill="url(#gsoil_systems)"/><path d="M48 250 q14 -26 26 0 q14 -26 26 0" stroke="#4fb3d9" stroke-width="0" fill="none"/><path d="M48 250 q10 22 24 0" stroke="#4fb3d9" stroke-width="8" fill="none" opacity=".95"/><path d="M100 250 q14 -26 26 0 q14 -26 26 0" stroke="#4fb3d9" stroke-width="0" fill="none"/><path d="M100 250 q10 22 24 0" stroke="#4fb3d9" stroke-width="8" fill="none" opacity=".95"/><path d="M152 250 q14 -26 26 0 q14 -26 26 0" stroke="#4fb3d9" stroke-width="0" fill="none"/><path d="M152 250 q10 22 24 0" stroke="#4fb3d9" stroke-width="8" fill="none" opacity=".95"/><path d="M204 250 q14 -26 26 0 q14 -26 26 0" stroke="#4fb3d9" stroke-width="0" fill="none"/><path d="M204 250 q10 22 24 0" stroke="#4fb3d9" stroke-width="8" fill="none" opacity=".95"/><path d="M40 214 L225 214" stroke="#4fb3d9" stroke-width="6" marker-end="url(#ar_systems)"/><text x="132" y="200" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="18" font-weight="400" fill="#4fb3d9" opacity="1">جاذبية</text><rect x="265" y="212" width="225" height="10" rx="4" fill="#9fb2c6"/><path d="M377 212 L377 168" stroke="#9fb2c6" stroke-width="8"/><circle cx="377" cy="164" r="8" fill="#4fb3d9"/><path d="M377 160 q-24 44 -72 66" stroke="#4fb3d9" stroke-width="4" fill="none" opacity=".9" marker-end="url(#ar_systems)"/><path d="M377 160 q-15 44 -44 66" stroke="#4fb3d9" stroke-width="4" fill="none" opacity=".9" marker-end="url(#ar_systems)"/><path d="M377 160 q-6 44 -16 66" stroke="#4fb3d9" stroke-width="4" fill="none" opacity=".9" marker-end="url(#ar_systems)"/><path d="M377 160 q5 44 16 66" stroke="#4fb3d9" stroke-width="4" fill="none" opacity=".9" marker-end="url(#ar_systems)"/><path d="M377 160 q14 44 44 66" stroke="#4fb3d9" stroke-width="4" fill="none" opacity=".9" marker-end="url(#ar_systems)"/><path d="M377 160 q24 44 72 66" stroke="#4fb3d9" stroke-width="4" fill="none" opacity=".9" marker-end="url(#ar_systems)"/><rect x="510" y="208" width="225" height="9" rx="4" fill="#9fb2c6"/><path d="M550 217 L550 244" stroke="#4fb3d9" stroke-width="4"/><circle cx="550" cy="248" r="6" fill="#4fb3d9"/><path d="M540 252 q10 26 20 40" stroke="#4fb3d9" stroke-width="3" fill="none" opacity=".55"/><path d="M605 217 L605 244" stroke="#4fb3d9" stroke-width="4"/><circle cx="605" cy="248" r="6" fill="#4fb3d9"/><path d="M595 252 q10 26 20 40" stroke="#4fb3d9" stroke-width="3" fill="none" opacity=".55"/><path d="M660 217 L660 244" stroke="#4fb3d9" stroke-width="4"/><circle cx="660" cy="248" r="6" fill="#4fb3d9"/><path d="M650 252 q10 26 20 40" stroke="#4fb3d9" stroke-width="3" fill="none" opacity=".55"/><path d="M710 217 L710 244" stroke="#4fb3d9" stroke-width="4"/><circle cx="710" cy="248" r="6" fill="#4fb3d9"/><path d="M700 252 q10 26 20 40" stroke="#4fb3d9" stroke-width="3" fill="none" opacity=".55"/><rect x="755" y="292" width="225" height="9" rx="4" fill="#9fb2c6"/><circle cx="795" cy="296" r="6" fill="#4fb3d9"/><path d="M795 300 q-12 20 4 34" stroke="#4fb3d9" stroke-width="3" fill="none" opacity=".5"/><circle cx="850" cy="296" r="6" fill="#4fb3d9"/><path d="M850 300 q-12 20 4 34" stroke="#4fb3d9" stroke-width="3" fill="none" opacity=".5"/><circle cx="905" cy="296" r="6" fill="#4fb3d9"/><path d="M905 300 q-12 20 4 34" stroke="#4fb3d9" stroke-width="3" fill="none" opacity=".5"/><circle cx="955" cy="296" r="6" fill="#4fb3d9"/><path d="M955 300 q-12 20 4 34" stroke="#4fb3d9" stroke-width="3" fill="none" opacity=".5"/><text x="867" y="274" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="17" font-weight="400" fill="#9fc4e8" opacity="1">مدفون 30–40 سم</text><text x="500" y="386" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="20" font-weight="400" fill="#9fc4e8" opacity="1">كل ما الكفاءة زادت، الماء اللي يوصل للجذور زاد واللي يتفقد بالبخر أو التسرب قل</text></svg>',
+    ar: {
+      title: 'نظم الري الأربعة',
+      prompt: 'ارسم أربعة مربعات جنب بعض، وكل مربع فيه شكل يوضح طريقة وصول الماء، واكتب فوق كل واحد اسم النظام وكفاءته.',
+      labels: [
+        'الري السطحي — ماء بيجري على السطح — 50–65%',
+        'الرش — رشاشات فوق المحصول — 70–85%',
+        'التنقيط — نقاطات عند الجذور — 85–95%',
+        'تحت سطحي — نقاطات مدفونة — 85–95%'
+      ]
+    },
+    en: {
+      title: 'The four irrigation systems',
+      prompt: 'Draw four boxes side by side, each showing how the water reaches the plant, and write each system name and efficiency above it.',
+      labels: [
+        'Surface — water flowing over the surface — 50–65%',
+        'Sprinkler — spray above the crop — 70–85%',
+        'Drip — emitters at the roots — 85–95%',
+        'Subsurface — buried emitters — 85–95%'
+      ]
+    }
+  },
+  {
+    id: 'network',
+    svg: '<svg viewBox="0 0 1000 290" role="img" style="direction:ltr;width:100%;height:auto;display:block"><defs><linearGradient id="gwater_network" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#63c6e6"/><stop offset="1" stop-color="#1c7fa3"/></linearGradient><linearGradient id="gsoil_network" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a6a48"/><stop offset="1" stop-color="#5b452c"/></linearGradient><marker id="ar_network" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4fb3d9"/></marker><marker id="arw_network" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#e9f1f6"/></marker></defs><rect x="810" y="70" width="160" height="150" rx="12" fill="#0f2027" stroke="#1f4a58" stroke-width="2"/><circle cx="890" cy="98" r="17" fill="#0b1a22" stroke="#4fb3d9" stroke-width="2"/><text x="890" y="105" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="20" font-weight="700" fill="#4fb3d9" opacity="1">١</text><text x="890" y="148" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="22" font-weight="700" fill="#e9f1f6" opacity="1">مصدر المياه</text><text x="890" y="174" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="16" font-weight="400" fill="#9fc4e8" opacity="1">Source & pump</text><text x="890" y="202" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="15" font-weight="400" fill="#9fc4e8" opacity="1">ترعة أو بئر + طلمبة</text><rect x="615" y="70" width="160" height="150" rx="12" fill="#0f2027" stroke="#1f4a58" stroke-width="2"/><circle cx="695" cy="98" r="17" fill="#0b1a22" stroke="#4fb3d9" stroke-width="2"/><text x="695" y="105" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="20" font-weight="700" fill="#4fb3d9" opacity="1">٢</text><text x="695" y="148" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="22" font-weight="700" fill="#e9f1f6" opacity="1">وحدة التحكم</text><text x="695" y="174" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="16" font-weight="400" fill="#9fc4e8" opacity="1">Control head</text><text x="695" y="202" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="15" font-weight="400" fill="#9fc4e8" opacity="1">فلاتر + عدادات + تسميد</text><rect x="420" y="70" width="160" height="150" rx="12" fill="#0f2027" stroke="#1f4a58" stroke-width="2"/><circle cx="500" cy="98" r="17" fill="#0b1a22" stroke="#4fb3d9" stroke-width="2"/><text x="500" y="105" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="20" font-weight="700" fill="#4fb3d9" opacity="1">٣</text><text x="500" y="148" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="22" font-weight="700" fill="#e9f1f6" opacity="1">الخط الرئيسي</text><text x="500" y="174" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="16" font-weight="400" fill="#9fc4e8" opacity="1">Mainline</text><text x="500" y="202" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="15" font-weight="400" fill="#9fc4e8" opacity="1">uPVC / HDPE مدفون</text><rect x="225" y="70" width="160" height="150" rx="12" fill="#0f2027" stroke="#1f4a58" stroke-width="2"/><circle cx="305" cy="98" r="17" fill="#0b1a22" stroke="#4fb3d9" stroke-width="2"/><text x="305" y="105" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="20" font-weight="700" fill="#4fb3d9" opacity="1">٤</text><text x="305" y="148" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="22" font-weight="700" fill="#e9f1f6" opacity="1">الخطوط الفرعية</text><text x="305" y="174" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="16" font-weight="400" fill="#9fc4e8" opacity="1">Laterals</text><text x="305" y="202" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="15" font-weight="400" fill="#9fc4e8" opacity="1">PE 16–20 مم</text><rect x="30" y="70" width="160" height="150" rx="12" fill="#0f2027" stroke="#1f4a58" stroke-width="2"/><circle cx="110" cy="98" r="17" fill="#0b1a22" stroke="#4fb3d9" stroke-width="2"/><text x="110" y="105" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="20" font-weight="700" fill="#4fb3d9" opacity="1">٥</text><text x="110" y="148" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="22" font-weight="700" fill="#e9f1f6" opacity="1">النقاطات</text><text x="110" y="174" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="16" font-weight="400" fill="#9fc4e8" opacity="1">Emitters</text><text x="110" y="202" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="15" font-weight="400" fill="#9fc4e8" opacity="1">2–8 لتر/ساعة</text><path d="M810 145 L765 145" stroke="#4fb3d9" stroke-width="4" marker-end="url(#ar_network)"/><path d="M615 145 L570 145" stroke="#4fb3d9" stroke-width="4" marker-end="url(#ar_network)"/><path d="M420 145 L375 145" stroke="#4fb3d9" stroke-width="4" marker-end="url(#ar_network)"/><path d="M225 145 L180 145" stroke="#4fb3d9" stroke-width="4" marker-end="url(#ar_network)"/><text x="500" y="40" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="22" font-weight="700" fill="#e9f1f6" opacity="1">مسار المياه من المصدر لحد الجذور — من اليمين للشمال</text><text x="500" y="262" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="19" font-weight="400" fill="#9fc4e8" opacity="1">كل مرحلة بتقلل الفاقد وبتظبط الضغط والتصرف قبل اللي بعدها</text></svg>',
+    ar: {
+      title: 'مراحل شبكة الري المضغوطة',
+      prompt: 'ارسم خمس مربعات بالترتيب من المصدر لحد النبات، وكل واحد فيه اسم المرحلة، وبينهم أسهم في اتجاه سريان الماء.',
+      labels: [
+        '1) المصدر + وحدة الضخ',
+        '2) رأس التحكم: فلاتر + تسميد + عدادات + محابس',
+        '3) الخطوط الرئيسية',
+        '4) الخطوط الفرعية',
+        '5) أجهزة الإضافة (نقاطات/رشاشات)'
+      ]
+    },
+    en: {
+      title: 'Stages of a pressurized irrigation network',
+      prompt: 'Draw five boxes in order from the source to the plant, each labelled with the stage name, joined by arrows showing the direction of flow.',
+      labels: [
+        '1) Source + pumping unit',
+        '2) Control head: filters, fertigation, meters, valves',
+        '3) Mainlines',
+        '4) Sub-mains',
+        '5) Application devices (drippers/sprinklers)'
+      ]
+    }
+  },
+  {
+    id: 'moisture',
+    svg: '<svg viewBox="0 0 1000 460" role="img" style="direction:ltr;width:100%;height:auto;display:block"><defs><linearGradient id="gwater_moisture" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#63c6e6"/><stop offset="1" stop-color="#1c7fa3"/></linearGradient><linearGradient id="gsoil_moisture" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a6a48"/><stop offset="1" stop-color="#5b452c"/></linearGradient><marker id="ar_moisture" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4fb3d9"/></marker><marker id="arw_moisture" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#e9f1f6"/></marker></defs><rect x="300" y="70" width="280" height="320" fill="url(#gsoil_moisture)"/><rect x="300" y="70" width="280" height="56" fill="#4fb3d9" opacity=".5"/><line x1="300" y1="126" x2="580" y2="126" stroke="#e9f1f6" stroke-width="3" stroke-dasharray="7 5"/><rect x="300" y="126" width="280" height="196" fill="#58c08a" opacity=".2"/><line x1="300" y1="322" x2="580" y2="322" stroke="#d9b27a" stroke-width="3" stroke-dasharray="7 5"/><rect x="300" y="322" width="280" height="68" fill="#3a2c1c" opacity=".7"/><rect x="300" y="70" width="280" height="320" rx="8" fill="none" stroke="#3a2c1c" stroke-width="2"/><text x="440" y="104" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="20" font-weight="700" fill="#e9f1f6" opacity="1">تشبع</text><text x="440" y="226" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="26" font-weight="700" fill="#58c08a" opacity="1">TAW</text><text x="440" y="252" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="18" font-weight="400" fill="#58c08a" opacity="1">ماء ميسر</text><text x="440" y="356" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="18" font-weight="400" fill="#d9b27a" opacity="1">ماء غير ميسر</text><text x="975" y="96" text-anchor="end" font-family="Segoe UI, Tahoma, sans-serif" font-size="21" font-weight="700" fill="#e9f1f6" opacity="1">التشبع Saturation</text><text x="975" y="120" text-anchor="end" font-family="Segoe UI, Tahoma, sans-serif" font-size="16" font-weight="400" fill="#9fc4e8" opacity="1">كل المسام مليانة · شد 0 بار</text><text x="975" y="156" text-anchor="end" font-family="Segoe UI, Tahoma, sans-serif" font-size="21" font-weight="700" fill="#e9f1f6" opacity="1">السعة الحقلية FC</text><text x="975" y="180" text-anchor="end" font-family="Segoe UI, Tahoma, sans-serif" font-size="16" font-weight="400" fill="#9fc4e8" opacity="1">شد −0.33 بار بعد 24–48 ساعة صرف</text><text x="975" y="240" text-anchor="end" font-family="Segoe UI, Tahoma, sans-serif" font-size="21" font-weight="700" fill="#58c08a" opacity="1">الماء الميسر الكلي TAW</text><text x="975" y="264" text-anchor="end" font-family="Segoe UI, Tahoma, sans-serif" font-size="16" font-weight="400" fill="#9fc4e8" opacity="1">بين FC و PWP — اللي الجذور تشربه</text><text x="975" y="348" text-anchor="end" font-family="Segoe UI, Tahoma, sans-serif" font-size="21" font-weight="700" fill="#d9b27a" opacity="1">نقطة الذبول الدائم PWP</text><text x="975" y="372" text-anchor="end" font-family="Segoe UI, Tahoma, sans-serif" font-size="16" font-weight="400" fill="#9fc4e8" opacity="1">شد −15 بار — الماء يتعلق بالحبيبات</text><text x="500" y="40" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="24" font-weight="700" fill="#e9f1f6" opacity="1">ثوابت رطوبة التربة</text><text x="500" y="432" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="19" font-weight="400" fill="#9fc4e8" opacity="1">RAW = p × TAW — الجزء المسموح استنزافه قبل الري (p = 0.40 – 0.55)</text></svg>',
+    ar: {
+      title: 'ثوابت رطوبة التربة',
+      prompt: 'ارسم شريط أفقي للتربة من التشبع لنقطة الذبول، وحدد عليه النقاط الثلاثة بأرقام الشد، وظلل الجزء اللي فيه الماء الميسر.',
+      labels: [
+        'التشبع — شد 0 بار',
+        'السعة الحقلية FC — شد −0.33 بار',
+        'نقطة الذبول PWP — شد −15 بار',
+        'TAW = من FC لـ PWP · والماء الميسر بينهم'
+      ]
+    },
+    en: {
+      title: 'Soil moisture constants',
+      prompt: 'Draw a horizontal soil bar from saturation to wilting point, mark the three points with their tensions, and shade the available-water part.',
+      labels: [
+        'Saturation — 0 bar',
+        'Field capacity — −0.33 bar',
+        'Wilting point — −15 bar',
+        'TAW = from FC to PWP · available water between them'
+      ]
+    }
+  },
+  {
+    id: 'kc',
+    svg: '<svg viewBox="0 0 1000 420" role="img" style="direction:ltr;width:100%;height:auto;display:block"><defs><linearGradient id="gwater_kc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#63c6e6"/><stop offset="1" stop-color="#1c7fa3"/></linearGradient><linearGradient id="gsoil_kc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a6a48"/><stop offset="1" stop-color="#5b452c"/></linearGradient><marker id="ar_kc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4fb3d9"/></marker><marker id="arw_kc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#e9f1f6"/></marker></defs><line x1="90" y1="320" x2="940" y2="320" stroke="#9fc4e8" stroke-width="2.5"/><line x1="90" y1="320" x2="90" y2="60" stroke="#9fc4e8" stroke-width="2.5"/><text x="60" y="70" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="20" font-weight="400" fill="#e9f1f6" opacity="1">Kc</text><text x="60" y="300" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="18" font-weight="400" fill="#9fc4e8" opacity="1">0</text><text x="60" y="150" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="18" font-weight="400" fill="#9fc4e8" opacity="1">1.0</text><rect x="90" y="60" width="180" height="260" fill="#0f2027" opacity=".55"/><line x1="270" y1="60" x2="270" y2="320" stroke="#1f3a48" stroke-width="1.5"/><text x="180" y="348" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="21" font-weight="700" fill="#e9f1f6" opacity="1">البداية</text><text x="180" y="372" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="16" font-weight="400" fill="#9fc4e8" opacity="1">Initial</text><text x="180" y="396" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="17" font-weight="400" fill="#58c08a" opacity="1">0.3 – 0.5</text><rect x="270" y="60" width="200" height="260" fill="#0f2027" opacity=".55"/><line x1="470" y1="60" x2="470" y2="320" stroke="#1f3a48" stroke-width="1.5"/><text x="370" y="348" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="21" font-weight="700" fill="#e9f1f6" opacity="1">النمو الخضري</text><text x="370" y="372" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="16" font-weight="400" fill="#9fc4e8" opacity="1">Development</text><text x="370" y="396" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="17" font-weight="400" fill="#58c08a" opacity="1">يرتفع</text><rect x="470" y="60" width="230" height="260" fill="#0f2027" opacity=".55"/><line x1="700" y1="60" x2="700" y2="320" stroke="#1f3a48" stroke-width="1.5"/><text x="585" y="348" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="21" font-weight="700" fill="#e9f1f6" opacity="1">منتصف الموسم</text><text x="585" y="372" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="16" font-weight="400" fill="#9fc4e8" opacity="1">Mid-season</text><text x="585" y="396" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="17" font-weight="400" fill="#58c08a" opacity="1">1.05 – 1.20</text><rect x="700" y="60" width="240" height="260" fill="#0f2027" opacity=".55"/><line x1="940" y1="60" x2="940" y2="320" stroke="#1f3a48" stroke-width="1.5"/><text x="820" y="348" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="21" font-weight="700" fill="#e9f1f6" opacity="1">النضج والحصاد</text><text x="820" y="372" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="16" font-weight="400" fill="#9fc4e8" opacity="1">Late season</text><text x="820" y="396" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="17" font-weight="400" fill="#58c08a" opacity="1">ينخفض</text><path d="M90 270 L200 260 L270 250 L400 170 L470 140 L600 138 L700 150 L820 220 L940 250" stroke="#4fb3d9" stroke-width="5" fill="none" stroke-linejoin="round"/><circle cx="90" cy="270" r="4" fill="#4fb3d9"/><circle cx="200" cy="260" r="4" fill="#4fb3d9"/><circle cx="270" cy="250" r="4" fill="#4fb3d9"/><circle cx="400" cy="170" r="4" fill="#4fb3d9"/><circle cx="470" cy="140" r="4" fill="#4fb3d9"/><circle cx="600" cy="138" r="4" fill="#4fb3d9"/><circle cx="700" cy="150" r="4" fill="#4fb3d9"/><circle cx="820" cy="220" r="4" fill="#4fb3d9"/><circle cx="940" cy="250" r="4" fill="#4fb3d9"/><text x="500" y="34" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="22" font-weight="700" fill="#e9f1f6" opacity="1">ETc = Kc × ETo — معامل المحصول بيتغير مع مرحلة النمو</text></svg>',
+    ar: {
+      title: 'منحنى معامل المحصول Kc',
+      prompt: 'ارسم محورين: أفقي للأطوار ورأسي لـKc، وارسم المنحنى من التأسيس لحد النضج، وحط قيمة Kc عند كل طور.',
+      labels: [
+        'التأسيس 0.3–0.5',
+        'النمو الخضري (بيزيد)',
+        'التزهير / منتصف الموسم 1.05–1.15 (القمة)',
+        'النضج 0.4–0.6 (بينزل)'
+      ]
+    },
+    en: {
+      title: 'Crop coefficient (Kc) curve',
+      prompt: 'Draw two axes, stages across and Kc up, plot the curve from establishment to ripening, and write the Kc value at each stage.',
+      labels: [
+        'Establishment 0.3–0.5',
+        'Vegetative (rising)',
+        'Flowering / mid-season 1.05–1.15 (peak)',
+        'Ripening 0.4–0.6 (falling)'
+      ]
+    }
+  },
+  {
+    id: 'matrix',
+    svg: '',
+    ar: {
+      title: 'جدول التقاطع',
+      prompt: 'ارسم جدول 5 صفوف (الأطوار) × 4 أعمدة (الشهور) فاضي، وحط فوق كل عمود عدد أيام الشهر، وفي آخر عمود الإجمالي — وبعدين املاه بأرقام مسألة القمح.',
+      labels: [
+        'صفوف = الأطوار الخمسة',
+        'أعمدة = شهور الموسم',
+        'عدد أيام كل شهر فوق العمود',
+        'مجموع كل عمود = أيام الشهر',
+        'مجموع كل صف = مدة الطور'
+      ],
+      table: {
+        head: ['الطور', 'نوفمبر', 'ديسمبر', 'يناير', 'فبراير'],
+        rows: [
+          ['التأسيس', '15', '—', '—', '—'],
+          ['النمو الخضري', '15', '20', '—', '—'],
+          ['التزهير', '—', '11', '29', '—'],
+          ['تكوين المحصول', '—', '—', '2', '18'],
+          ['النضج', '—', '—', '—', '10'],
+          ['الإجمالي', '30', '31', '31', '28']
+        ]
+      }
+    },
+    en: {
+      title: 'The intersection matrix',
+      prompt: 'Draw an empty 5-row (stages) by 4-column (months) grid, put each month day count above its column and a total column at the end, then fill it with the wheat problem numbers.',
+      labels: [
+        'Rows = the five stages',
+        'Columns = the season months',
+        'Day count of each month above its column',
+        'Column total = days in that month',
+        'Row total = length of that stage'
+      ],
+      table: {
+        head: ['Stage', 'November', 'December', 'January', 'February'],
+        rows: [
+          ['Establishment', '15', '—', '—', '—'],
+          ['Vegetative', '15', '20', '—', '—'],
+          ['Flowering', '—', '11', '29', '—'],
+          ['Yield formation', '—', '—', '2', '18'],
+          ['Ripening', '—', '—', '—', '10'],
+          ['Total', '30', '31', '31', '28']
+        ]
+      }
+    }
+  }
+];
+
+/* ================= نظرة عامة ================= */
+window.OVERVIEW = {
+  ar: {
+    intro: 'غرفة حل الفاينل للري والصرف: كل أسئلة الري والصرف اللي جاية في الفاينل — الاختياري كله، الصح والغلط، المقالي، والمسألتين — محلولة ومشروحة، وبتتصحح معاك على طول أو في الآخر زي ما تحب.',
+    mapTitle: 'خريطة الفاينل — إيه اللي جاي في الري والصرف',
+    map: [
+      ['Part 1 — Section 1B (اختياري)', 'الأسئلة 31 – 50', '20 سؤال'],
+      ['Part 2 — صح / خطأ', 'الأسئلة 15 – 20', '6 أسئلة'],
+      ['Part 3 — مسائل حسابية', 'Problem 3 (قمح) · Problem 4 (ذرة)', 'مسألتين'],
+      ['Part 5 — Section 5A (مقالي)', 'المقالي 1 – 3', '3 أسئلة']
+    ],
+    mapNote: 'باقي الملف (ميكنة، تريلات، 4WD/2WD، رسم) مش ضمن مادة الري — له غرفة تانية.',
+    lawsTitle: 'القوانين اللي كل المسائل بتتحل بيها',
+    laws: [
+      ['ETc = ETo × Kc', 'احتياج المحصول = طلب الجو × معامل المحصول'],
+      ['IR = ETc − المطر الفعال', 'لو الناتج سالب → اكتب 0 (فايض)'],
+      ['TFC = (W × S) ÷ 4.2', 'بالفدان/ساعة · وللهكتار اقسم على 10'],
+      ['Ef = (AFC ÷ TFC) × 100', 'الكفاءة دايمًا أقل من 100%'],
+      ['TAW = (FC − PWP) × عمق الجذور', 'الماء الميسر الكلي'],
+      ['الحجم = العمق (م) × المساحة (م²)', '1 هكتار = 10,000 م² · 1 فدان = 4,200 م²']
+    ],
+    tipsTitle: 'ملاحظات تسهّل الحل',
+    tips: [
+      ['أغلب الاختيارات الإجابة الطويلة', 'في بنك الأسئلة ده الاختيار الصح غالبًا هو أطول اختيار، خصوصًا لما يكون فيه رقمين أو اسم إنجليزي جنب العربي. لو محتار، الإجابة الأطول بتبقى هي الصح أكتر من غيرها — بس اتأكد إن الأرقام اللي فيها مظبوطة.'],
+      ['احفظ السؤال والإجابة', 'دوس النجمة جنب أي سؤال، هيتحفظ بالحل بتاعه في «محفوظاتي» وترجعله في أي وقت وتقدر تنسخه أو تطبعه.'],
+      ['التواريخ وأيام الشهور', 'نوفمبر 30 · ديسمبر 31 · يناير 31 · فبراير 28. أي مجموع مش 120 يوم في مسألة القمح يبقى فيه غلط.'],
+      ['يوم الزراعة محسوب', 'في مسألة الذرة: من 15 لـ 31 مايو = 17 يوم (31 − 15 + 1) مش 16.'],
+      ['الوحدات قبل الأرقام', 'مم ← متر: اقسم على 1,000. هكتار ← م²: اضرب في 10,000. فدان ← م²: اضرب في 4,200.'],
+      ['الترتيب اللي بيتصحح عليه', 'جدول التقاطع ← ETc لكل شهر ← IR = ETc − المطر ← إجمالي العمق ← الحجم. لو بدأت بالحجم هتتلخبط.']
+    ],
+    modesTitle: 'طريقتين للحل',
+    modes: [
+      ['حل وتصحيح مباشر', 'تختار الإجابة فيظهر فورًا صح ولا غلط، مع شرح الحل والملاحظة. مناسبة للفهم أول مرة.'],
+      ['حل وتصحيح في الآخر', 'تجاوب على الكل من غير ما تشوف حاجة، وفي الآخر تدوس «صحّح الإجابات» يطلعلك مجموعك والأجزاء اللي تراجعها. مناسبة للامتحان الحقيقي.']
+    ],
+    sourceTitle: 'المصدر',
+    source: 'الأسئلة من ملف الفاينل الخاص بك (بنك أسئلة BATU — إعداد أ.د. هاني مهنا ود. أحمد السرجاني)، الجزء الخاص بالري والصرف. الإجابات محلولة ومراجعة على محاضرات المادة. الملف الأصلي مفيهوش صفحة مفتاح إجابات، فلو الأستاذ نزّل مفتاح رسمي بنراجع عليه.'
+  },
+  en: {
+    intro: 'The irrigation and drainage final room: every irrigation question in the final — all the multiple choice, true/false, the essays and both problems — solved and explained, graded instantly or at the end, whichever you pick.',
+    mapTitle: 'What the final covers in irrigation',
+    map: [
+      ['Part 1 — Section 1B (MCQ)', 'Questions 31 – 50', '20 questions'],
+      ['Part 2 — True / False', 'Questions 15 – 20', '6 questions'],
+      ['Part 3 — Calculation problems', 'Problem 3 (wheat) · Problem 4 (maize)', '2 problems'],
+      ['Part 5 — Section 5A (essays)', 'Essays 1 – 3', '3 questions']
+    ],
+    mapNote: 'The rest of the file (mechanization, trailers, 4WD/2WD, drawings) is not irrigation — it has its own room.',
+    lawsTitle: 'The formulas every problem is solved with',
+    laws: [
+      ['ETc = ETo × Kc', 'Crop requirement = atmospheric demand × crop coefficient'],
+      ['IR = ETc − effective rainfall', 'Negative result → write 0 (surplus)'],
+      ['TFC = (W × S) ÷ 4.2', 'Feddan per hour; divide by 10 for hectares'],
+      ['Ef = (AFC ÷ TFC) × 100', 'Efficiency is always under 100%'],
+      ['TAW = (FC − PWP) × root depth', 'Total available water'],
+      ['Volume = depth (m) × area (m²)', '1 ha = 10,000 m² · 1 feddan = 4,200 m²']
+    ],
+    tipsTitle: 'Notes that make solving easier',
+    tips: [
+      ['The long option is usually the answer', 'In this bank the correct choice is often the longest one, especially when it carries two figures or an English term next to the Arabic. When you are stuck, the longest option is right more often than the others. Still check that its numbers are the right ones.'],
+      ['Save a question and its answer', 'Tap the star next to any question and it is saved with its solution in «Saved», where you can return to it, copy it or print it.'],
+      ['Dates and month lengths', 'November 30, December 31, January 31, February 28. Any total other than 120 days in the wheat problem means a mistake.'],
+      ['The sowing day counts', 'In the maize problem, 15 to 31 May is 17 days (31 − 15 + 1), not 16.'],
+      ['Units before numbers', 'mm to m: divide by 1,000. Hectares to m²: multiply by 10,000. Feddans to m²: multiply by 4,200.'],
+      ['The order it is marked in', 'Intersection table, then monthly ETc, then IR = ETc − rainfall, then total depth, then volume. Starting with the volume gets confusing.']
+    ],
+    modesTitle: 'Two ways to solve',
+    modes: [
+      ['Instant correction', 'Pick an answer and you immediately see right or wrong plus the full solution and the note. Best for learning it the first time.'],
+      ['Correction at the end', 'Answer everything without feedback, then press «Grade my answers» for your score and the parts to review. Best for a real exam run.']
+    ],
+    sourceTitle: 'Source',
+    source: 'The questions come from your own final file (the BATU question bank by Prof. Hany Mohanna and Dr. Ahmed El-Sergany), the irrigation and drainage part. Answers are solved and checked against the course lectures. The original file has no answer key page, so if your professor releases an official key it gets checked against it.'
+  }
+};
+</script>
+<script>/* ================= app part 1: state, i18n, MCQ + True/False ================= */
+(function(){
+'use strict';
+var S = {
+  lang: localStorage.getItem('fi_lang') || 'ar',
+  theme: localStorage.getItem('fi_theme') || 'light',
+  fs: localStorage.getItem('fi_fs') || 16,
+  mode: {mcq:localStorage.getItem('fi_mode_mcq')||'instant', tf:localStorage.getItem('fi_mode_tf')||'instant', ess:localStorage.getItem('fi_mode_ess')||'instant', prob:localStorage.getItem('fi_mode_prob')||'instant'},
+  ans: JSON.parse(localStorage.getItem('fi_ans')||'{}'),
+  saved: JSON.parse(localStorage.getItem('fi_saved')||'[]'),
+  draw: JSON.parse(localStorage.getItem('fi_draw')||'{}'),
+  checks: JSON.parse(localStorage.getItem('fi_checks')||'{}')
+};
+var L = S.lang;
+function t(o){ return o && (o[L]!==undefined ? o[L] : o.ar); }
+function $(s,r){ return (r||document).querySelector(s); }
+function $$(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); }
+function save(){ localStorage.setItem('fi_ans',JSON.stringify(S.ans)); }
+function saveSaved(){ localStorage.setItem('fi_saved',JSON.stringify(S.saved)); }
+function saveDraw(){ localStorage.setItem('fi_draw',JSON.stringify(S.draw)); }
+function saveChecks(){ localStorage.setItem('fi_checks',JSON.stringify(S.checks)); }
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function toast(msg){
+  var el = $('#toast'); if(!el) return;
+  el.textContent = msg; el.classList.add('show');
+  clearTimeout(el._t); el._t = setTimeout(function(){ el.classList.remove('show'); },2200);
+}
+function num(v){
+  if(v===null||v===undefined) return null;
+  var s = String(v).replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d);})
+                   .replace(/[٫,]/g,'.').replace(/\s/g,'').replace(/[^\d.\-]/g,'');
+  if(!s) return null; var f = parseFloat(s); return isNaN(f)?null:f;
+}
+function close(a,b,tol){ if(a===null||b===null) return false; return Math.abs(a-b) <= Math.max(Math.abs(b)*tol, tol*0.5+1e-9); }
+
+/* ---------- UI strings ---------- */
+var U = {
+  ar:{nav:{overview:'نظرة عامة',mcq:'اختيار من متعدد',tf:'صح / خطأ',ess:'المقالي',prob:'مسائل الجدول',draw:'الرسمات',saved:'محفوظاتي'},
+      instant:'حل وتصحيح مباشر',end:'حل وتصحيح في الآخر',check:'صحّح الإجابات',reset:'ابدأ من جديد',
+      correct:'إجابة صح',wrong:'إجابة غلط',explain:'شرح الحل',note:'ملاحظة تسهّل الحل',answer:'الإجابة',
+      save:'احفظ السؤال والإجابة',unsave:'شيله من المحفوظات',savedOk:'اتحفظ في محفوظاتي',unsavedOk:'اتشال من المحفوظات',
+      score:'النتيجة',of:'من',unanswered:'سؤال من غير إجابة',reviewParts:'الأجزاء اللي تراجعها',
+      allRight:'كل الإجابات صح، مفيش حاجة تراجعها.',noAns:'لسه مجاوبتش على حاجة.',
+      settings:'الإعدادات',theme:'المظهر',light:'نهاري',dark:'ليلي',sepia:'ورقي',fontSize:'حجم الخط',font:'الخط',
+      lang:'اللغة',showExplain:'إظهار الشرح بعد التصحيح دايمًا',print:'طباعة',search:'بحث في الأسئلة',
+      searchPh:'اكتب كلمة من السؤال…',nothing:'مفيش نتائج',savedEmpty:'مفيش أسئلة محفوظة لسه. دوس النجمة جنب أي سؤال.',
+      savedTitle:'الأسئلة المحفوظة',copy:'انسخ',copied:'اتنسخ',clearSaved:'امسح الكل',
+      essWrite:'اكتب إجابتك هنا…',essCheck:'صحّح إجابتي',essModel:'الإجابة النموذجية',essFull:'الإجابة الكاملة',
+      essShort:'ملخص قصير',essLong:'ملخص مطوّل',essPts:'نقط الإجابة',essHit:'جبت',essMiss:'ناقص',
+      essEmpty:'اكتب إجابتك الأول وبعدين دوس تصحيح.',essScore:'تغطية إجابتك',
+      given:'المعطيات',steps:'الحل الكامل خطوة بخطوة',showSteps:'اعرض الحل الكامل',hideSteps:'اقفل الحل',
+      matrixTitle:'1) جدول التقاطع — اكتب أيام كل طور في كل شهر',matrixHint:'خانة فاضية = مفيش أيام من الطور في الشهر ده. اكتب 0 أو سيبها فاضية.',
+      etcTitle:'2) ETc و IR لكل شهر',etcHint:'ETc = أيام الطور × Kc × ETo. المطر معطى، وIR = ETc − المطر (لو سالب اكتب 0).',
+      totalTitle:'3) الإجماليات والحجم',depth:'إجمالي عمق الري (مم)',volume:'حجم المياه (م³)',perHa:'نصيب الهكتار (م³/هكتار)',
+      verify:'تحقق',cellOk:'صح',cellBad:'راجع الخانة دي',rowTotal:'الإجمالي',
+      drawTitle:'ارسم بنفسك',drawPrompt:'المطلوب في الرسمة',drawLabels:'العناصر اللي لازم تكون في رسمتك',
+      showRef:'شوف الرسمة الأصلية',hideRef:'اقفل الرسمة الأصلية',clearDraw:'امسح الرسمة',undo:'رجّع',pen:'قلم',eraser:'ممحاة',
+      drawSaved:'رسمتك محفوظة على جهازك',drawDone:'خلصت الرسمة',
+      back:'رجوع',exam:'الفاينل القادم',subj:'الري والصرف',bookmarks:'المحفوظات'},
+  en:{nav:{overview:'Overview',mcq:'Multiple choice',tf:'True / False',ess:'Essays',prob:'Table problems',draw:'Drawings',saved:'Saved'},
+      instant:'Instant correction',end:'Correction at the end',check:'Grade my answers',reset:'Start over',
+      correct:'Correct',wrong:'Wrong',explain:'How to solve it',note:'Solving note',answer:'Answer',
+      save:'Save question and answer',unsave:'Remove from saved',savedOk:'Saved',unsavedOk:'Removed from saved',
+      score:'Score',of:'of',unanswered:'unanswered',reviewParts:'Parts to review',
+      allRight:'All correct, nothing to review.',noAns:'Nothing answered yet.',
+      settings:'Settings',theme:'Theme',light:'Light',dark:'Dark',sepia:'Paper',fontSize:'Font size',font:'Font',
+      lang:'Language',showExplain:'Always show the explanation after grading',print:'Print',search:'Search questions',
+      searchPh:'Type a word from the question…',nothing:'No results',savedEmpty:'Nothing saved yet. Tap the star next to a question.',
+      savedTitle:'Saved questions',copy:'Copy',copied:'Copied',clearSaved:'Clear all',
+      essWrite:'Write your answer here…',essCheck:'Grade my answer',essModel:'Model answer',essFull:'Full answer',
+      essShort:'Short summary',essLong:'Longer summary',essPts:'Answer points',essHit:'got',essMiss:'missing',
+      essEmpty:'Write your answer first, then grade it.',essScore:'Your coverage',
+      given:'Given',steps:'Full solution step by step',showSteps:'Show the full solution',hideSteps:'Hide the solution',
+      matrixTitle:'1) Intersection table — write each stage\'s days in each month',matrixHint:'An empty cell means no days of that stage in that month. Write 0 or leave it empty.',
+      etcTitle:'2) ETc and IR per month',etcHint:'ETc = stage days × Kc × ETo. Rainfall is given, and IR = ETc − rainfall (write 0 if negative).',
+      totalTitle:'3) Totals and volume',depth:'Total irrigation depth (mm)',volume:'Water volume (m³)',perHa:'Per hectare (m³/ha)',
+      verify:'Check',cellOk:'Correct',cellBad:'Check this cell',rowTotal:'Total',
+      drawTitle:'Draw it yourself',drawPrompt:'What to draw',drawLabels:'Elements your drawing must have',
+      showRef:'Show the original figure',hideRef:'Hide the original figure',clearDraw:'Clear drawing',undo:'Undo',pen:'Pen',eraser:'Eraser',
+      drawSaved:'Your drawing is saved on this device',drawDone:'Drawing done',
+      back:'Back',exam:'The coming final',subj:'Irrigation & Drainage',bookmarks:'Bookmarks'}};
+function u(k){ return U[L][k]!==undefined ? U[L][k] : k; }
+
+/* ---------- icons ---------- */
+var IC = {
+  drop:'<path d="M12 2.7 6.3 9a8 8 0 1 0 11.4 0Z"/>',
+  grid:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
+  check:'<path d="M20 6 9 17l-5-5"/>',
+  pen:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
+  calc:'<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h8"/>',
+  star:'<path d="m12 3 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3-5.8 3 1.1-6.5L2.6 9.8l6.5-.9Z"/>',
+  starFill:'<path d="m12 3 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3-5.8 3 1.1-6.5L2.6 9.8l6.5-.9Z" fill="currentColor"/>',
+  info:'<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>',
+  gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 15H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 10 4.1V4a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0 1.2 2.9H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/>',
+  search:'<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+  lang:'<path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/>',
+  print:'<path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v8H6z"/>',
+  book:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/>',
+  x:'<path d="M18 6 6 18M6 6l12 12"/>',
+  bulb:'<path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2Z"/>',
+  table:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/>',
+  layers:'<path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 17l9 5 9-5"/>',
+  trash:'<path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/>',
+  undo:'<path d="M3 7v6h6"/><path d="M3 13a9 9 0 1 0 3-7"/>',
+  eye:'<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>',
+  eyeoff:'<path d="M9.9 5.2A9.8 9.8 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.3 4.2M6.6 6.6A17 17 0 0 0 2 12s3.6 7 10 7a9.6 9.6 0 0 0 4-.9"/><path d="m2 2 20 20"/>',
+  play:'<path d="m6 3 15 9-15 9V3Z"/>',
+  list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>'
+};
+function ico(name,cls){ return '<svg class="ico '+(cls||'')+'" viewBox="0 0 24 24" aria-hidden="true">'+(IC[name]||'')+'</svg>'; }
+
+/* ---------- mode toggle html ---------- */
+function modeHtml(key){
+  var m = S.mode[key];
+  return '<div class="modes" data-mode-for="'+key+'">'+
+    '<button data-mode="instant" class="'+(m==='instant'?'active':'')+'">'+ico('play')+u('instant')+'</button>'+
+    '<button data-mode="end" class="'+(m==='end'?'active':'')+'">'+ico('check')+u('end')+'</button></div>';
+}
+function setMode(key,m){
+  S.mode[key]=m; localStorage.setItem('fi_mode_'+key,m);
+  $$('[data-mode-for="'+key+'"] button').forEach(function(b){ b.classList.toggle('active', b.dataset.mode===m); });
+  if(key==='mcq') renderMCQ(); if(key==='tf') renderTF();
+  if(key==='ess' && window.renderEssays) window.renderEssays();
+  if(key==='prob' && window.renderProblems) window.renderProblems();
+}
+
+/* ---------- bookmark ---------- */
+function isSaved(id){ return S.saved.some(function(x){ return x.id===id; }); }
+function toggleSave(id,kind){
+  var i = S.saved.findIndex(function(x){ return x.id===id; });
+  if(i>-1){ S.saved.splice(i,1); toast(u('unsavedOk')); }
+  else {
+    var item = buildSaved(id,kind);
+    if(item){ S.saved.push(item); toast(u('savedOk')); }
+  }
+  saveSaved(); refreshStars(); if(location.hash==='#saved') renderSaved();
+}
+function buildSaved(id,kind){
+  if(kind==='mcq'||kind==='tf'){
+    var arr = kind==='mcq'?window.MCQ:window.TF;
+    var q = arr.find(function(x){ return (kind+'-'+x.n)===id || String(x.n)===id; });
+    if(!q) return null;
+    var a = t(q);
+    var ansTxt = kind==='mcq' ? a.opts[a.ans] : (q.ans? (L==='ar'?'صح':'True') : (L==='ar'?'خطأ':'False'));
+    return {id:kind+'-'+q.n, kind:kind, n:q.n, q:a.q, a:ansTxt, why:a.why, note:a.note, lang:L};
+  }
+  if(kind==='ess'){
+    var e = window.ESSAYS.find(function(x){ return 'ess-'+x.n === String(id); });
+    if(!e) return null;
+    var ea = t(e);
+    var brief = (ea.short||'').replace(/<br\s*\/?>/g,' — ').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
+    return {id:'ess-'+e.n, kind:'ess', n:e.n, q:ea.q, a:brief, why:'', note:'', lang:L};
+  }
+  return null;
+}
+function refreshStars(){
+  $$('[data-save]').forEach(function(b){
+    var on = isSaved(b.dataset.save);
+    b.classList.toggle('on',on);
+    b.innerHTML = ico(on?'starFill':'star');
+  });
+}
+
+/* ---------- MCQ ---------- */
+function qCard(q,kind){
+  var a = t(q), id = kind+'-'+q.n, st = S.ans[id];
+  var testing = S.mode[kind==='mcq'?'mcq':'tf']==='end';
+  var answered = st && (st.pick!==undefined && st.pick!==null);
+  var graded = testing ? (st && st.graded) : answered;
+  var html = '<div class="qcard" data-qid="'+id+'" data-kind="'+kind+'" data-n="'+q.n+'">'+
+    '<div class="qtop"><div class="qnum">'+q.n+'</div><div class="qtext">'+esc(a.q)+'</div>'+
+    '<div class="qacts"><button class="mini'+(isSaved(id)?' on':'')+'" data-save="'+id+'" title="'+u('save')+'">'+ico(isSaved(id)?'starFill':'star')+'</button></div></div>';
+  if(kind==='mcq'){
+    html += '<div class="opts">';
+    a.opts.forEach(function(o,i){
+      var cls='';
+      if(answered && st.pick===i) cls = graded ? (i===a.ans?'good':'bad') : 'sel';
+      if(graded && i===a.ans && st.pick!==i) cls='good';
+      html += '<button class="opt '+cls+(graded?' locked':'')+'" data-o="'+i+'"><span class="k">'+(L==='ar'?['أ','ب','ج','د'][i]:['A','B','C','D'][i])+'</span><span class="tx">'+esc(o)+'</span></button>';
+    });
+    html += '</div>';
+  } else {
+    var tv = L==='ar'?['صح','خطأ']:['True','False'];
+    html += '<div class="tf-row">';
+    [0,1].forEach(function(i){
+      var val = i===0;
+      var cls='';
+      if(answered && st.pick===val) cls = graded ? (val===q.ans?'good':'bad') : 'sel';
+      if(graded && q.ans===val && st.pick!==val) cls='good';
+      html += '<button class="opt '+cls+(graded?' locked':'')+'" data-tf="'+val+'"><span class="tx">'+tv[i]+'</span></button>';
+    });
+    html += '</div>';
+  }
+  if(graded){
+    var ok = kind==='mcq' ? st.pick===a.ans : st.pick===q.ans;
+    html += '<div class="note">'+ico('bulb')+'<div><b>'+u('note')+':</b> '+esc(a.note)+'</div></div>';
+    html += '<div class="explain"><div class="lbl">'+ico('info')+u('explain')+'</div>'+
+      '<div class="ans-line'+(ok?'':' bad')+'">'+(ok?u('correct'):u('wrong'))+' — '+u('answer')+': '+
+      (kind==='mcq'?esc(a.opts[a.ans]):(q.ans?(L==='ar'?'صح':'True'):(L==='ar'?'خطأ':'False')))+'</div>'+
+      '<div style="margin-top:6px">'+a.why+'</div></div>';
+  }
+  return html+'</div>';
+}
+function bindQuiz(root,kind){
+  root.addEventListener('click',function(e){
+    var opt = e.target.closest('.opt'); if(!opt) return;
+    var card = opt.closest('.qcard'); if(!card) return;
+    var id = card.dataset.qid, n = parseInt(card.dataset.n,10);
+    var arr = kind==='mcq'?window.MCQ:window.TF;
+    var q = arr.find(function(x){ return x.n===n; });
+    var testing = S.mode[kind]==='end';
+    var st = S.ans[id]||{};
+    if(!testing && st.pick!==undefined && st.pick!==null && st.graded!==false) return;
+    if(testing && st.graded) return;
+    if(kind==='mcq'){
+      st.pick = parseInt(opt.dataset.o,10);
+    } else {
+      st.pick = opt.dataset.tf==='true';
+    }
+    if(!testing) st.graded = true;
+    S.ans[id]=st; save();
+    if(!testing){ reRenderCard(card,kind,q); }
+    else {
+      $$('.opt',card).forEach(function(o){ o.classList.remove('sel'); });
+      opt.classList.add('sel');
+      autoCheck(kind);
+    }
+  });
+}
+function reRenderCard(card,kind,q){
+  var tmp = document.createElement('div');
+  tmp.innerHTML = qCard(q,kind);
+  card.replaceWith(tmp.firstChild);
+  refreshStars();
+}
+function autoCheck(kind){
+  var arr = kind==='mcq'?window.MCQ:window.TF;
+  var all = arr.every(function(q){ var st=S.ans[kind+'-'+q.n]; return st && st.pick!==undefined && st.pick!==null; });
+  if(all) gradeAll(kind);
+}
+function gradeAll(kind){
+  var arr = kind==='mcq'?window.MCQ:window.TF;
+  arr.forEach(function(q){
+    var id = kind+'-'+q.n, st = S.ans[id]||{};
+    st.graded = true; S.ans[id]=st;
+  });
+  save();
+  if(kind==='mcq') renderMCQ(true); else renderTF(true);
+}
+function resetQuiz(kind){
+  var arr = kind==='mcq'?window.MCQ:window.TF;
+  arr.forEach(function(q){ delete S.ans[kind+'-'+q.n]; });
+  save();
+  if(kind==='mcq') renderMCQ(); else renderTF();
+}
+function scoreBox(kind){
+  var arr = kind==='mcq'?window.MCQ:window.TF;
+  var right=0, wrong=0, blank=0, weak={};
+  arr.forEach(function(q){
+    var st = S.ans[kind+'-'+q.n];
+    if(!st || st.pick===undefined || st.pick===null){ blank++; return; }
+    var ok = kind==='mcq' ? st.pick===t(q).ans : st.pick===q.ans;
+    if(ok) right++; else { wrong++; weak[q.topic[L]]=1; }
+  });
+  var total = arr.length, pct = Math.round(right/total*100);
+  var html = '<div class="score-box"><div><span class="big">'+right+' / '+total+'</span> <span class="muted">— '+pct+'%</span></div>'+
+    '<div class="bar"><i style="width:'+pct+'%"></i></div>'+
+    '<div class="small muted">'+u('score')+': '+right+' '+u('correct')+' · '+wrong+' '+u('wrong')+(blank?' · '+blank+' '+u('unanswered'):'')+'</div>';
+  var ks = Object.keys(weak);
+  if(ks.length){
+    html += '<div style="margin-top:8px" class="small"><b>'+u('reviewParts')+':</b></div><ul>';
+    ks.forEach(function(k){ html += '<li>'+esc(k)+'</li>'; });
+    html += '</ul>';
+  } else if(right===total){ html += '<div class="small" style="margin-top:8px;color:var(--success)">'+u('allRight')+'</div>'; }
+  return html+'</div>';
+}
+function renderMCQ(afterGrade){
+  var root = $('#mcqList'); if(!root) return;
+  var testing = S.mode.mcq==='end';
+  var html = window.MCQ.map(function(q){ return qCard(q,'mcq'); }).join('');
+  root.innerHTML = html;
+  var sc = $('#mcqScore');
+  var anyGraded = window.MCQ.some(function(q){ var st=S.ans['mcq-'+q.n]; return st && st.graded; });
+  sc.innerHTML = (testing && anyGraded) ? scoreBox('mcq') : '';
+  $('#mcqEndBar').hidden = !testing;
+  $('#mcqCheckBtn').hidden = !testing || (anyGraded && window.MCQ.every(function(q){var st=S.ans['mcq-'+q.n]; return st&&st.graded;}));
+  refreshStars();
+  if(afterGrade && sc.innerHTML) sc.scrollIntoView({behavior:'smooth',block:'center'});
+}
+function renderTF(afterGrade){
+  var root = $('#tfList'); if(!root) return;
+  var testing = S.mode.tf==='end';
+  root.innerHTML = window.TF.map(function(q){ return qCard(q,'tf'); }).join('');
+  var sc = $('#tfScore');
+  var anyGraded = window.TF.some(function(q){ var st=S.ans['tf-'+q.n]; return st && st.graded; });
+  sc.innerHTML = (testing && anyGraded) ? scoreBox('tf') : '';
+  $('#tfEndBar').hidden = !testing;
+  $('#tfCheckBtn').hidden = !testing || (anyGraded && window.TF.every(function(q){var st=S.ans['tf-'+q.n]; return st&&st.graded;}));
+  refreshStars();
+  if(afterGrade && sc.innerHTML) sc.scrollIntoView({behavior:'smooth',block:'center'});
+}
+window.FI = {S:S,u:u,t:t,ico:ico,$:$,$$:$$,esc:esc,toast:toast,num:num,close:close,save:save,
+  saveDraw:saveDraw,saveChecks:saveChecks,modeHtml:modeHtml,setMode:setMode,refreshStars:refreshStars,
+  isSaved:isSaved,toggleSave:toggleSave,bindQuiz:bindQuiz,renderMCQ:renderMCQ,renderTF:renderTF,
+  gradeAll:gradeAll,resetQuiz:resetQuiz,scoreBox:scoreBox,L:function(){return L;},setL:function(v){L=v;}};
+})();
+
+/* ================= app part 2: essays, problems, drawings, saved, settings ================= */
+(function(){
+'use strict';
+var F = window.FI, S=F.S, u=F.u, t=F.t, ico=F.ico, $=F.$, $$=F.$$, esc=F.esc, num=F.num, close=F.close;
+
+/* ---------------- ESSAYS ---------------- */
+function essState(id){ return S.ans['ess-'+id] || {}; }
+function coverage(ess, txt){
+  var a = t(ess), low = (txt||'').toLowerCase();
+  var hits = a.pts.map(function(p){
+    var ok = p.k.some(function(k){ return low.indexOf(String(k).toLowerCase())>-1; });
+    return {ok:ok, label:L()==='ar'?p.ar:p.en};
+  });
+  var got = hits.filter(function(h){return h.ok;}).length;
+  return {hits:hits, got:got, total:hits.length, pct:Math.round(got/hits.length*100)};
+}
+function L(){ return F.L(); }
+
+function essayCard(e){
+  var a = t(e), st = essState(e.n), testing = S.mode.ess==='end';
+  var graded = !!st.graded;
+  var cov = graded ? coverage(e, st.txt) : null;
+  var html = '<div class="qcard" data-eid="'+e.n+'">'+
+    '<div class="qtop"><div class="qnum">'+e.n+'</div><div class="qtext">'+esc(a.q)+'</div>'+
+    '<div class="qacts"><button class="mini'+(F.isSaved('ess-'+e.n)?' on':'')+'" data-save="ess-'+e.n+'">'+ico('star')+'</button></div></div>'+
+    '<div style="margin-top:10px"><textarea class="answer" data-ess="'+e.n+'" placeholder="'+u('essWrite')+'">'+esc(st.txt||'')+'</textarea></div>'+
+    '<div class="sec-actions"><button class="btn sm" data-esscheck="'+e.n+'">'+ico('check')+u('essCheck')+'</button>'+
+    '<button class="btn sm soft" data-essmodel="'+e.n+'">'+ico('book')+u('essModel')+'</button>'+
+    (testing?'':'<span class="pill tiny">'+u('instant')+'</span>')+'</div>';
+  html += '<div data-essres="'+e.n+'">'+(cov?coverageHtml(cov,u('essScore')):'')+'</div>';
+  html += '<div data-essbox="'+e.n+'" hidden>'+modelHtml(e)+'</div>';
+  return html+'</div>';
+}
+function coverageHtml(cov,title){
+  var html = '<div class="score-box" style="margin-top:10px"><div><b>'+title+':</b> <span class="big">'+cov.got+' / '+cov.total+'</span> <span class="muted">— '+cov.pct+'%</span></div>'+
+    '<div class="bar"><i style="width:'+cov.pct+'%"></i></div><div class="pts">';
+  cov.hits.forEach(function(h){
+    html += '<div class="pt '+(h.ok?'hit':'miss')+'"><span class="m">'+(h.ok?'✓':'–')+'</span><span>'+esc(h.label)+'</span></div>';
+  });
+  return html+'</div></div>';
+}
+function modelHtml(e){
+  var a = t(e);
+  return '<div class="sum-tabs" data-sums="'+e.n+'">'+
+    '<button data-sum="full" class="active">'+ico('book')+u('essFull')+'</button>'+
+    '<button data-sum="short">'+ico('list')+u('essShort')+'</button>'+
+    '<button data-sum="long">'+ico('layers')+u('essLong')+'</button></div>'+
+    '<div class="sum-body" data-sumbody="'+e.n+'">'+a.full+'</div>';
+}
+function renderEssays(){
+  var root = $('#essList'); if(!root) return;
+  root.innerHTML = window.ESSAYS.map(essayCard).join('');
+  $('#essEndBar').hidden = S.mode.ess!=='end';
+  F.refreshStars();
+  $('#essScore').innerHTML = S.mode.ess==='end' ? essayScore() : '';
+}
+function essayScore(){
+  var tot=0, sum=0;
+  window.ESSAYS.forEach(function(e){
+    var st = essState(e.n); if(!st.graded) return;
+    var c = coverage(e, st.txt); sum += c.pct; tot++;
+  });
+  if(!tot) return '';
+  var pct = Math.round(sum/tot);
+  return '<div class="score-box"><div><b>'+u('score')+':</b> <span class="big">'+pct+'%</span></div>'+
+    '<div class="bar"><i style="width:'+pct+'%"></i></div><div class="small muted">'+u('essScore')+' — '+tot+' / '+window.ESSAYS.length+'</div></div>';
+}
+function bindEssays(){
+  var root = $('#essList'); if(!root) return;
+  root.addEventListener('input',function(e){
+    var ta = e.target.closest('textarea[data-ess]'); if(!ta) return;
+    var n = ta.dataset.ess, st = essState(n);
+    st.txt = ta.value; if(S.mode.ess!=='end') st.graded = false;
+    S.ans['ess-'+n]=st; F.save();
+  });
+  root.addEventListener('click',function(e){
+    var b;
+    if((b=e.target.closest('[data-esscheck]'))){
+      var n = b.dataset.esscheck, card = b.closest('.qcard');
+      var ta = $('textarea[data-ess="'+n+'"]',card);
+      var st = essState(n);
+      if(!ta.value.trim()){ F.toast(u('essEmpty')); ta.focus(); return; }
+      st.txt = ta.value; st.graded = true; S.ans['ess-'+n]=st; F.save();
+      var e2 = window.ESSAYS.find(function(x){return String(x.n)===n;});
+      var cov = coverage(e2, st.txt);
+      $('[data-essres="'+n+'"]',card).innerHTML = coverageHtml(cov,u('essScore'));
+      $('[data-essbox="'+n+'"]',card).hidden = false;
+      if(S.mode.ess==='end') $('#essScore').innerHTML = essayScore();
+      return;
+    }
+    if((b=e.target.closest('[data-essmodel]'))){
+      var n2 = b.dataset.essmodel, box = $('[data-essbox="'+n2+'"]', b.closest('.qcard'));
+      box.hidden = !box.hidden;
+      return;
+    }
+    if((b=e.target.closest('[data-sum]'))){
+      var wrap = b.closest('.sum-tabs'), id = wrap.dataset.sums;
+      $$('button',wrap).forEach(function(x){ x.classList.remove('active'); });
+      b.classList.add('active');
+      var e3 = window.ESSAYS.find(function(x){return String(x.n)===id;});
+      $('[data-sumbody="'+id+'"]', b.closest('.qcard')).innerHTML = t(e3)[b.dataset.sum];
+      return;
+    }
+  });
+}
+function gradeEssaysAll(){
+  window.ESSAYS.forEach(function(e){
+    var st = essState(e.n); st.graded = true; S.ans['ess-'+e.n]=st;
+  });
+  F.save(); renderEssays();
+}
+
+/* ---------------- PROBLEMS ---------------- */
+function pkey(id,part,i,j){ return 'prob-'+id+'-'+part+'-'+i+(j!==undefined?'-'+j:''); }
+function pget(id,part,i,j){ var v = S.ans[pkey(id,part,i,j)]; return v===undefined?'':v; }
+function pset(id,part,i,j,v){ S.ans[pkey(id,part,i,j)] = v; F.save(); }
+
+function problemCard(p){
+  var a = t(p), testing = S.mode.prob==='end';
+  var html = '<div class="card" data-pid="'+p.id+'">'+
+    '<h3>'+ico('calc')+esc(a.title)+'</h3><p class="small muted">'+esc(a.sub)+'</p>'+
+    '<div class="given-grid">'+
+    a.given.map(function(g){ return '<div class="grow"><span class="gk">'+esc(g[0])+'</span><span class="gv">'+esc(g[1])+'</span></div>'; }).join('')+
+    '</div>'+
+    '<div class="note" style="margin-top:10px">'+ico('bulb')+'<div>'+a.notes.map(function(n){ return '• '+esc(n); }).join('<br>')+'</div></div>';
+
+  /* matrix */
+  html += '<h3 style="margin-top:16px">'+ico('table')+u('matrixTitle')+'</h3>'+
+    '<p class="tiny muted">'+u('matrixHint')+'</p><div class="tw"><table data-matrix="'+p.id+'"><thead><tr><th>'+esc(L()==='ar'?'الطور':'Stage')+'</th>'+
+    p.months.map(function(m){ return '<th>'+esc(t(m))+'<span class="cellhint">'+m.days+' '+esc(L()==='ar'?'يوم':'days')+'</span><span class="cellhint">ETo '+m.eto+'</span></th>'; }).join('')+
+    '<th>'+esc(L()==='ar'?'مدة الطور':'Stage days')+'</th></tr></thead><tbody>';
+  p.stages.forEach(function(st,i){
+    html += '<tr><td class="rowh">'+esc(t(st))+'<span class="cellhint">Kc '+st.kc+'</span></td>';
+    for(var j=0;j<4;j++){
+      html += '<td><input inputmode="numeric" data-cell="m" data-i="'+i+'" data-j="'+j+'" value="'+esc(pget(p.id,'m',i,j))+'"></td>';
+    }
+    html += '<td class="given">'+st.days+'</td></tr>';
+  });
+  html += '<tr><td class="rowh">'+u('rowTotal')+'</td>';
+  for(var j2=0;j2<4;j2++) html += '<td class="given">'+p.months[j2].days+'</td>';
+  html += '<td class="given">'+p.duration+'</td></tr>';
+  html += '</tbody></table></div>';
+
+  /* etc / ir */
+  html += '<h3 style="margin-top:16px">'+ico('drop')+u('etcTitle')+'</h3><p class="tiny muted">'+u('etcHint')+'</p>'+
+    '<div class="tw"><table data-etct="'+p.id+'"><thead><tr><th>'+esc(L()==='ar'?'الشهر':'Month')+'</th><th>ETc (mm)</th><th>'+esc(L()==='ar'?'المطر (mm)':'Rain (mm)')+'</th><th>IR (mm)</th></tr></thead><tbody>';
+  p.months.forEach(function(m,i){
+    html += '<tr><td class="rowh">'+esc(t(m))+'</td>'+
+      '<td><input inputmode="decimal" data-cell="etc" data-i="'+i+'" value="'+esc(pget(p.id,'etc',i))+'"></td>'+
+      '<td class="given">'+p.rain[i]+'</td>'+
+      '<td><input inputmode="decimal" data-cell="ir" data-i="'+i+'" value="'+esc(pget(p.id,'ir',i))+'"></td></tr>';
+  });
+  html += '<tr><td class="rowh">'+u('rowTotal')+'</td><td><input inputmode="decimal" data-cell="tetc" data-i="0" value="'+esc(pget(p.id,'tetc',0))+'"></td><td class="given">'+p.totals.rain+'</td><td><input inputmode="decimal" data-cell="tir" data-i="0" value="'+esc(pget(p.id,'tir',0))+'"></td></tr>';
+  html += '</tbody></table></div>';
+
+  /* finals */
+  html += '<h3 style="margin-top:16px">'+ico('layers')+u('totalTitle')+'</h3><div class="grid3">';
+  [['depth',u('depth'),'mm'],['volume',u('volume'),'m³'],['perHa',u('perHa'),'m³/ha']].forEach(function(f){
+    html += '<div><label class="tiny muted">'+esc(f[1])+' ('+f[2]+')</label><input inputmode="decimal" data-cell="'+f[0]+'" data-i="0" value="'+esc(pget(p.id,f[0],0))+'" style="width:100%;padding:8px;border:1px solid var(--border);border-radius:9px;background:var(--card);color:var(--text);font-family:inherit"></div>';
+  });
+  html += '</div><div class="sec-actions"><button class="btn sm" data-pcheck="'+p.id+'">'+ico('check')+u('verify')+'</button>'+
+    '<button class="btn sm soft" data-psteps="'+p.id+'">'+ico('eye')+u('showSteps')+'</button>'+
+    '<span class="pill tiny" data-pres="'+p.id+'"></span></div>';
+  var steps = t(p.steps) || [];
+  html += '<div data-pstepsbox="'+p.id+'" hidden><div class="explain"><div class="lbl">'+ico('info')+u('steps')+'</div><ol style="padding-inline-start:18px;margin-top:6px">'+
+    steps.map(function(s){ return '<li style="margin-bottom:6px"><b>'+esc(s[0])+'</b><br>'+esc(s[1])+'</li>'; }).join('')+
+    '</ol></div></div>';
+  return html+'</div>';
+}
+function cellValue(p,kind,i){
+  if(kind==='m') return null;
+  if(kind==='etc') return p.etc[i];
+  if(kind==='ir') return p.ir[i];
+  if(kind==='tetc') return p.totals.etc;
+  if(kind==='tir') return p.totals.ir;
+  if(kind==='depth') return p.totals.ir;
+  if(kind==='volume') return p.volume;
+  if(kind==='perHa') return p.perHa;
+  return null;
+}
+function checkProblem(p,instant,cell){
+  var a = t(p), card = $('[data-pid="'+p.id+'"]'), right=0, total=0;
+  function mark(inp, ok){
+    inp.classList.toggle('good', ok); inp.classList.toggle('bad', !ok);
+    if(ok) right++; total++;
+  }
+  $$('input[data-cell]',card).forEach(function(inp){
+    if(cell && inp!==cell) return;
+    var kind = inp.dataset.cell, i = parseInt(inp.dataset.i,10), j = parseInt(inp.dataset.j,10);
+    var val = num(inp.value), exp;
+    if(kind==='m'){ exp = p.matrix[i][j]; mark(inp, val!==null ? (val===exp) : (exp===0)); }
+    else { exp = cellValue(p,kind,i); if(exp===undefined) return; mark(inp, close(val, exp, kind==='volume'?0.01:0.02)); }
+  });
+  var res = $('[data-pres="'+p.id+'"]',card);
+  if(!cell){
+    if(res) res.innerHTML = '<b>'+right+' / '+total+'</b>';
+  }
+}
+function bindProblems(){
+  var root = $('#probList'); if(!root) return;
+  root.addEventListener('input',function(e){
+    var inp = e.target.closest('input[data-cell]'); if(!inp) return;
+    var card = inp.closest('[data-pid]'), id = card.dataset.pid;
+    pset(id, inp.dataset.cell, parseInt(inp.dataset.i,10), parseInt(inp.dataset.j,10), inp.value);
+    if(S.mode.prob==='instant'){
+      inp.classList.remove('good','bad');
+      clearTimeout(inp._t);
+      inp._t = setTimeout(function(){
+        var p = window.PROBLEMS.find(function(x){return x.id===id;});
+        if(inp.value.trim()==='') return;
+        checkProblem(p,true,inp);
+      },420);
+    }
+  });
+  root.addEventListener('click',function(e){
+    var b;
+    if((b=e.target.closest('[data-pcheck]'))){
+      var p = window.PROBLEMS.find(function(x){return x.id===b.dataset.pcheck;});
+      checkProblem(p,false,null);
+      return;
+    }
+    if((b=e.target.closest('[data-psteps]'))){
+      var box = $('[data-pstepsbox="'+b.dataset.psteps+'"]', b.closest('[data-pid]'));
+      box.hidden = !box.hidden;
+      b.innerHTML = ico('eye')+(box.hidden?u('showSteps'):u('hideSteps'));
+      return;
+    }
+  });
+}
+function renderProblems(){
+  var root = $('#probList'); if(!root) return;
+  root.innerHTML = window.PROBLEMS.map(problemCard).join('');
+}
+
+/* ---------------- DRAWINGS ---------------- */
+function drawCard(d){
+  var a = t(d), saved = S.draw[d.id];
+  var html = '<div class="card" data-did="'+d.id+'">'+
+    '<h3>'+ico('pen')+esc(a.title)+'</h3><p class="small muted">'+esc(a.prompt)+'</p>'+
+    '<div class="draw-wrap" style="margin-top:10px">'+
+      '<div><div class="canvas-box"><canvas class="draw" data-canvas="'+d.id+'"></canvas></div>'+
+        '<div class="draw-tools"><button class="active" data-tool="pen">'+ico('pen')+u('pen')+'</button>'+
+        '<button data-tool="eraser">'+ico('x')+u('eraser')+'</button>'+
+        '<button data-dundo="'+d.id+'">'+ico('undo')+u('undo')+'</button>'+
+        '<button data-dclear="'+d.id+'">'+ico('trash')+u('clearDraw')+'</button>'+
+        '<button data-dref="'+d.id+'">'+ico('eye')+u('showRef')+'</button></div>'+
+        '<div class="tiny muted" style="margin-top:6px">'+(saved?'✓ '+u('drawSaved'):'')+'</div></div>'+
+      '<div><b class="small">'+u('drawLabels')+'</b><ul class="checklist">'+
+        a.labels.map(function(lb,i){ var ck = S.checks[d.id+'-'+i]; return '<li class="'+(ck?'done':'')+'"><input type="checkbox" data-chk="'+d.id+'-'+i+'" '+(ck?'checked':'')+'><span>'+esc(lb)+'</span></li>'; }).join('')+
+      '</ul></div></div>'+
+      '<div data-drefbox="'+d.id+'" hidden style="margin-top:10px">'+(d.svg? '<div class="figref">'+d.svg+'</div>' : refTable(d))+'</div>'+
+    '</div>';
+  return html;
+}
+function refTable(d){
+  var tb = t(d).table; if(!tb) return '';
+  return '<div class="tw"><table><thead><tr>'+tb.head.map(function(h){return '<th>'+esc(h)+'</th>';}).join('')+'</tr></thead><tbody>'+
+    tb.rows.map(function(r){ return '<tr>'+r.map(function(c,i){ return i===0?'<td class="rowh">'+esc(c)+'</td>':'<td>'+esc(c)+'</td>'; }).join('')+'</tr>'; }).join('')+
+    '</tbody></table></div>';
+}
+function initCanvas(cv,id){
+  var ctx = cv.getContext('2d'), drawing=false, last=null, tool='pen', hist=[];
+  function fit(){
+    var r = cv.getBoundingClientRect();
+    var dpr = window.devicePixelRatio||1;
+    var img = cv.width? ctx.getImageData(0,0,cv.width,cv.height):null;
+    cv.width = Math.max(300,Math.round(r.width*dpr));
+    cv.height = Math.round(320*dpr);
+    ctx.setTransform(1,0,0,1,0,0);
+    ctx.fillStyle='#fff'; ctx.fillRect(0,0,cv.width,cv.height);
+    if(img){ try{ ctx.putImageData(img,0,0);}catch(e){} }
+    if(S.draw[id]){ var im=new Image(); im.onload=function(){ ctx.drawImage(im,0,0,cv.width,cv.height); }; im.src=S.draw[id]; }
+  }
+  setTimeout(fit,30);
+  window.addEventListener('resize',function(){ /* keep simple */ });
+  function pos(e){
+    var r = cv.getBoundingClientRect(), dpr = cv.width/r.width;
+    return {x:(e.clientX-r.left)*dpr, y:(e.clientY-r.top)*dpr};
+  }
+  cv.addEventListener('pointerdown',function(e){
+    drawing=true; last=pos(e); cv.setPointerCapture(e.pointerId);
+    hist.push(ctx.getImageData(0,0,cv.width,cv.height)); if(hist.length>12) hist.shift();
+    drawTo(last,last);
+  });
+  cv.addEventListener('pointermove',function(e){ if(!drawing) return; var p=pos(e); drawTo(last,p); last=p; });
+  cv.addEventListener('pointerup',function(){
+    if(!drawing) return; drawing=false;
+    try{ S.draw[id]=cv.toDataURL('image/png'); F.saveDraw(); }catch(err){}
+  });
+  cv.addEventListener('pointercancel',function(){ drawing=false; });
+  function drawTo(a1,b1){
+    ctx.strokeStyle = tool==='eraser' ? '#ffffff' : '#0e7490';
+    ctx.lineWidth = (tool==='eraser'?26:3)*(cv.width/600);
+    ctx.lineCap='round'; ctx.lineJoin='round';
+    ctx.beginPath(); ctx.moveTo(a1.x,a1.y); ctx.lineTo(b1.x,b1.y); ctx.stroke();
+  }
+  cv._undo = function(){ var im=hist.pop(); if(im){ ctx.putImageData(im,0,0); S.draw[id]=cv.toDataURL('image/png'); F.saveDraw(); } };
+  cv._clear = function(){ ctx.fillStyle='#fff'; ctx.fillRect(0,0,cv.width,cv.height); delete S.draw[id]; F.saveDraw(); };
+  cv._tool = function(x){ tool=x; };
+}
+function bindDrawings(){
+  var root = $('#drawList'); if(!root) return;
+  root.innerHTML = window.DRAWINGS.map(drawCard).join('');
+  $$('canvas[data-canvas]',root).forEach(function(cv){ initCanvas(cv,cv.dataset.canvas); });
+  root.addEventListener('click',function(e){
+    var b;
+    if((b=e.target.closest('[data-tool]'))){
+      var card = b.closest('[data-did]'), cv = $('canvas',card);
+      cv._tool(b.dataset.tool);
+      $$('[data-tool]',card).forEach(function(x){ x.classList.toggle('active', x===b); });
+      return;
+    }
+    if((b=e.target.closest('[data-dundo]'))){ var c1=$('canvas',$('[data-did="'+b.dataset.dundo+'"]')); c1._undo(); return; }
+    if((b=e.target.closest('[data-dclear]'))){ var c2=$('canvas',$('[data-did="'+b.dataset.dclear+'"]')); c2._clear(); return; }
+    if((b=e.target.closest('[data-dref]'))){
+      var box = $('[data-drefbox="'+b.dataset.dref+'"]', b.closest('[data-did]'));
+      box.hidden = !box.hidden;
+      b.innerHTML = ico('eye')+(box.hidden?u('showRef'):u('hideRef'));
+      return;
+    }
+  });
+  root.addEventListener('change',function(e){
+    var c = e.target.closest('input[data-chk]'); if(!c) return;
+    S.checks[c.dataset.chk] = c.checked; F.saveChecks();
+    c.closest('li').classList.toggle('done', c.checked);
+  });
+}
+
+/* ---------------- SAVED ---------------- */
+function renderSaved(){
+  var root = $('#savedList'); if(!root) return;
+  if(!S.saved.length){ root.innerHTML = '<div class="empty">'+u('savedEmpty')+'</div>'; return; }
+  root.innerHTML = S.saved.map(function(it,i){
+    return '<div class="saved-item"><div class="q">'+esc(it.q)+'</div>'+
+      '<div class="a">'+u('answer')+': '+esc(it.a)+'</div>'+
+      (it.note?'<div class="tiny muted" style="margin-top:4px">'+esc(it.note)+'</div>':'')+
+      '<div class="sec-actions" style="margin:8px 0 0"><button class="btn sm soft" data-copy="'+i+'">'+ico('book')+u('copy')+'</button>'+
+      '<button class="btn sm soft" data-del="'+i+'">'+ico('trash')+u('unsave')+'</button></div></div>';
+  }).join('');
+}
+function bindSaved(){
+  var root = $('#savedList'); if(!root) return;
+  root.addEventListener('click',function(e){
+    var b;
+    if((b=e.target.closest('[data-copy]'))){
+      var it = S.saved[parseInt(b.dataset.copy,10)];
+      var txt = it.q+'\n'+u('answer')+': '+it.a+(it.note?'\n'+it.note:'');
+      if(navigator.clipboard){ navigator.clipboard.writeText(txt).then(function(){ F.toast(u('copied')); }); }
+      else { F.toast(u('copied')); }
+      return;
+    }
+    if((b=e.target.closest('[data-del]'))){
+      S.saved.splice(parseInt(b.dataset.del,10),1); F.saveSaved(); renderSaved(); F.refreshStars();
+    }
+  });
+  $('#clearSaved').addEventListener('click',function(){ S.saved=[]; F.saveSaved(); renderSaved(); F.refreshStars(); });
+}
+
+/* ---------------- OVERVIEW ---------------- */
+function renderOverview(){
+  var o = t(window.OVERVIEW), root = $('#ovBody'); if(!root) return;
+  var html = '<div class="card"><p>'+o.intro+'</p></div>';
+  html += '<div class="card"><h3>'+ico('list')+o.mapTitle+'</h3><div class="tw"><table><thead><tr><th>'+esc(L()==='ar'?'الجزء':'Part')+'</th><th>'+esc(L()==='ar'?'الأسئلة':'Questions')+'</th><th>'+esc(L()==='ar'?'العدد':'Count')+'</th></tr></thead><tbody>'+
+    o.map.map(function(r){ return '<tr><td class="rowh">'+esc(r[0])+'</td><td>'+esc(r[1])+'</td><td>'+esc(r[2])+'</td></tr>'; }).join('')+
+    '</tbody></table></div><p class="tiny muted">'+o.mapNote+'</p></div>';
+  html += '<div class="card"><h3>'+ico('calc')+o.lawsTitle+'</h3><div class="tw"><table><thead><tr><th>'+esc(L()==='ar'?'القانون':'Formula')+'</th><th>'+esc(L()==='ar'?'بيقول إيه':'What it says')+'</th></tr></thead><tbody>'+
+    o.laws.map(function(r){ return '<tr><td class="rowh" style="direction:ltr;text-align:left">'+esc(r[0])+'</td><td style="text-align:start">'+esc(r[1])+'</td></tr>'; }).join('')+
+    '</tbody></table></div></div>';
+  html += '<div class="card"><h3>'+ico('bulb')+o.tipsTitle+'</h3>'+o.tips.map(function(r){
+    return '<div class="note" style="margin-top:8px">'+ico('bulb')+'<div><b>'+esc(r[0])+':</b> '+esc(r[1])+'</div></div>'; }).join('')+'</div>';
+  html += '<div class="card"><h3>'+ico('play')+o.modesTitle+'</h3><div class="grid2">'+o.modes.map(function(r){
+    return '<div style="border:1px solid var(--border);border-radius:12px;padding:12px"><b>'+esc(r[0])+'</b><p class="small muted" style="margin-top:4px">'+esc(r[1])+'</p></div>'; }).join('')+'</div></div>';
+  html += '<div class="card"><h3>'+ico('info')+o.sourceTitle+'</h3><p class="small muted">'+o.source+'</p></div>';
+  root.innerHTML = html;
+}
+
+/* ---------------- NAV + SETTINGS ---------------- */
+var VIEWS = ['overview','mcq','tf','ess','prob','draw','saved'];
+function show(v){
+  if(VIEWS.indexOf(v)<0) v='overview';
+  $$('section.view').forEach(function(s){ s.classList.toggle('show', s.id==='view-'+v); });
+  $$('nav.tabs a').forEach(function(a){ a.classList.toggle('active', a.dataset.v===v); });
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(v==='saved') renderSaved();
+  if(v==='draw' && !$('#drawList').dataset.ready){ bindDrawings(); $('#drawList').dataset.ready='1'; }
+}
+function setLang(l){
+  S.lang = l; localStorage.setItem('fi_lang',l);
+  F.setL(l);
+  document.documentElement.lang = l==='ar'?'ar':'en';
+  document.documentElement.dir = l==='ar'?'rtl':'ltr';
+  document.body.setAttribute('data-lang',l);
+  buildUI(); 
+}
+function applyTheme(th){
+  S.theme = th; localStorage.setItem('fi_theme',th);
+  document.body.setAttribute('data-theme', th==='light'?'':th);
+  $$('.sw').forEach(function(s){ s.classList.toggle('active', s.dataset.th===th); });
+}
+function applyFont(){
+  document.documentElement.style.setProperty('--fs', S.fs+'px');
+  var r = $('#fsRange'); if(r) r.value = S.fs;
+  var l = $('#fsVal'); if(l) l.textContent = S.fs;
+}
+function buildUI(){
+  var nav = $('#navTabs');
+  nav.innerHTML = VIEWS.map(function(v){
+    var icons = {overview:'book',mcq:'check',tf:'info',ess:'pen',prob:'calc',draw:'layers',saved:'star'};
+    return '<a href="#'+v+'" data-v="'+v+'">'+ico(icons[v])+u('nav')[v]+'</a>';
+  }).join('');
+  $$('#navTabs a').forEach(function(a){ a.addEventListener('click',function(e){ e.preventDefault(); location.hash=a.dataset.v; }); });
+  $('#brandTitle').textContent = u('exam')+' — '+u('subj');
+  $('#brandSub').textContent = L()==='ar' ? 'غرفة حل الأسئلة والتصحيح' : 'Solve and grade room';
+  $('#langBtn').textContent = L()==='ar'?'EN':'ع';
+  $('#btnSearch').title = u('search');
+  $('#btnSettings').title = u('settings');
+  $('#btnSaved').title = u('bookmarks');
+  $('#btnPrint').title = u('print');
+  /* section headers */
+  $('#mcqHead').innerHTML = '<div class="t">'+ico('check')+u('nav').mcq+'</div>'+F.modeHtml('mcq');
+  $('#tfHead').innerHTML = '<div class="t">'+ico('info')+u('nav').tf+'</div>'+F.modeHtml('tf');
+  $('#essHead').innerHTML = '<div class="t">'+ico('pen')+u('nav').ess+'</div>'+F.modeHtml('ess');
+  $('#probHead').innerHTML = '<div class="t">'+ico('calc')+u('nav').prob+'</div>'+F.modeHtml('prob');
+  $$('[data-mode-for] button').forEach(function(b){
+    b.addEventListener('click',function(){ F.setMode(b.closest('[data-mode-for]').dataset.modeFor, b.dataset.mode); });
+  });
+  $('#mcqCheckBtn').innerHTML = ico('check')+u('check');
+  $('#tfCheckBtn').innerHTML = ico('check')+u('check');
+  $('#essCheckBtn').innerHTML = ico('check')+u('check');
+  $('#mcqResetBtn').innerHTML = ico('undo')+u('reset');
+  $('#tfResetBtn').innerHTML = ico('undo')+u('reset');
+  $('#essResetBtn').innerHTML = ico('undo')+u('reset');
+  $('#searchInput').placeholder = u('searchPh');
+  /* page heads */
+  $('#mcqTitle').textContent = u('nav').mcq; $('#tfTitle').textContent = u('nav').tf;
+  $('#essTitle').textContent = u('nav').ess; $('#probTitle').textContent = u('nav').prob;
+  $('#drawTitle').textContent = u('nav').draw; $('#savedTitle').textContent = u('savedTitle');
+  $('#drawIntro').textContent = L()==='ar'?'ارسم بإيدك على الشاشة أو باللمس، وبعدين قارن بالرسمة الأصلية وعلّم على العناصر اللي عملتها.':'Draw with your finger or the mouse, then compare with the original and tick the elements you included.';
+  var P = {
+    pMcq: L()==='ar'?'الأسئلة 31 – 50 من بنك الفاينل — كل سؤال بشرح الحل وملاحظة تسهّله.':'Questions 31 – 50 from the final bank — every one with how to solve it and a note.',
+    pTf: L()==='ar'?'الأسئلة 15 – 20 — كل جملة بتتصحح مع السبب.':'Questions 15 – 20 — every statement graded with the reason.',
+    pEss: L()==='ar'?'المقالي 1 – 3: اكتب إجابتك وتتصحح على النقط، وشوف الإجابة النموذجية بملخصين — قصير ومطوّل.':'Essays 1 – 3: write your answer, get it graded point by point, and see the model answer with a short and a longer summary.',
+    pProb: L()==='ar'?'المسألتين اللي جايين في الفاينل: جداول فاضية تملأها، وتتصحح خانة خانة، وبعدين الحل الكامل.':'The two problems coming in the final: empty tables you fill and get graded cell by cell, then the full solution.',
+    pSaved: L()==='ar'?'كل سؤال حفظته بالإجابة والملاحظة.':'Every question you saved, with its answer and note.',
+    footTxt: L()==='ar'?'غرفة حل الفاينل — الري والصرف · شغالة أوفلاين بعد أول فتح · إجاباتك محفوظة على جهازك':'The final room — Irrigation & Drainage · works offline after the first open · your answers stay on your device',
+    sTheme: L()==='ar'?'المظهر':'Theme',
+    sFont: L()==='ar'?'حجم الخط':'Font size',
+    sLang: L()==='ar'?'اللغة':'Language',
+    sTitle: L()==='ar'?'الإعدادات':'Settings'
+  };
+  Object.keys(P).forEach(function(k){ var el=document.getElementById(k); if(el) el.textContent = P[k]; });
+  var sl = document.getElementById('sheetLang'); if(sl) sl.textContent = L()==='ar'?'English':'العربية';
+  var sws = document.querySelectorAll('.sw');
+  var names = L()==='ar'?['نهاري','ليلي','ورقي']:['Light','Dark','Paper'];
+  for(var i=0;i<sws.length;i++){ if(names[i]) sws[i].textContent = names[i]; }
+  renderOverview(); F.renderMCQ(); F.renderTF(); renderEssays(); renderProblems();
+  if($('#drawList').dataset.ready){ $('#drawList').dataset.ready=''; bindDrawings(); $('#drawList').dataset.ready='1'; }
+  renderSaved(); F.refreshStars();
+  show((location.hash||'#overview').replace('#',''));
+}
+
+/* ---------------- INIT ---------------- */
+document.addEventListener('DOMContentLoaded',function(){
+  applyTheme(S.theme); applyFont(); setLang(S.lang);
+  $('#langBtn').addEventListener('click',function(){ setLang(S.lang==='ar'?'en':'ar'); });
+  $('#btnSettings').addEventListener('click',function(){ $('#sheet').classList.add('open'); });
+  $('#sheetOv').addEventListener('click',function(){ $('#sheet').classList.remove('open'); });
+  $('#sheetClose').addEventListener('click',function(){ $('#sheet').classList.remove('open'); });
+  $$('.sw').forEach(function(s){ s.addEventListener('click',function(){ applyTheme(s.dataset.th); }); });
+  var slb=document.getElementById('sheetLang'); if(slb) slb.addEventListener('click',function(){ setLang(S.lang==='ar'?'en':'ar'); });
+  $('#fsRange').addEventListener('input',function(e){ S.fs=+e.target.value; localStorage.setItem('fi_fs',S.fs); applyFont(); });
+  $('#btnPrint').addEventListener('click',function(){ window.print(); });
+  $('#btnSaved').addEventListener('click',function(){ location.hash='saved'; });
+  $('#btnSearch').addEventListener('click',function(){
+    var w = $('#searchWrap'); w.hidden = !w.hidden; if(!w.hidden) $('#searchInput').focus();
+  });
+  $('#searchInput').addEventListener('input',function(e){
+    var q = e.target.value.trim().toLowerCase();
+    var cur = (location.hash||'#mcq').replace('#','');
+    var sel = cur==='tf'?'#tfList':'#mcqList';
+    $$(sel+' .qcard').forEach(function(c){
+      c.style.display = !q || c.textContent.toLowerCase().indexOf(q)>-1 ? '' : 'none';
+    });
+  });
+  F.bindQuiz($('#mcqList'),'mcq'); F.bindQuiz($('#tfList'),'tf');
+  bindEssays(); bindProblems(); bindSaved();
+  $('#mcqCheckBtn').addEventListener('click',function(){ F.gradeAll('mcq'); });
+  $('#tfCheckBtn').addEventListener('click',function(){ F.gradeAll('tf'); });
+  $('#essCheckBtn').addEventListener('click',gradeEssaysAll);
+  $('#mcqResetBtn').addEventListener('click',function(){ F.resetQuiz('mcq'); });
+  $('#tfResetBtn').addEventListener('click',function(){ F.resetQuiz('tf'); });
+  $('#essResetBtn').addEventListener('click',function(){
+    window.ESSAYS.forEach(function(e){ var st=S.ans['ess-'+e.n]||{}; st.graded=false; st.txt=''; S.ans['ess-'+e.n]=st; });
+    F.save(); renderEssays();
+  });
+  $('#mcqList').addEventListener('click',function(e){
+    var b = e.target.closest('[data-save]');
+    if(b){ F.toggleSave(b.dataset.save,'mcq'); }
+  });
+  $('#tfList').addEventListener('click',function(e){
+    var b = e.target.closest('[data-save]');
+    if(b){ F.toggleSave(b.dataset.save,'tf'); }
+  });
+  $('#essList').addEventListener('click',function(e){
+    var b = e.target.closest('[data-save]');
+    if(b){ F.toggleSave(b.dataset.save,'ess'); }
+  });
+  window.addEventListener('hashchange',function(){ show((location.hash||'#overview').replace('#','')); });
+  if('serviceWorker' in navigator){ window.addEventListener('load',function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); }); }
+});
+})();
+</script>
+</body>
+</html>
