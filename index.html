@@ -76,8 +76,10 @@ nav.tabs{position:sticky;top:59px;z-index:35;background:var(--card);border-botto
 
 /* ---------- layout ---------- */
 main{max-width:var(--maxw);margin:0 auto;padding:18px 14px 90px}
-section.view{display:none;animation:fade .25s ease}
-section.view.show{display:block}
+section.view{display:block;scroll-margin-top:116px}
+section.view + section.view{margin-top:26px;padding-top:22px;border-top:1px solid var(--border)}
+@media(max-width:560px){section.view{scroll-margin-top:104px}}
+#searchWrap{scroll-margin-top:116px}
 @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .page-head{margin:6px 0 16px}
 .page-head h2{font-size:1.35rem;font-weight:800;letter-spacing:-.3px;display:flex;align-items:center;gap:8px}
@@ -1853,13 +1855,50 @@ function renderOverview(){
 
 /* ---------------- NAV + SETTINGS ---------------- */
 var VIEWS = ['overview','mcq','tf','ess','prob','draw','saved'];
+/* كل الأقسام تحت بعض في صفحة واحدة — التابات قفز سريع بس */
+var SPY = null;
+function sectionEl(v){ return document.getElementById('view-'+v); }
+function offsetTop(el){
+  var h = document.querySelector('header').offsetHeight + document.querySelector('nav.tabs').offsetHeight + 8;
+  return el.getBoundingClientRect().top + window.pageYOffset - h;
+}
+function jumpTo(v, smooth){
+  var el = sectionEl(v); if(!el) return;
+  if(v==='saved') renderSaved();
+  window.scrollTo({top:offsetTop(el), behavior: smooth===false?'auto':'smooth'});
+}
+function markTab(v){
+  $$('nav.tabs a').forEach(function(a){ a.classList.toggle('active', a.dataset.v===v); });
+  var tab = $('nav.tabs a[data-v="'+v+'"]');
+  if(tab && tab.scrollIntoView) {
+    var bar = $('#navTabs');
+    var l = tab.offsetLeft - bar.clientWidth/2 + tab.clientWidth/2;
+    try { bar.scrollTo({left:l, behavior:'smooth'}); } catch(e){}
+  }
+}
+function spyInit(){
+  if(SPY) SPY.disconnect();
+  if(!('IntersectionObserver' in window)) return;
+  SPY = new IntersectionObserver(function(entries){
+    var best = null;
+    entries.forEach(function(en){
+      if(en.isIntersecting){ if(!best || en.intersectionRatio > best.intersectionRatio) best = en; }
+    });
+    if(best){ markTab(best.target.id.replace('view-','')); }
+  }, {rootMargin:'-120px 0px -55% 0px', threshold:[0, .05, .2, .5]});
+  $$('section.view').forEach(function(s){ SPY.observe(s); });
+  window.addEventListener('scroll', spyFallback, {passive:true});
+}
+function spyFallback(){
+  if(SPY) return;
+  var cur = VIEWS[0];
+  VIEWS.forEach(function(v){ var el = sectionEl(v); if(el && el.getBoundingClientRect().top <= 140) cur = v; });
+  markTab(cur);
+}
 function show(v){
   if(VIEWS.indexOf(v)<0) v='overview';
-  $$('section.view').forEach(function(s){ s.classList.toggle('show', s.id==='view-'+v); });
-  $$('nav.tabs a').forEach(function(a){ a.classList.toggle('active', a.dataset.v===v); });
-  window.scrollTo({top:0,behavior:'smooth'});
-  if(v==='saved') renderSaved();
-  if(v==='draw' && !$('#drawList').dataset.ready){ bindDrawings(); $('#drawList').dataset.ready='1'; }
+  jumpTo(v);
+  markTab(v);
 }
 function setLang(l){
   S.lang = l; localStorage.setItem('fi_lang',l);
@@ -1885,7 +1924,7 @@ function buildUI(){
     var icons = {overview:'book',mcq:'check',tf:'info',ess:'pen',prob:'calc',draw:'layers',saved:'star'};
     return '<a href="#'+v+'" data-v="'+v+'">'+ico(icons[v])+u('nav')[v]+'</a>';
   }).join('');
-  $$('#navTabs a').forEach(function(a){ a.addEventListener('click',function(e){ e.preventDefault(); location.hash=a.dataset.v; }); });
+  $$('#navTabs a').forEach(function(a){ a.addEventListener('click',function(e){ e.preventDefault(); var v=a.dataset.v; if(history.replaceState) history.replaceState(null,'','#'+v); jumpTo(v); markTab(v); }); });
   $('#brandTitle').textContent = u('exam')+' — '+u('subj');
   $('#brandSub').textContent = L()==='ar' ? 'غرفة حل الأسئلة والتصحيح' : 'Solve and grade room';
   $('#langBtn').textContent = L()==='ar'?'EN':'ع';
@@ -1932,8 +1971,10 @@ function buildUI(){
   for(var i=0;i<sws.length;i++){ if(names[i]) sws[i].textContent = names[i]; }
   renderOverview(); F.renderMCQ(); F.renderTF(); renderEssays(); renderProblems();
   if($('#drawList').dataset.ready){ $('#drawList').dataset.ready=''; bindDrawings(); $('#drawList').dataset.ready='1'; }
+  else if(!$('#drawList').dataset.ready){ bindDrawings(); $('#drawList').dataset.ready='1'; }
   renderSaved(); F.refreshStars();
-  show((location.hash||'#overview').replace('#',''));
+  var first=(location.hash||'#overview').replace('#','');
+  if(VIEWS.indexOf(first)>-1 && first!=='overview') jumpTo(first,false); else markTab('overview');
 }
 
 /* ---------------- INIT ---------------- */
@@ -1953,9 +1994,7 @@ document.addEventListener('DOMContentLoaded',function(){
   });
   $('#searchInput').addEventListener('input',function(e){
     var q = e.target.value.trim().toLowerCase();
-    var cur = (location.hash||'#mcq').replace('#','');
-    var sel = cur==='tf'?'#tfList':'#mcqList';
-    $$(sel+' .qcard').forEach(function(c){
+    $$('#mcqList .qcard, #tfList .qcard').forEach(function(c){
       c.style.display = !q || c.textContent.toLowerCase().indexOf(q)>-1 ? '' : 'none';
     });
   });
@@ -1982,7 +2021,8 @@ document.addEventListener('DOMContentLoaded',function(){
     var b = e.target.closest('[data-save]');
     if(b){ F.toggleSave(b.dataset.save,'ess'); }
   });
-  window.addEventListener('hashchange',function(){ show((location.hash||'#overview').replace('#','')); });
+  window.addEventListener('hashchange',function(){ var v=(location.hash||'#overview').replace('#',''); if(VIEWS.indexOf(v)>-1) jumpTo(v); });
+  spyInit();
   if('serviceWorker' in navigator){ window.addEventListener('load',function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); }); }
 });
 })();

@@ -1,5 +1,5 @@
 /* غرفة حل الفاينل — الري والصرف · service worker */
-var CACHE = 'fi-irrigation-v1';
+var CACHE = 'fi-irrigation-v2';
 var FILES = ['./','./index.html','./sw.js','./manifest.webmanifest'];
 self.addEventListener('install', function(e){
   self.skipWaiting();
