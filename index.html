@@ -242,6 +242,11 @@ textarea.answer:focus{outline:2px solid var(--primary);outline-offset:-1px}
 .pt.miss .m{background:var(--danger-soft);color:var(--danger)}
 
 
+/* ---------- overview tips ---------- */
+.tips-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;margin-top:10px}
+.tip{border:1px solid var(--border);border-radius:10px;padding:8px 10px;background:var(--soft);font-size:.79rem;line-height:1.5}
+.tip b{display:block;font-size:.81rem;color:var(--primary-dark);margin-bottom:2px}
+
 /* ---------- settings panel ---------- */
 .sheet{position:fixed;inset:0;z-index:60;display:none}
 .sheet.open{display:block}
@@ -930,7 +935,6 @@ window.PROBLEMS = [
 /* ================= نظرة عامة ================= */
 window.OVERVIEW = {
   ar: {
-    intro: 'غرفة حل الفاينل للري والصرف: كل أسئلة الري والصرف اللي جاية في الفاينل — الاختياري كله، الصح والغلط، المقالي، والمسألتين — محلولة ومشروحة، وبتتصحح معاك على طول أو في الآخر زي ما تحب.',
     mapTitle: 'خريطة الفاينل — إيه اللي جاي في الري والصرف',
     map: [
       ['Part 1 — Section 1B (اختياري)', 'الأسئلة 31 – 50', '20 سؤال'],
@@ -938,7 +942,7 @@ window.OVERVIEW = {
       ['Part 3 — مسائل حسابية', 'Problem 3 (قمح) · Problem 4 (ذرة)', 'مسألتين'],
       ['Part 5 — Section 5A (مقالي)', 'المقالي 1 – 3', '3 أسئلة']
     ],
-    mapNote: 'باقي الملف (ميكنة، تريلات، 4WD/2WD، رسم) مش ضمن مادة الري — له غرفة تانية.',
+    mapNote: 'باقي الملف (ميكنة وتريلات) له غرفة تانية.',
     lawsTitle: 'القوانين اللي كل المسائل بتتحل بيها',
     laws: [
       ['ETc = ETo × Kc', 'احتياج المحصول = طلب الجو × معامل المحصول'],
@@ -950,23 +954,15 @@ window.OVERVIEW = {
     ],
     tipsTitle: 'ملاحظات تسهّل الحل',
     tips: [
-      ['أغلب الاختيارات الإجابة الطويلة', 'في بنك الأسئلة ده الاختيار الصح غالبًا هو أطول اختيار، خصوصًا لما يكون فيه رقمين أو اسم إنجليزي جنب العربي. لو محتار، الإجابة الأطول بتبقى هي الصح أكتر من غيرها — بس اتأكد إن الأرقام اللي فيها مظبوطة.'],
-      ['احفظ السؤال والإجابة', 'دوس النجمة جنب أي سؤال، هيتحفظ بالحل بتاعه في «محفوظاتي» وترجعله في أي وقت وتقدر تنسخه أو تطبعه.'],
-      ['التواريخ وأيام الشهور', 'نوفمبر 30 · ديسمبر 31 · يناير 31 · فبراير 28. أي مجموع مش 120 يوم في مسألة القمح يبقى فيه غلط.'],
-      ['يوم الزراعة محسوب', 'في مسألة الذرة: من 15 لـ 31 مايو = 17 يوم (31 − 15 + 1) مش 16.'],
-      ['الوحدات قبل الأرقام', 'مم ← متر: اقسم على 1,000. هكتار ← م²: اضرب في 10,000. فدان ← م²: اضرب في 4,200.'],
-      ['الترتيب اللي بيتصحح عليه', 'جدول التقاطع ← ETc لكل شهر ← IR = ETc − المطر ← إجمالي العمق ← الحجم. لو بدأت بالحجم هتتلخبط.']
-    ],
-    modesTitle: 'طريقتين للحل',
-    modes: [
-      ['حل وتصحيح مباشر', 'تختار الإجابة فيظهر فورًا صح ولا غلط، مع شرح الحل والملاحظة. مناسبة للفهم أول مرة.'],
-      ['حل وتصحيح في الآخر', 'تجاوب على الكل من غير ما تشوف حاجة، وفي الآخر تدوس «صحّح الإجابات» يطلعلك مجموعك والأجزاء اللي تراجعها. مناسبة للامتحان الحقيقي.']
-    ],
-    sourceTitle: 'المصدر',
-    source: 'الأسئلة من ملف الفاينل الخاص بك (بنك أسئلة BATU — إعداد أ.د. هاني مهنا ود. أحمد السرجاني)، الجزء الخاص بالري والصرف. الإجابات محلولة ومراجعة على محاضرات المادة. الملف الأصلي مفيهوش صفحة مفتاح إجابات، فلو الأستاذ نزّل مفتاح رسمي بنراجع عليه.'
+      ['الاختيار الأطول', 'غالبًا هو الصح، بس اتأكد من أرقامه.'],
+      ['النجمة', 'تحفظ أي سؤال بالحل بتاعه في «محفوظاتي».'],
+      ['أيام الشهور', 'نوفمبر 30 · ديسمبر 31 · يناير 31 · فبراير 28 = 120 يوم.'],
+      ['يوم الزراعة محسوب', 'من 15 لـ31 مايو = 17 يوم (31 − 15 + 1).'],
+      ['الوحدات', 'مم←م ÷1,000 · هكتار×10,000 · فدان×4,200.'],
+      ['ترتيب الحل', 'التقاطع ← ETc ← IR ← العمق ← الحجم.']
+    ]
   },
   en: {
-    intro: 'The irrigation and drainage final room: every irrigation question in the final — all the multiple choice, true/false, the essays and both problems — solved and explained, graded instantly or at the end, whichever you pick.',
     mapTitle: 'What the final covers in irrigation',
     map: [
       ['Part 1 — Section 1B (MCQ)', 'Questions 31 – 50', '20 questions'],
@@ -974,7 +970,7 @@ window.OVERVIEW = {
       ['Part 3 — Calculation problems', 'Problem 3 (wheat) · Problem 4 (maize)', '2 problems'],
       ['Part 5 — Section 5A (essays)', 'Essays 1 – 3', '3 questions']
     ],
-    mapNote: 'The rest of the file (mechanization, trailers, 4WD/2WD, drawings) is not irrigation — it has its own room.',
+    mapNote: 'The rest of the file (mechanization, trailers) has its own room.',
     lawsTitle: 'The formulas every problem is solved with',
     laws: [
       ['ETc = ETo × Kc', 'Crop requirement = atmospheric demand × crop coefficient'],
@@ -986,20 +982,13 @@ window.OVERVIEW = {
     ],
     tipsTitle: 'Notes that make solving easier',
     tips: [
-      ['The long option is usually the answer', 'In this bank the correct choice is often the longest one, especially when it carries two figures or an English term next to the Arabic. When you are stuck, the longest option is right more often than the others. Still check that its numbers are the right ones.'],
-      ['Save a question and its answer', 'Tap the star next to any question and it is saved with its solution in «Saved», where you can return to it, copy it or print it.'],
-      ['Dates and month lengths', 'November 30, December 31, January 31, February 28. Any total other than 120 days in the wheat problem means a mistake.'],
-      ['The sowing day counts', 'In the maize problem, 15 to 31 May is 17 days (31 − 15 + 1), not 16.'],
-      ['Units before numbers', 'mm to m: divide by 1,000. Hectares to m²: multiply by 10,000. Feddans to m²: multiply by 4,200.'],
-      ['The order it is marked in', 'Intersection table, then monthly ETc, then IR = ETc − rainfall, then total depth, then volume. Starting with the volume gets confusing.']
-    ],
-    modesTitle: 'Two ways to solve',
-    modes: [
-      ['Instant correction', 'Pick an answer and you immediately see right or wrong plus the full solution and the note. Best for learning it the first time.'],
-      ['Correction at the end', 'Answer everything without feedback, then press «Grade my answers» for your score and the parts to review. Best for a real exam run.']
-    ],
-    sourceTitle: 'Source',
-    source: 'The questions come from your own final file (the BATU question bank by Prof. Hany Mohanna and Dr. Ahmed El-Sergany), the irrigation and drainage part. Answers are solved and checked against the course lectures. The original file has no answer key page, so if your professor releases an official key it gets checked against it.'
+      ['The longest option', 'Usually the answer, but check its numbers.'],
+      ['The star', 'Saves any question with its solution in «Saved».'],
+      ['Month lengths', 'November 30 · December 31 · January 31 · February 28 = 120 days.'],
+      ['The sowing day counts', '15 to 31 May = 17 days (31 − 15 + 1).'],
+      ['Units', 'mm→m ÷1,000 · hectares×10,000 · feddans×4,200.'],
+      ['Order of solving', 'Table → ETc → IR → depth → volume.']
+    ]
   }
 };
 </script>
@@ -1585,18 +1574,14 @@ function bindSaved(){
 /* ---------------- OVERVIEW ---------------- */
 function renderOverview(){
   var o = t(window.OVERVIEW), root = $('#ovBody'); if(!root) return;
-  var html = '<div class="card"><p>'+o.intro+'</p></div>';
-  html += '<div class="card"><h3>'+ico('list')+o.mapTitle+'</h3><div class="tw"><table><thead><tr><th>'+esc(L()==='ar'?'الجزء':'Part')+'</th><th>'+esc(L()==='ar'?'الأسئلة':'Questions')+'</th><th>'+esc(L()==='ar'?'العدد':'Count')+'</th></tr></thead><tbody>'+
+  var html = '<div class="card"><h3>'+ico('list')+o.mapTitle+'</h3><div class="tw"><table><thead><tr><th>'+esc(L()==='ar'?'الجزء':'Part')+'</th><th>'+esc(L()==='ar'?'الأسئلة':'Questions')+'</th><th>'+esc(L()==='ar'?'العدد':'Count')+'</th></tr></thead><tbody>'+
     o.map.map(function(r){ return '<tr><td class="rowh">'+esc(r[0])+'</td><td>'+esc(r[1])+'</td><td>'+esc(r[2])+'</td></tr>'; }).join('')+
     '</tbody></table></div><p class="tiny muted">'+o.mapNote+'</p></div>';
   html += '<div class="card"><h3>'+ico('calc')+o.lawsTitle+'</h3><div class="tw"><table><thead><tr><th>'+esc(L()==='ar'?'القانون':'Formula')+'</th><th>'+esc(L()==='ar'?'بيقول إيه':'What it says')+'</th></tr></thead><tbody>'+
     o.laws.map(function(r){ return '<tr><td class="rowh" style="direction:ltr;text-align:left">'+esc(r[0])+'</td><td style="text-align:start">'+esc(r[1])+'</td></tr>'; }).join('')+
     '</tbody></table></div></div>';
-  html += '<div class="card"><h3>'+ico('bulb')+o.tipsTitle+'</h3>'+o.tips.map(function(r){
-    return '<div class="note" style="margin-top:8px">'+ico('bulb')+'<div><b>'+esc(r[0])+':</b> '+esc(r[1])+'</div></div>'; }).join('')+'</div>';
-  html += '<div class="card"><h3>'+ico('play')+o.modesTitle+'</h3><div class="grid2">'+o.modes.map(function(r){
-    return '<div style="border:1px solid var(--border);border-radius:12px;padding:12px"><b>'+esc(r[0])+'</b><p class="small muted" style="margin-top:4px">'+esc(r[1])+'</p></div>'; }).join('')+'</div></div>';
-  html += '<div class="card"><h3>'+ico('info')+o.sourceTitle+'</h3><p class="small muted">'+o.source+'</p></div>';
+  html += '<div class="card"><h3>'+ico('bulb')+o.tipsTitle+'</h3><div class="tips-grid">'+o.tips.map(function(r){
+    return '<div class="tip"><b>'+esc(r[0])+'</b><span>'+esc(r[1])+'</span></div>'; }).join('')+'</div></div>';
   root.innerHTML = html;
 }
 
