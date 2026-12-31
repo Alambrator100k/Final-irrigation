@@ -1,5 +1,5 @@
 /* غرفة حل الفاينل — الري والصرف · service worker */
-var CACHE = 'fi-irrigation-v3';
+var CACHE = 'fi-irrigation-v4';
 var FILES = ['./','./index.html','./sw.js','./manifest.webmanifest'];
 self.addEventListener('install', function(e){
   self.skipWaiting();
@@ -18,7 +18,7 @@ self.addEventListener('fetch', function(e){
   if(isPage){
     /* الصفحة: نجيب الجديد من النت الأول، ولو مفيش نت نفتح النسخة المحفوظة */
     e.respondWith(
-      fetch(e.request).then(function(res){
+      fetch(e.request,{cache:'reload'}).then(function(res){
         var copy = res.clone();
         caches.open(CACHE).then(function(c){ c.put(e.request, copy); }).catch(function(){});
         return res;
