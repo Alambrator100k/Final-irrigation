@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#0e7490">
-<meta name="description" content="غرفة حل الفاينل — الري والصرف: كل أسئلة الفاينل محلولة ومشروحة، تصحيح مباشر وتصحيح في الآخر، رسمات ومسائل جداول.">
+<meta name="description" content="غرفة حل الفاينل — الري والصرف: كل أسئلة الفاينل محلولة ومشروحة، تصحيح مباشر وتصحيح في الآخر، ومسائل الجداول.">
 <title>الفاينل القادم — الري والصرف | غرفة الحل والتصحيح</title>
 <style>/* ===== Final exam room — Irrigation & Drainage ===== */
 :root{
@@ -241,24 +241,6 @@ textarea.answer:focus{outline:2px solid var(--primary);outline-offset:-1px}
 .pt.hit .m{background:var(--success);color:#fff}
 .pt.miss .m{background:var(--danger-soft);color:var(--danger)}
 
-/* ---------- drawings ---------- */
-.draw-wrap{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media(max-width:720px){.draw-wrap{grid-template-columns:1fr}}
-.canvas-box{position:relative;border:1.5px dashed var(--border);border-radius:var(--radius-sm);overflow:hidden;background:#fff}
-canvas.draw{display:block;width:100%;height:320px;touch-action:none;cursor:crosshair}
-.draw-tools{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
-.draw-tools button{
-  border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:8px;padding:5px 10px;
-  font-family:inherit;font-size:.78rem;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:5px;
-}
-.draw-tools button svg{width:14px;height:14px}
-.draw-tools button.active{border-color:var(--primary);color:var(--primary);background:var(--soft)}
-.figref{background:#0f2027;border-radius:var(--radius-sm);padding:8px;display:grid;place-items:center}
-.figref svg{max-width:100%;height:auto;display:block}
-.checklist{list-style:none;display:grid;gap:6px;margin-top:8px}
-.checklist li{display:flex;gap:8px;align-items:flex-start;font-size:.85rem;padding:6px 9px;border:1px solid var(--border);border-radius:8px;background:var(--card)}
-.checklist input{margin-top:6px;accent-color:var(--primary);width:16px;height:16px;flex:none}
-.checklist li.done{border-color:var(--success);background:var(--success-soft)}
 
 /* ---------- settings panel ---------- */
 .sheet{position:fixed;inset:0;z-index:60;display:none}
@@ -306,7 +288,7 @@ footer{max-width:var(--maxw);margin:0 auto;padding:0 14px 40px;color:var(--muted
 .search-wrap input{flex:1}
 mark{background:var(--accent-soft);color:inherit;border-radius:3px;padding:0 2px}
 @media print{
-  header,nav.tabs,.qacts,.modes,.btn,.ex-head .modes,footer,.draw-tools{display:none!important}
+  header,nav.tabs,.qacts,.modes,.btn,.ex-head .modes,footer{display:none!important}
   .view{display:block!important}
   .qcard{break-inside:avoid;box-shadow:none}
   body{background:#fff}
@@ -411,12 +393,10 @@ mark{background:var(--accent-soft);color:inherit;border-radius:3px;padding:0 2px
       <p id="pProb">المسألتين اللي جايين في الفاينل: جداول فاضية تملأها، وتتصحح خانة خانة، وبعدين الحل الكامل.</p></div>
     <div class="ex-head" id="probHead"></div>
     <div id="probList"></div>
-  </section>
-
-  <section class="view" id="view-draw">
-    <div class="page-head"><h2 id="drawTitle">الرسمات</h2>
-      <p id="drawIntro">ارسم بإيدك على الشاشة، وبعدين قارن بالرسمة الأصلية.</p></div>
-    <div id="drawList"></div>
+    <div class="sec-actions" id="probEndBar">
+      <button class="btn" id="probCheckBtn">صحّح الإجابات</button>
+      <button class="btn soft" id="probResetBtn">ابدأ من جديد</button>
+    </div>
   </section>
 
   <section class="view" id="view-saved">
@@ -445,6 +425,9 @@ mark{background:var(--accent-soft);color:inherit;border-radius:3px;padding:0 2px
     </div>
     <div class="sgroup"><label id="sLang">اللغة</label>
       <button class="btn soft" id="sheetLang" style="width:100%">AR / EN</button>
+    </div>
+    <div class="sgroup"><label id="sReset">إعادة تعيين الحل</label>
+      <button class="btn soft" id="sheetResetAll" style="width:100%">امسح كل إجاباتي وابدأ من جديد</button>
     </div>
   </div>
 </div>
@@ -944,156 +927,6 @@ window.PROBLEMS = [
 ];
 
 
-/* ================= الرسمات ================= */
-window.DRAWINGS = [
-  {
-    id: 'systems',
-    svg: '<svg viewBox="0 0 1000 400" role="img" style="direction:ltr;width:100%;height:auto;display:block"><defs><linearGradient id="gwater_systems" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#63c6e6"/><stop offset="1" stop-color="#1c7fa3"/></linearGradient><linearGradient id="gsoil_systems" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a6a48"/><stop offset="1" stop-color="#5b452c"/></linearGradient><marker id="ar_systems" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4fb3d9"/></marker><marker id="arw_systems" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#e9f1f6"/></marker></defs><rect x="20" y="46" width="225" height="300" rx="12" fill="#0f2027" stroke="#1f3a48" stroke-width="2"/><text x="132" y="82" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="24" font-weight="700" fill="#e9f1f6" opacity="1">الري السطحي</text><text x="132" y="108" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="17" font-weight="400" fill="#9fc4e8" opacity="1">Surface · 50–65%</text><rect x="20" y="250" width="225" height="96" fill="url(#gsoil_systems)"/><rect x="265" y="46" width="225" height="300" rx="12" fill="#0f2027" stroke="#1f3a48" stroke-width="2"/><text x="377" y="82" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="24" font-weight="700" fill="#e9f1f6" opacity="1">الرش</text><text x="377" y="108" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="17" font-weight="400" fill="#9fc4e8" opacity="1">Sprinkler · 70–85%</text><rect x="265" y="250" width="225" height="96" fill="url(#gsoil_systems)"/><rect x="510" y="46" width="225" height="300" rx="12" fill="#0f2027" stroke="#1f3a48" stroke-width="2"/><text x="622" y="82" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="24" font-weight="700" fill="#e9f1f6" opacity="1">التنقيط</text><text x="622" y="108" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="17" font-weight="400" fill="#9fc4e8" opacity="1">Drip · 85–95%</text><rect x="510" y="250" width="225" height="96" fill="url(#gsoil_systems)"/><rect x="755" y="46" width="225" height="300" rx="12" fill="#0f2027" stroke="#1f3a48" stroke-width="2"/><text x="867" y="82" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="24" font-weight="700" fill="#e9f1f6" opacity="1">تحت السطحي</text><text x="867" y="108" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="17" font-weight="400" fill="#9fc4e8" opacity="1">Subsurface · 85–95%</text><rect x="755" y="250" width="225" height="96" fill="url(#gsoil_systems)"/><path d="M48 250 q14 -26 26 0 q14 -26 26 0" stroke="#4fb3d9" stroke-width="0" fill="none"/><path d="M48 250 q10 22 24 0" stroke="#4fb3d9" stroke-width="8" fill="none" opacity=".95"/><path d="M100 250 q14 -26 26 0 q14 -26 26 0" stroke="#4fb3d9" stroke-width="0" fill="none"/><path d="M100 250 q10 22 24 0" stroke="#4fb3d9" stroke-width="8" fill="none" opacity=".95"/><path d="M152 250 q14 -26 26 0 q14 -26 26 0" stroke="#4fb3d9" stroke-width="0" fill="none"/><path d="M152 250 q10 22 24 0" stroke="#4fb3d9" stroke-width="8" fill="none" opacity=".95"/><path d="M204 250 q14 -26 26 0 q14 -26 26 0" stroke="#4fb3d9" stroke-width="0" fill="none"/><path d="M204 250 q10 22 24 0" stroke="#4fb3d9" stroke-width="8" fill="none" opacity=".95"/><path d="M40 214 L225 214" stroke="#4fb3d9" stroke-width="6" marker-end="url(#ar_systems)"/><text x="132" y="200" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="18" font-weight="400" fill="#4fb3d9" opacity="1">جاذبية</text><rect x="265" y="212" width="225" height="10" rx="4" fill="#9fb2c6"/><path d="M377 212 L377 168" stroke="#9fb2c6" stroke-width="8"/><circle cx="377" cy="164" r="8" fill="#4fb3d9"/><path d="M377 160 q-24 44 -72 66" stroke="#4fb3d9" stroke-width="4" fill="none" opacity=".9" marker-end="url(#ar_systems)"/><path d="M377 160 q-15 44 -44 66" stroke="#4fb3d9" stroke-width="4" fill="none" opacity=".9" marker-end="url(#ar_systems)"/><path d="M377 160 q-6 44 -16 66" stroke="#4fb3d9" stroke-width="4" fill="none" opacity=".9" marker-end="url(#ar_systems)"/><path d="M377 160 q5 44 16 66" stroke="#4fb3d9" stroke-width="4" fill="none" opacity=".9" marker-end="url(#ar_systems)"/><path d="M377 160 q14 44 44 66" stroke="#4fb3d9" stroke-width="4" fill="none" opacity=".9" marker-end="url(#ar_systems)"/><path d="M377 160 q24 44 72 66" stroke="#4fb3d9" stroke-width="4" fill="none" opacity=".9" marker-end="url(#ar_systems)"/><rect x="510" y="208" width="225" height="9" rx="4" fill="#9fb2c6"/><path d="M550 217 L550 244" stroke="#4fb3d9" stroke-width="4"/><circle cx="550" cy="248" r="6" fill="#4fb3d9"/><path d="M540 252 q10 26 20 40" stroke="#4fb3d9" stroke-width="3" fill="none" opacity=".55"/><path d="M605 217 L605 244" stroke="#4fb3d9" stroke-width="4"/><circle cx="605" cy="248" r="6" fill="#4fb3d9"/><path d="M595 252 q10 26 20 40" stroke="#4fb3d9" stroke-width="3" fill="none" opacity=".55"/><path d="M660 217 L660 244" stroke="#4fb3d9" stroke-width="4"/><circle cx="660" cy="248" r="6" fill="#4fb3d9"/><path d="M650 252 q10 26 20 40" stroke="#4fb3d9" stroke-width="3" fill="none" opacity=".55"/><path d="M710 217 L710 244" stroke="#4fb3d9" stroke-width="4"/><circle cx="710" cy="248" r="6" fill="#4fb3d9"/><path d="M700 252 q10 26 20 40" stroke="#4fb3d9" stroke-width="3" fill="none" opacity=".55"/><rect x="755" y="292" width="225" height="9" rx="4" fill="#9fb2c6"/><circle cx="795" cy="296" r="6" fill="#4fb3d9"/><path d="M795 300 q-12 20 4 34" stroke="#4fb3d9" stroke-width="3" fill="none" opacity=".5"/><circle cx="850" cy="296" r="6" fill="#4fb3d9"/><path d="M850 300 q-12 20 4 34" stroke="#4fb3d9" stroke-width="3" fill="none" opacity=".5"/><circle cx="905" cy="296" r="6" fill="#4fb3d9"/><path d="M905 300 q-12 20 4 34" stroke="#4fb3d9" stroke-width="3" fill="none" opacity=".5"/><circle cx="955" cy="296" r="6" fill="#4fb3d9"/><path d="M955 300 q-12 20 4 34" stroke="#4fb3d9" stroke-width="3" fill="none" opacity=".5"/><text x="867" y="274" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="17" font-weight="400" fill="#9fc4e8" opacity="1">مدفون 30–40 سم</text><text x="500" y="386" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="20" font-weight="400" fill="#9fc4e8" opacity="1">كل ما الكفاءة زادت، الماء اللي يوصل للجذور زاد واللي يتفقد بالبخر أو التسرب قل</text></svg>',
-    ar: {
-      title: 'نظم الري الأربعة',
-      prompt: 'ارسم أربعة مربعات جنب بعض، وكل مربع فيه شكل يوضح طريقة وصول الماء، واكتب فوق كل واحد اسم النظام وكفاءته.',
-      labels: [
-        'الري السطحي — ماء بيجري على السطح — 50–65%',
-        'الرش — رشاشات فوق المحصول — 70–85%',
-        'التنقيط — نقاطات عند الجذور — 85–95%',
-        'تحت سطحي — نقاطات مدفونة — 85–95%'
-      ]
-    },
-    en: {
-      title: 'The four irrigation systems',
-      prompt: 'Draw four boxes side by side, each showing how the water reaches the plant, and write each system name and efficiency above it.',
-      labels: [
-        'Surface — water flowing over the surface — 50–65%',
-        'Sprinkler — spray above the crop — 70–85%',
-        'Drip — emitters at the roots — 85–95%',
-        'Subsurface — buried emitters — 85–95%'
-      ]
-    }
-  },
-  {
-    id: 'network',
-    svg: '<svg viewBox="0 0 1000 290" role="img" style="direction:ltr;width:100%;height:auto;display:block"><defs><linearGradient id="gwater_network" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#63c6e6"/><stop offset="1" stop-color="#1c7fa3"/></linearGradient><linearGradient id="gsoil_network" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a6a48"/><stop offset="1" stop-color="#5b452c"/></linearGradient><marker id="ar_network" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4fb3d9"/></marker><marker id="arw_network" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#e9f1f6"/></marker></defs><rect x="810" y="70" width="160" height="150" rx="12" fill="#0f2027" stroke="#1f4a58" stroke-width="2"/><circle cx="890" cy="98" r="17" fill="#0b1a22" stroke="#4fb3d9" stroke-width="2"/><text x="890" y="105" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="20" font-weight="700" fill="#4fb3d9" opacity="1">١</text><text x="890" y="148" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="22" font-weight="700" fill="#e9f1f6" opacity="1">مصدر المياه</text><text x="890" y="174" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="16" font-weight="400" fill="#9fc4e8" opacity="1">Source & pump</text><text x="890" y="202" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="15" font-weight="400" fill="#9fc4e8" opacity="1">ترعة أو بئر + طلمبة</text><rect x="615" y="70" width="160" height="150" rx="12" fill="#0f2027" stroke="#1f4a58" stroke-width="2"/><circle cx="695" cy="98" r="17" fill="#0b1a22" stroke="#4fb3d9" stroke-width="2"/><text x="695" y="105" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="20" font-weight="700" fill="#4fb3d9" opacity="1">٢</text><text x="695" y="148" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="22" font-weight="700" fill="#e9f1f6" opacity="1">وحدة التحكم</text><text x="695" y="174" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="16" font-weight="400" fill="#9fc4e8" opacity="1">Control head</text><text x="695" y="202" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="15" font-weight="400" fill="#9fc4e8" opacity="1">فلاتر + عدادات + تسميد</text><rect x="420" y="70" width="160" height="150" rx="12" fill="#0f2027" stroke="#1f4a58" stroke-width="2"/><circle cx="500" cy="98" r="17" fill="#0b1a22" stroke="#4fb3d9" stroke-width="2"/><text x="500" y="105" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="20" font-weight="700" fill="#4fb3d9" opacity="1">٣</text><text x="500" y="148" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="22" font-weight="700" fill="#e9f1f6" opacity="1">الخط الرئيسي</text><text x="500" y="174" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="16" font-weight="400" fill="#9fc4e8" opacity="1">Mainline</text><text x="500" y="202" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="15" font-weight="400" fill="#9fc4e8" opacity="1">uPVC / HDPE مدفون</text><rect x="225" y="70" width="160" height="150" rx="12" fill="#0f2027" stroke="#1f4a58" stroke-width="2"/><circle cx="305" cy="98" r="17" fill="#0b1a22" stroke="#4fb3d9" stroke-width="2"/><text x="305" y="105" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="20" font-weight="700" fill="#4fb3d9" opacity="1">٤</text><text x="305" y="148" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="22" font-weight="700" fill="#e9f1f6" opacity="1">الخطوط الفرعية</text><text x="305" y="174" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="16" font-weight="400" fill="#9fc4e8" opacity="1">Laterals</text><text x="305" y="202" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="15" font-weight="400" fill="#9fc4e8" opacity="1">PE 16–20 مم</text><rect x="30" y="70" width="160" height="150" rx="12" fill="#0f2027" stroke="#1f4a58" stroke-width="2"/><circle cx="110" cy="98" r="17" fill="#0b1a22" stroke="#4fb3d9" stroke-width="2"/><text x="110" y="105" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="20" font-weight="700" fill="#4fb3d9" opacity="1">٥</text><text x="110" y="148" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="22" font-weight="700" fill="#e9f1f6" opacity="1">النقاطات</text><text x="110" y="174" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="16" font-weight="400" fill="#9fc4e8" opacity="1">Emitters</text><text x="110" y="202" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="15" font-weight="400" fill="#9fc4e8" opacity="1">2–8 لتر/ساعة</text><path d="M810 145 L765 145" stroke="#4fb3d9" stroke-width="4" marker-end="url(#ar_network)"/><path d="M615 145 L570 145" stroke="#4fb3d9" stroke-width="4" marker-end="url(#ar_network)"/><path d="M420 145 L375 145" stroke="#4fb3d9" stroke-width="4" marker-end="url(#ar_network)"/><path d="M225 145 L180 145" stroke="#4fb3d9" stroke-width="4" marker-end="url(#ar_network)"/><text x="500" y="40" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="22" font-weight="700" fill="#e9f1f6" opacity="1">مسار المياه من المصدر لحد الجذور — من اليمين للشمال</text><text x="500" y="262" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="19" font-weight="400" fill="#9fc4e8" opacity="1">كل مرحلة بتقلل الفاقد وبتظبط الضغط والتصرف قبل اللي بعدها</text></svg>',
-    ar: {
-      title: 'مراحل شبكة الري المضغوطة',
-      prompt: 'ارسم خمس مربعات بالترتيب من المصدر لحد النبات، وكل واحد فيه اسم المرحلة، وبينهم أسهم في اتجاه سريان الماء.',
-      labels: [
-        '1) المصدر + وحدة الضخ',
-        '2) رأس التحكم: فلاتر + تسميد + عدادات + محابس',
-        '3) الخطوط الرئيسية',
-        '4) الخطوط الفرعية',
-        '5) أجهزة الإضافة (نقاطات/رشاشات)'
-      ]
-    },
-    en: {
-      title: 'Stages of a pressurized irrigation network',
-      prompt: 'Draw five boxes in order from the source to the plant, each labelled with the stage name, joined by arrows showing the direction of flow.',
-      labels: [
-        '1) Source + pumping unit',
-        '2) Control head: filters, fertigation, meters, valves',
-        '3) Mainlines',
-        '4) Sub-mains',
-        '5) Application devices (drippers/sprinklers)'
-      ]
-    }
-  },
-  {
-    id: 'moisture',
-    svg: '<svg viewBox="0 0 1000 460" role="img" style="direction:ltr;width:100%;height:auto;display:block"><defs><linearGradient id="gwater_moisture" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#63c6e6"/><stop offset="1" stop-color="#1c7fa3"/></linearGradient><linearGradient id="gsoil_moisture" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a6a48"/><stop offset="1" stop-color="#5b452c"/></linearGradient><marker id="ar_moisture" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4fb3d9"/></marker><marker id="arw_moisture" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#e9f1f6"/></marker></defs><rect x="300" y="70" width="280" height="320" fill="url(#gsoil_moisture)"/><rect x="300" y="70" width="280" height="56" fill="#4fb3d9" opacity=".5"/><line x1="300" y1="126" x2="580" y2="126" stroke="#e9f1f6" stroke-width="3" stroke-dasharray="7 5"/><rect x="300" y="126" width="280" height="196" fill="#58c08a" opacity=".2"/><line x1="300" y1="322" x2="580" y2="322" stroke="#d9b27a" stroke-width="3" stroke-dasharray="7 5"/><rect x="300" y="322" width="280" height="68" fill="#3a2c1c" opacity=".7"/><rect x="300" y="70" width="280" height="320" rx="8" fill="none" stroke="#3a2c1c" stroke-width="2"/><text x="440" y="104" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="20" font-weight="700" fill="#e9f1f6" opacity="1">تشبع</text><text x="440" y="226" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="26" font-weight="700" fill="#58c08a" opacity="1">TAW</text><text x="440" y="252" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="18" font-weight="400" fill="#58c08a" opacity="1">ماء ميسر</text><text x="440" y="356" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="18" font-weight="400" fill="#d9b27a" opacity="1">ماء غير ميسر</text><text x="975" y="96" text-anchor="end" font-family="Segoe UI, Tahoma, sans-serif" font-size="21" font-weight="700" fill="#e9f1f6" opacity="1">التشبع Saturation</text><text x="975" y="120" text-anchor="end" font-family="Segoe UI, Tahoma, sans-serif" font-size="16" font-weight="400" fill="#9fc4e8" opacity="1">كل المسام مليانة · شد 0 بار</text><text x="975" y="156" text-anchor="end" font-family="Segoe UI, Tahoma, sans-serif" font-size="21" font-weight="700" fill="#e9f1f6" opacity="1">السعة الحقلية FC</text><text x="975" y="180" text-anchor="end" font-family="Segoe UI, Tahoma, sans-serif" font-size="16" font-weight="400" fill="#9fc4e8" opacity="1">شد −0.33 بار بعد 24–48 ساعة صرف</text><text x="975" y="240" text-anchor="end" font-family="Segoe UI, Tahoma, sans-serif" font-size="21" font-weight="700" fill="#58c08a" opacity="1">الماء الميسر الكلي TAW</text><text x="975" y="264" text-anchor="end" font-family="Segoe UI, Tahoma, sans-serif" font-size="16" font-weight="400" fill="#9fc4e8" opacity="1">بين FC و PWP — اللي الجذور تشربه</text><text x="975" y="348" text-anchor="end" font-family="Segoe UI, Tahoma, sans-serif" font-size="21" font-weight="700" fill="#d9b27a" opacity="1">نقطة الذبول الدائم PWP</text><text x="975" y="372" text-anchor="end" font-family="Segoe UI, Tahoma, sans-serif" font-size="16" font-weight="400" fill="#9fc4e8" opacity="1">شد −15 بار — الماء يتعلق بالحبيبات</text><text x="500" y="40" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="24" font-weight="700" fill="#e9f1f6" opacity="1">ثوابت رطوبة التربة</text><text x="500" y="432" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="19" font-weight="400" fill="#9fc4e8" opacity="1">RAW = p × TAW — الجزء المسموح استنزافه قبل الري (p = 0.40 – 0.55)</text></svg>',
-    ar: {
-      title: 'ثوابت رطوبة التربة',
-      prompt: 'ارسم شريط أفقي للتربة من التشبع لنقطة الذبول، وحدد عليه النقاط الثلاثة بأرقام الشد، وظلل الجزء اللي فيه الماء الميسر.',
-      labels: [
-        'التشبع — شد 0 بار',
-        'السعة الحقلية FC — شد −0.33 بار',
-        'نقطة الذبول PWP — شد −15 بار',
-        'TAW = من FC لـ PWP · والماء الميسر بينهم'
-      ]
-    },
-    en: {
-      title: 'Soil moisture constants',
-      prompt: 'Draw a horizontal soil bar from saturation to wilting point, mark the three points with their tensions, and shade the available-water part.',
-      labels: [
-        'Saturation — 0 bar',
-        'Field capacity — −0.33 bar',
-        'Wilting point — −15 bar',
-        'TAW = from FC to PWP · available water between them'
-      ]
-    }
-  },
-  {
-    id: 'kc',
-    svg: '<svg viewBox="0 0 1000 420" role="img" style="direction:ltr;width:100%;height:auto;display:block"><defs><linearGradient id="gwater_kc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#63c6e6"/><stop offset="1" stop-color="#1c7fa3"/></linearGradient><linearGradient id="gsoil_kc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a6a48"/><stop offset="1" stop-color="#5b452c"/></linearGradient><marker id="ar_kc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4fb3d9"/></marker><marker id="arw_kc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#e9f1f6"/></marker></defs><line x1="90" y1="320" x2="940" y2="320" stroke="#9fc4e8" stroke-width="2.5"/><line x1="90" y1="320" x2="90" y2="60" stroke="#9fc4e8" stroke-width="2.5"/><text x="60" y="70" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="20" font-weight="400" fill="#e9f1f6" opacity="1">Kc</text><text x="60" y="300" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="18" font-weight="400" fill="#9fc4e8" opacity="1">0</text><text x="60" y="150" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="18" font-weight="400" fill="#9fc4e8" opacity="1">1.0</text><rect x="90" y="60" width="180" height="260" fill="#0f2027" opacity=".55"/><line x1="270" y1="60" x2="270" y2="320" stroke="#1f3a48" stroke-width="1.5"/><text x="180" y="348" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="21" font-weight="700" fill="#e9f1f6" opacity="1">البداية</text><text x="180" y="372" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="16" font-weight="400" fill="#9fc4e8" opacity="1">Initial</text><text x="180" y="396" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="17" font-weight="400" fill="#58c08a" opacity="1">0.3 – 0.5</text><rect x="270" y="60" width="200" height="260" fill="#0f2027" opacity=".55"/><line x1="470" y1="60" x2="470" y2="320" stroke="#1f3a48" stroke-width="1.5"/><text x="370" y="348" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="21" font-weight="700" fill="#e9f1f6" opacity="1">النمو الخضري</text><text x="370" y="372" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="16" font-weight="400" fill="#9fc4e8" opacity="1">Development</text><text x="370" y="396" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="17" font-weight="400" fill="#58c08a" opacity="1">يرتفع</text><rect x="470" y="60" width="230" height="260" fill="#0f2027" opacity=".55"/><line x1="700" y1="60" x2="700" y2="320" stroke="#1f3a48" stroke-width="1.5"/><text x="585" y="348" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="21" font-weight="700" fill="#e9f1f6" opacity="1">منتصف الموسم</text><text x="585" y="372" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="16" font-weight="400" fill="#9fc4e8" opacity="1">Mid-season</text><text x="585" y="396" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="17" font-weight="400" fill="#58c08a" opacity="1">1.05 – 1.20</text><rect x="700" y="60" width="240" height="260" fill="#0f2027" opacity=".55"/><line x1="940" y1="60" x2="940" y2="320" stroke="#1f3a48" stroke-width="1.5"/><text x="820" y="348" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="21" font-weight="700" fill="#e9f1f6" opacity="1">النضج والحصاد</text><text x="820" y="372" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="16" font-weight="400" fill="#9fc4e8" opacity="1">Late season</text><text x="820" y="396" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="17" font-weight="400" fill="#58c08a" opacity="1">ينخفض</text><path d="M90 270 L200 260 L270 250 L400 170 L470 140 L600 138 L700 150 L820 220 L940 250" stroke="#4fb3d9" stroke-width="5" fill="none" stroke-linejoin="round"/><circle cx="90" cy="270" r="4" fill="#4fb3d9"/><circle cx="200" cy="260" r="4" fill="#4fb3d9"/><circle cx="270" cy="250" r="4" fill="#4fb3d9"/><circle cx="400" cy="170" r="4" fill="#4fb3d9"/><circle cx="470" cy="140" r="4" fill="#4fb3d9"/><circle cx="600" cy="138" r="4" fill="#4fb3d9"/><circle cx="700" cy="150" r="4" fill="#4fb3d9"/><circle cx="820" cy="220" r="4" fill="#4fb3d9"/><circle cx="940" cy="250" r="4" fill="#4fb3d9"/><text x="500" y="34" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="22" font-weight="700" fill="#e9f1f6" opacity="1">ETc = Kc × ETo — معامل المحصول بيتغير مع مرحلة النمو</text></svg>',
-    ar: {
-      title: 'منحنى معامل المحصول Kc',
-      prompt: 'ارسم محورين: أفقي للأطوار ورأسي لـKc، وارسم المنحنى من التأسيس لحد النضج، وحط قيمة Kc عند كل طور.',
-      labels: [
-        'التأسيس 0.3–0.5',
-        'النمو الخضري (بيزيد)',
-        'التزهير / منتصف الموسم 1.05–1.15 (القمة)',
-        'النضج 0.4–0.6 (بينزل)'
-      ]
-    },
-    en: {
-      title: 'Crop coefficient (Kc) curve',
-      prompt: 'Draw two axes, stages across and Kc up, plot the curve from establishment to ripening, and write the Kc value at each stage.',
-      labels: [
-        'Establishment 0.3–0.5',
-        'Vegetative (rising)',
-        'Flowering / mid-season 1.05–1.15 (peak)',
-        'Ripening 0.4–0.6 (falling)'
-      ]
-    }
-  },
-  {
-    id: 'matrix',
-    svg: '',
-    ar: {
-      title: 'جدول التقاطع',
-      prompt: 'ارسم جدول 5 صفوف (الأطوار) × 4 أعمدة (الشهور) فاضي، وحط فوق كل عمود عدد أيام الشهر، وفي آخر عمود الإجمالي — وبعدين املاه بأرقام مسألة القمح.',
-      labels: [
-        'صفوف = الأطوار الخمسة',
-        'أعمدة = شهور الموسم',
-        'عدد أيام كل شهر فوق العمود',
-        'مجموع كل عمود = أيام الشهر',
-        'مجموع كل صف = مدة الطور'
-      ],
-      table: {
-        head: ['الطور', 'نوفمبر', 'ديسمبر', 'يناير', 'فبراير'],
-        rows: [
-          ['التأسيس', '15', '—', '—', '—'],
-          ['النمو الخضري', '15', '20', '—', '—'],
-          ['التزهير', '—', '11', '29', '—'],
-          ['تكوين المحصول', '—', '—', '2', '18'],
-          ['النضج', '—', '—', '—', '10'],
-          ['الإجمالي', '30', '31', '31', '28']
-        ]
-      }
-    },
-    en: {
-      title: 'The intersection matrix',
-      prompt: 'Draw an empty 5-row (stages) by 4-column (months) grid, put each month day count above its column and a total column at the end, then fill it with the wheat problem numbers.',
-      labels: [
-        'Rows = the five stages',
-        'Columns = the season months',
-        'Day count of each month above its column',
-        'Column total = days in that month',
-        'Row total = length of that stage'
-      ],
-      table: {
-        head: ['Stage', 'November', 'December', 'January', 'February'],
-        rows: [
-          ['Establishment', '15', '—', '—', '—'],
-          ['Vegetative', '15', '20', '—', '—'],
-          ['Flowering', '—', '11', '29', '—'],
-          ['Yield formation', '—', '—', '2', '18'],
-          ['Ripening', '—', '—', '—', '10'],
-          ['Total', '30', '31', '31', '28']
-        ]
-      }
-    }
-  }
-];
-
 /* ================= نظرة عامة ================= */
 window.OVERVIEW = {
   ar: {
@@ -1179,9 +1012,7 @@ var S = {
   fs: localStorage.getItem('fi_fs') || 16,
   mode: {mcq:localStorage.getItem('fi_mode_mcq')||'instant', tf:localStorage.getItem('fi_mode_tf')||'instant', ess:localStorage.getItem('fi_mode_ess')||'instant', prob:localStorage.getItem('fi_mode_prob')||'instant'},
   ans: JSON.parse(localStorage.getItem('fi_ans')||'{}'),
-  saved: JSON.parse(localStorage.getItem('fi_saved')||'[]'),
-  draw: JSON.parse(localStorage.getItem('fi_draw')||'{}'),
-  checks: JSON.parse(localStorage.getItem('fi_checks')||'{}')
+  saved: JSON.parse(localStorage.getItem('fi_saved')||'[]')
 };
 var L = S.lang;
 function t(o){ return o && (o[L]!==undefined ? o[L] : o.ar); }
@@ -1189,8 +1020,6 @@ function $(s,r){ return (r||document).querySelector(s); }
 function $$(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); }
 function save(){ localStorage.setItem('fi_ans',JSON.stringify(S.ans)); }
 function saveSaved(){ localStorage.setItem('fi_saved',JSON.stringify(S.saved)); }
-function saveDraw(){ localStorage.setItem('fi_draw',JSON.stringify(S.draw)); }
-function saveChecks(){ localStorage.setItem('fi_checks',JSON.stringify(S.checks)); }
 function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
 function toast(msg){
   var el = $('#toast'); if(!el) return;
@@ -1207,7 +1036,7 @@ function close(a,b,tol){ if(a===null||b===null) return false; return Math.abs(a-
 
 /* ---------- UI strings ---------- */
 var U = {
-  ar:{nav:{overview:'نظرة عامة',mcq:'اختيار من متعدد',tf:'صح / خطأ',ess:'المقالي',prob:'مسائل الجدول',draw:'الرسمات',saved:'محفوظاتي'},
+  ar:{nav:{overview:'نظرة عامة',mcq:'اختيار من متعدد',tf:'صح / خطأ',ess:'المقالي',prob:'مسائل الجدول',saved:'محفوظاتي'},
       instant:'حل وتصحيح مباشر',end:'حل وتصحيح في الآخر',check:'صحّح الإجابات',reset:'ابدأ من جديد',
       correct:'إجابة صح',wrong:'إجابة غلط',explain:'شرح الحل',note:'ملاحظة تسهّل الحل',answer:'الإجابة',
       save:'احفظ السؤال والإجابة',unsave:'شيله من المحفوظات',savedOk:'اتحفظ في محفوظاتي',unsavedOk:'اتشال من المحفوظات',
@@ -1225,11 +1054,9 @@ var U = {
       etcTitle:'2) ETc و IR لكل شهر',etcHint:'ETc = أيام الطور × Kc × ETo. المطر معطى، وIR = ETc − المطر (لو سالب اكتب 0).',
       totalTitle:'3) الإجماليات والحجم',depth:'إجمالي عمق الري (مم)',volume:'حجم المياه (م³)',perHa:'نصيب الهكتار (م³/هكتار)',
       verify:'تحقق',cellOk:'صح',cellBad:'راجع الخانة دي',rowTotal:'الإجمالي',
-      drawTitle:'ارسم بنفسك',drawPrompt:'المطلوب في الرسمة',drawLabels:'العناصر اللي لازم تكون في رسمتك',
-      showRef:'شوف الرسمة الأصلية',hideRef:'اقفل الرسمة الأصلية',clearDraw:'امسح الرسمة',undo:'رجّع',pen:'قلم',eraser:'ممحاة',
-      drawSaved:'رسمتك محفوظة على جهازك',drawDone:'خلصت الرسمة',
+      resetAll:'امسح كل إجاباتي وابدأ من جديد',resetTitle:'إعادة تعيين الحل',resetAsk:'هتمسح كل إجاباتك في كل الأقسام وتبدأ من الأول. متأكد؟',resetDone:'اتمسح — ابدأ من الأول',
       back:'رجوع',exam:'الفاينل القادم',subj:'الري والصرف',bookmarks:'المحفوظات'},
-  en:{nav:{overview:'Overview',mcq:'Multiple choice',tf:'True / False',ess:'Essays',prob:'Table problems',draw:'Drawings',saved:'Saved'},
+  en:{nav:{overview:'Overview',mcq:'Multiple choice',tf:'True / False',ess:'Essays',prob:'Table problems',saved:'Saved'},
       instant:'Instant correction',end:'Correction at the end',check:'Grade my answers',reset:'Start over',
       correct:'Correct',wrong:'Wrong',explain:'How to solve it',note:'Solving note',answer:'Answer',
       save:'Save question and answer',unsave:'Remove from saved',savedOk:'Saved',unsavedOk:'Removed from saved',
@@ -1247,9 +1074,7 @@ var U = {
       etcTitle:'2) ETc and IR per month',etcHint:'ETc = stage days × Kc × ETo. Rainfall is given, and IR = ETc − rainfall (write 0 if negative).',
       totalTitle:'3) Totals and volume',depth:'Total irrigation depth (mm)',volume:'Water volume (m³)',perHa:'Per hectare (m³/ha)',
       verify:'Check',cellOk:'Correct',cellBad:'Check this cell',rowTotal:'Total',
-      drawTitle:'Draw it yourself',drawPrompt:'What to draw',drawLabels:'Elements your drawing must have',
-      showRef:'Show the original figure',hideRef:'Hide the original figure',clearDraw:'Clear drawing',undo:'Undo',pen:'Pen',eraser:'Eraser',
-      drawSaved:'Your drawing is saved on this device',drawDone:'Drawing done',
+      resetAll:'Clear all my answers and start over',resetTitle:'Reset the solving',resetAsk:'This clears every answer in all sections. Sure?',resetDone:'Cleared — start from the beginning',
       back:'Back',exam:'The coming final',subj:'Irrigation & Drainage',bookmarks:'Bookmarks'}};
 function u(k){ return U[L][k]!==undefined ? U[L][k] : k; }
 
@@ -1291,6 +1116,9 @@ function modeHtml(key){
 function setMode(key,m){
   S.mode[key]=m; localStorage.setItem('fi_mode_'+key,m);
   $$('[data-mode-for="'+key+'"] button').forEach(function(b){ b.classList.toggle('active', b.dataset.mode===m); });
+  /* التبديل بين «مباشر» و«في الآخر» يفتح الأسئلة تاني للتعديل من غير ما يمسح إجاباتك */
+  var pre = key==='mcq' ? 'mcq-' : (key==='tf' ? 'tf-' : (key==='ess' ? 'ess-' : null));
+  if(pre){ Object.keys(S.ans).forEach(function(id){ if(id.indexOf(pre)===0 && S.ans[id] && typeof S.ans[id]==='object'){ S.ans[id].graded=false; } }); save(); }
   if(key==='mcq') renderMCQ(); if(key==='tf') renderTF();
   if(key==='ess' && window.renderEssays) window.renderEssays();
   if(key==='prob' && window.renderProblems) window.renderProblems();
@@ -1454,7 +1282,7 @@ function renderMCQ(afterGrade){
   var sc = $('#mcqScore');
   var anyGraded = window.MCQ.some(function(q){ var st=S.ans['mcq-'+q.n]; return st && st.graded; });
   sc.innerHTML = (testing && anyGraded) ? scoreBox('mcq') : '';
-  $('#mcqEndBar').hidden = !testing;
+  $('#mcqEndBar').hidden = false;
   $('#mcqCheckBtn').hidden = !testing || (anyGraded && window.MCQ.every(function(q){var st=S.ans['mcq-'+q.n]; return st&&st.graded;}));
   refreshStars();
   if(afterGrade && sc.innerHTML) sc.scrollIntoView({behavior:'smooth',block:'center'});
@@ -1466,13 +1294,13 @@ function renderTF(afterGrade){
   var sc = $('#tfScore');
   var anyGraded = window.TF.some(function(q){ var st=S.ans['tf-'+q.n]; return st && st.graded; });
   sc.innerHTML = (testing && anyGraded) ? scoreBox('tf') : '';
-  $('#tfEndBar').hidden = !testing;
+  $('#tfEndBar').hidden = false;
   $('#tfCheckBtn').hidden = !testing || (anyGraded && window.TF.every(function(q){var st=S.ans['tf-'+q.n]; return st&&st.graded;}));
   refreshStars();
   if(afterGrade && sc.innerHTML) sc.scrollIntoView({behavior:'smooth',block:'center'});
 }
 window.FI = {S:S,u:u,t:t,ico:ico,$:$,$$:$$,esc:esc,toast:toast,num:num,close:close,save:save,
-  saveDraw:saveDraw,saveChecks:saveChecks,modeHtml:modeHtml,setMode:setMode,refreshStars:refreshStars,
+  modeHtml:modeHtml,setMode:setMode,refreshStars:refreshStars,
   isSaved:isSaved,toggleSave:toggleSave,bindQuiz:bindQuiz,renderMCQ:renderMCQ,renderTF:renderTF,
   gradeAll:gradeAll,resetQuiz:resetQuiz,scoreBox:scoreBox,L:function(){return L;},setL:function(v){L=v;}};
 })();
@@ -1529,7 +1357,8 @@ function modelHtml(e){
 function renderEssays(){
   var root = $('#essList'); if(!root) return;
   root.innerHTML = window.ESSAYS.map(essayCard).join('');
-  $('#essEndBar').hidden = S.mode.ess!=='end';
+  $('#essEndBar').hidden = false;
+  $('#essCheckBtn').hidden = S.mode.ess!=='end';
   F.refreshStars();
   $('#essScore').innerHTML = S.mode.ess==='end' ? essayScore() : '';
 }
@@ -1706,103 +1535,21 @@ function bindProblems(){
     }
   });
 }
+function resetProblems(){
+  Object.keys(S.ans).forEach(function(k){ if(k.indexOf('prob-')===0) delete S.ans[k]; });
+  F.save(); renderProblems(); F.toast(u('resetDone'));
+}
+function resetAllAnswers(){
+  Object.keys(S.ans).forEach(function(k){ delete S.ans[k]; });
+  F.save();
+  F.renderMCQ(); F.renderTF(); renderEssays(); renderProblems();
+  var a=$('#mcqScore'), b=$('#tfScore'), c=$('#essScore');
+  if(a) a.innerHTML=''; if(b) b.innerHTML=''; if(c) c.innerHTML='';
+  F.toast(u('resetDone'));
+}
 function renderProblems(){
   var root = $('#probList'); if(!root) return;
   root.innerHTML = window.PROBLEMS.map(problemCard).join('');
-}
-
-/* ---------------- DRAWINGS ---------------- */
-function drawCard(d){
-  var a = t(d), saved = S.draw[d.id];
-  var html = '<div class="card" data-did="'+d.id+'">'+
-    '<h3>'+ico('pen')+esc(a.title)+'</h3><p class="small muted">'+esc(a.prompt)+'</p>'+
-    '<div class="draw-wrap" style="margin-top:10px">'+
-      '<div><div class="canvas-box"><canvas class="draw" data-canvas="'+d.id+'"></canvas></div>'+
-        '<div class="draw-tools"><button class="active" data-tool="pen">'+ico('pen')+u('pen')+'</button>'+
-        '<button data-tool="eraser">'+ico('x')+u('eraser')+'</button>'+
-        '<button data-dundo="'+d.id+'">'+ico('undo')+u('undo')+'</button>'+
-        '<button data-dclear="'+d.id+'">'+ico('trash')+u('clearDraw')+'</button>'+
-        '<button data-dref="'+d.id+'">'+ico('eye')+u('showRef')+'</button></div>'+
-        '<div class="tiny muted" style="margin-top:6px">'+(saved?'✓ '+u('drawSaved'):'')+'</div></div>'+
-      '<div><b class="small">'+u('drawLabels')+'</b><ul class="checklist">'+
-        a.labels.map(function(lb,i){ var ck = S.checks[d.id+'-'+i]; return '<li class="'+(ck?'done':'')+'"><input type="checkbox" data-chk="'+d.id+'-'+i+'" '+(ck?'checked':'')+'><span>'+esc(lb)+'</span></li>'; }).join('')+
-      '</ul></div></div>'+
-      '<div data-drefbox="'+d.id+'" hidden style="margin-top:10px">'+(d.svg? '<div class="figref">'+d.svg+'</div>' : refTable(d))+'</div>'+
-    '</div>';
-  return html;
-}
-function refTable(d){
-  var tb = t(d).table; if(!tb) return '';
-  return '<div class="tw"><table><thead><tr>'+tb.head.map(function(h){return '<th>'+esc(h)+'</th>';}).join('')+'</tr></thead><tbody>'+
-    tb.rows.map(function(r){ return '<tr>'+r.map(function(c,i){ return i===0?'<td class="rowh">'+esc(c)+'</td>':'<td>'+esc(c)+'</td>'; }).join('')+'</tr>'; }).join('')+
-    '</tbody></table></div>';
-}
-function initCanvas(cv,id){
-  var ctx = cv.getContext('2d'), drawing=false, last=null, tool='pen', hist=[];
-  function fit(){
-    var r = cv.getBoundingClientRect();
-    var dpr = window.devicePixelRatio||1;
-    var img = cv.width? ctx.getImageData(0,0,cv.width,cv.height):null;
-    cv.width = Math.max(300,Math.round(r.width*dpr));
-    cv.height = Math.round(320*dpr);
-    ctx.setTransform(1,0,0,1,0,0);
-    ctx.fillStyle='#fff'; ctx.fillRect(0,0,cv.width,cv.height);
-    if(img){ try{ ctx.putImageData(img,0,0);}catch(e){} }
-    if(S.draw[id]){ var im=new Image(); im.onload=function(){ ctx.drawImage(im,0,0,cv.width,cv.height); }; im.src=S.draw[id]; }
-  }
-  setTimeout(fit,30);
-  window.addEventListener('resize',function(){ /* keep simple */ });
-  function pos(e){
-    var r = cv.getBoundingClientRect(), dpr = cv.width/r.width;
-    return {x:(e.clientX-r.left)*dpr, y:(e.clientY-r.top)*dpr};
-  }
-  cv.addEventListener('pointerdown',function(e){
-    drawing=true; last=pos(e); cv.setPointerCapture(e.pointerId);
-    hist.push(ctx.getImageData(0,0,cv.width,cv.height)); if(hist.length>12) hist.shift();
-    drawTo(last,last);
-  });
-  cv.addEventListener('pointermove',function(e){ if(!drawing) return; var p=pos(e); drawTo(last,p); last=p; });
-  cv.addEventListener('pointerup',function(){
-    if(!drawing) return; drawing=false;
-    try{ S.draw[id]=cv.toDataURL('image/png'); F.saveDraw(); }catch(err){}
-  });
-  cv.addEventListener('pointercancel',function(){ drawing=false; });
-  function drawTo(a1,b1){
-    ctx.strokeStyle = tool==='eraser' ? '#ffffff' : '#0e7490';
-    ctx.lineWidth = (tool==='eraser'?26:3)*(cv.width/600);
-    ctx.lineCap='round'; ctx.lineJoin='round';
-    ctx.beginPath(); ctx.moveTo(a1.x,a1.y); ctx.lineTo(b1.x,b1.y); ctx.stroke();
-  }
-  cv._undo = function(){ var im=hist.pop(); if(im){ ctx.putImageData(im,0,0); S.draw[id]=cv.toDataURL('image/png'); F.saveDraw(); } };
-  cv._clear = function(){ ctx.fillStyle='#fff'; ctx.fillRect(0,0,cv.width,cv.height); delete S.draw[id]; F.saveDraw(); };
-  cv._tool = function(x){ tool=x; };
-}
-function bindDrawings(){
-  var root = $('#drawList'); if(!root) return;
-  root.innerHTML = window.DRAWINGS.map(drawCard).join('');
-  $$('canvas[data-canvas]',root).forEach(function(cv){ initCanvas(cv,cv.dataset.canvas); });
-  root.addEventListener('click',function(e){
-    var b;
-    if((b=e.target.closest('[data-tool]'))){
-      var card = b.closest('[data-did]'), cv = $('canvas',card);
-      cv._tool(b.dataset.tool);
-      $$('[data-tool]',card).forEach(function(x){ x.classList.toggle('active', x===b); });
-      return;
-    }
-    if((b=e.target.closest('[data-dundo]'))){ var c1=$('canvas',$('[data-did="'+b.dataset.dundo+'"]')); c1._undo(); return; }
-    if((b=e.target.closest('[data-dclear]'))){ var c2=$('canvas',$('[data-did="'+b.dataset.dclear+'"]')); c2._clear(); return; }
-    if((b=e.target.closest('[data-dref]'))){
-      var box = $('[data-drefbox="'+b.dataset.dref+'"]', b.closest('[data-did]'));
-      box.hidden = !box.hidden;
-      b.innerHTML = ico('eye')+(box.hidden?u('showRef'):u('hideRef'));
-      return;
-    }
-  });
-  root.addEventListener('change',function(e){
-    var c = e.target.closest('input[data-chk]'); if(!c) return;
-    S.checks[c.dataset.chk] = c.checked; F.saveChecks();
-    c.closest('li').classList.toggle('done', c.checked);
-  });
 }
 
 /* ---------------- SAVED ---------------- */
@@ -1854,7 +1601,7 @@ function renderOverview(){
 }
 
 /* ---------------- NAV + SETTINGS ---------------- */
-var VIEWS = ['overview','mcq','tf','ess','prob','draw','saved'];
+var VIEWS = ['overview','mcq','tf','ess','prob','saved'];
 /* كل الأقسام تحت بعض في صفحة واحدة — التابات قفز سريع بس */
 var SPY = null;
 function sectionEl(v){ return document.getElementById('view-'+v); }
@@ -1921,7 +1668,7 @@ function applyFont(){
 function buildUI(){
   var nav = $('#navTabs');
   nav.innerHTML = VIEWS.map(function(v){
-    var icons = {overview:'book',mcq:'check',tf:'info',ess:'pen',prob:'calc',draw:'layers',saved:'star'};
+    var icons = {overview:'book',mcq:'check',tf:'info',ess:'pen',prob:'calc',saved:'star'};
     return '<a href="#'+v+'" data-v="'+v+'">'+ico(icons[v])+u('nav')[v]+'</a>';
   }).join('');
   $$('#navTabs a').forEach(function(a){ a.addEventListener('click',function(e){ e.preventDefault(); var v=a.dataset.v; if(history.replaceState) history.replaceState(null,'','#'+v); jumpTo(v); markTab(v); }); });
@@ -1946,12 +1693,14 @@ function buildUI(){
   $('#mcqResetBtn').innerHTML = ico('undo')+u('reset');
   $('#tfResetBtn').innerHTML = ico('undo')+u('reset');
   $('#essResetBtn').innerHTML = ico('undo')+u('reset');
+  $('#probCheckBtn').innerHTML = ico('check')+u('check');
+  $('#probResetBtn').innerHTML = ico('undo')+u('reset');
+  $('#sheetResetAll').textContent = u('resetAll');
   $('#searchInput').placeholder = u('searchPh');
   /* page heads */
   $('#mcqTitle').textContent = u('nav').mcq; $('#tfTitle').textContent = u('nav').tf;
   $('#essTitle').textContent = u('nav').ess; $('#probTitle').textContent = u('nav').prob;
-  $('#drawTitle').textContent = u('nav').draw; $('#savedTitle').textContent = u('savedTitle');
-  $('#drawIntro').textContent = L()==='ar'?'ارسم بإيدك على الشاشة أو باللمس، وبعدين قارن بالرسمة الأصلية وعلّم على العناصر اللي عملتها.':'Draw with your finger or the mouse, then compare with the original and tick the elements you included.';
+  $('#savedTitle').textContent = u('savedTitle');
   var P = {
     pMcq: L()==='ar'?'الأسئلة 31 – 50 من بنك الفاينل — كل سؤال بشرح الحل وملاحظة تسهّله.':'Questions 31 – 50 from the final bank — every one with how to solve it and a note.',
     pTf: L()==='ar'?'الأسئلة 15 – 20 — كل جملة بتتصحح مع السبب.':'Questions 15 – 20 — every statement graded with the reason.',
@@ -1962,6 +1711,7 @@ function buildUI(){
     sTheme: L()==='ar'?'المظهر':'Theme',
     sFont: L()==='ar'?'حجم الخط':'Font size',
     sLang: L()==='ar'?'اللغة':'Language',
+    sReset: u('resetTitle'),
     sTitle: L()==='ar'?'الإعدادات':'Settings'
   };
   Object.keys(P).forEach(function(k){ var el=document.getElementById(k); if(el) el.textContent = P[k]; });
@@ -1970,8 +1720,6 @@ function buildUI(){
   var names = L()==='ar'?['نهاري','ليلي','ورقي']:['Light','Dark','Paper'];
   for(var i=0;i<sws.length;i++){ if(names[i]) sws[i].textContent = names[i]; }
   renderOverview(); F.renderMCQ(); F.renderTF(); renderEssays(); renderProblems();
-  if($('#drawList').dataset.ready){ $('#drawList').dataset.ready=''; bindDrawings(); $('#drawList').dataset.ready='1'; }
-  else if(!$('#drawList').dataset.ready){ bindDrawings(); $('#drawList').dataset.ready='1'; }
   renderSaved(); F.refreshStars();
   var first=(location.hash||'#overview').replace('#','');
   if(VIEWS.indexOf(first)>-1 && first!=='overview') jumpTo(first,false); else markTab('overview');
@@ -2000,6 +1748,9 @@ document.addEventListener('DOMContentLoaded',function(){
   });
   F.bindQuiz($('#mcqList'),'mcq'); F.bindQuiz($('#tfList'),'tf');
   bindEssays(); bindProblems(); bindSaved();
+  $('#probCheckBtn').addEventListener('click',function(){ window.PROBLEMS.forEach(function(p){ checkProblem(p,false,null); }); });
+  $('#probResetBtn').addEventListener('click',resetProblems);
+  $('#sheetResetAll').addEventListener('click',function(){ if(window.confirm(u('resetAsk'))){ resetAllAnswers(); $('#sheet').classList.remove('open'); } });
   $('#mcqCheckBtn').addEventListener('click',function(){ F.gradeAll('mcq'); });
   $('#tfCheckBtn').addEventListener('click',function(){ F.gradeAll('tf'); });
   $('#essCheckBtn').addEventListener('click',gradeEssaysAll);
@@ -2029,3 +1780,4 @@ document.addEventListener('DOMContentLoaded',function(){
 </script>
 </body>
 </html>
+
