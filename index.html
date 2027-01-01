@@ -1105,9 +1105,9 @@ function modeHtml(key){
 function setMode(key,m){
   S.mode[key]=m; localStorage.setItem('fi_mode_'+key,m);
   $$('[data-mode-for="'+key+'"] button').forEach(function(b){ b.classList.toggle('active', b.dataset.mode===m); });
-  /* التبديل بين «مباشر» و«في الآخر» يفتح الأسئلة تاني للتعديل من غير ما يمسح إجاباتك */
-  var pre = key==='mcq' ? 'mcq-' : (key==='tf' ? 'tf-' : (key==='ess' ? 'ess-' : null));
-  if(pre){ Object.keys(S.ans).forEach(function(id){ if(id.indexOf(pre)===0 && S.ans[id] && typeof S.ans[id]==='object'){ S.ans[id].graded=false; } }); save(); }
+  /* تغيير نظام الحل يمسح الحل السابق ويرجع من الأول */
+  var pre = key==='mcq' ? 'mcq-' : (key==='tf' ? 'tf-' : (key==='ess' ? 'ess-' : (key==='prob' ? 'prob-' : null)));
+  if(pre){ Object.keys(S.ans).forEach(function(id){ if(id.indexOf(pre)===0) delete S.ans[id]; }); save(); }
   if(key==='mcq') renderMCQ(); if(key==='tf') renderTF();
   if(key==='ess' && window.renderEssays) window.renderEssays();
   if(key==='prob' && window.renderProblems) window.renderProblems();
@@ -1190,6 +1190,14 @@ function qCard(q,kind){
   }
   return html+'</div>';
 }
+function updateScore(kind){
+  var arr = kind==='mcq'?window.MCQ:window.TF;
+  var sc = $(kind==='mcq'?'#mcqScore':'#tfScore'); if(!sc) return;
+  var testing = S.mode[kind]==='end';
+  var allDone = arr.every(function(q){ var st=S.ans[kind+'-'+q.n]; return st && st.pick!==undefined && st.pick!==null; });
+  var anyGraded = arr.some(function(q){ var st=S.ans[kind+'-'+q.n]; return st && st.graded; });
+  sc.innerHTML = (allDone || (testing && anyGraded)) ? scoreBox(kind) : '';
+}
 function bindQuiz(root,kind){
   root.addEventListener('click',function(e){
     var opt = e.target.closest('.opt'); if(!opt) return;
@@ -1214,6 +1222,7 @@ function bindQuiz(root,kind){
       opt.classList.add('sel');
       autoCheck(kind);
     }
+    updateScore(kind);
   });
 }
 function reRenderCard(card,kind,q){
@@ -1270,11 +1279,11 @@ function renderMCQ(afterGrade){
   root.innerHTML = html;
   var sc = $('#mcqScore');
   var anyGraded = window.MCQ.some(function(q){ var st=S.ans['mcq-'+q.n]; return st && st.graded; });
-  sc.innerHTML = (testing && anyGraded) ? scoreBox('mcq') : '';
+  var allDone = window.MCQ.every(function(q){ var st=S.ans['mcq-'+q.n]; return st && st.pick!==undefined && st.pick!==null; });
+  sc.innerHTML = (allDone || (testing && anyGraded)) ? scoreBox('mcq') : '';
   $('#mcqEndBar').hidden = false;
   $('#mcqCheckBtn').hidden = !testing || (anyGraded && window.MCQ.every(function(q){var st=S.ans['mcq-'+q.n]; return st&&st.graded;}));
   refreshStars();
-  if(afterGrade && sc.innerHTML) sc.scrollIntoView({behavior:'smooth',block:'center'});
 }
 function renderTF(afterGrade){
   var root = $('#tfList'); if(!root) return;
@@ -1282,11 +1291,11 @@ function renderTF(afterGrade){
   root.innerHTML = window.TF.map(function(q){ return qCard(q,'tf'); }).join('');
   var sc = $('#tfScore');
   var anyGraded = window.TF.some(function(q){ var st=S.ans['tf-'+q.n]; return st && st.graded; });
-  sc.innerHTML = (testing && anyGraded) ? scoreBox('tf') : '';
+  var allDone = window.TF.every(function(q){ var st=S.ans['tf-'+q.n]; return st && st.pick!==undefined && st.pick!==null; });
+  sc.innerHTML = (allDone || (testing && anyGraded)) ? scoreBox('tf') : '';
   $('#tfEndBar').hidden = false;
   $('#tfCheckBtn').hidden = !testing || (anyGraded && window.TF.every(function(q){var st=S.ans['tf-'+q.n]; return st&&st.graded;}));
   refreshStars();
-  if(afterGrade && sc.innerHTML) sc.scrollIntoView({behavior:'smooth',block:'center'});
 }
 window.FI = {S:S,u:u,t:t,ico:ico,$:$,$$:$$,esc:esc,toast:toast,num:num,close:close,save:save,
   modeHtml:modeHtml,setMode:setMode,refreshStars:refreshStars,
@@ -1349,7 +1358,8 @@ function renderEssays(){
   $('#essEndBar').hidden = false;
   $('#essCheckBtn').hidden = S.mode.ess!=='end';
   F.refreshStars();
-  $('#essScore').innerHTML = S.mode.ess==='end' ? essayScore() : '';
+  var allGraded = window.ESSAYS.every(function(e){ var st=S.ans['ess-'+e.n]; return st && st.graded; });
+  $('#essScore').innerHTML = allGraded ? essayScore() : '';
 }
 function essayScore(){
   var tot=0, sum=0;
@@ -1362,6 +1372,17 @@ function essayScore(){
   return '<div class="score-box"><div><b>'+u('score')+':</b> <span class="big">'+pct+'%</span></div>'+
     '<div class="bar"><i style="width:'+pct+'%"></i></div><div class="small muted">'+u('essScore')+' — '+tot+' / '+window.ESSAYS.length+'</div></div>';
 }
+function autoGradeEssays(){
+  var all = window.ESSAYS.every(function(e){ var st=essState(e.n); return st.txt && st.txt.trim()!==''; });
+  if(!all) return;
+  window.ESSAYS.forEach(function(e){
+    var st = essState(e.n); st.graded = true; S.ans['ess-'+e.n]=st;
+    var box = $('[data-essres="'+e.n+'"]');
+    if(box) box.innerHTML = coverageHtml(coverage(e, st.txt), u('essScore'));
+  });
+  F.save();
+  var sc = $('#essScore'); if(sc) sc.innerHTML = essayScore();
+}
 function bindEssays(){
   var root = $('#essList'); if(!root) return;
   root.addEventListener('input',function(e){
@@ -1369,6 +1390,7 @@ function bindEssays(){
     var n = ta.dataset.ess, st = essState(n);
     st.txt = ta.value; if(S.mode.ess!=='end') st.graded = false;
     S.ans['ess-'+n]=st; F.save();
+    clearTimeout(window.__essT); window.__essT = setTimeout(autoGradeEssays, 1500);
   });
   root.addEventListener('click',function(e){
     var b;
@@ -1508,6 +1530,15 @@ function bindProblems(){
         checkProblem(p,true,inp);
       },420);
     }
+    /* لما كل خانات المسألة تتملى، التصحيح الكامل يشتغل لوحده وتظهر النتيجة */
+    clearTimeout(window['__p'+id]);
+    window['__p'+id] = setTimeout(function(){
+      var cardNow = $('[data-pid="'+id+'"]'); if(!cardNow) return;
+      var all = $$('input[data-cell]',cardNow).every(function(x){ return x.value.trim()!==''; });
+      if(!all) return;
+      var p = window.PROBLEMS.find(function(x){return x.id===id;});
+      if(p) checkProblem(p,false,null);
+    }, 900);
   });
   root.addEventListener('click',function(e){
     var b;
@@ -1761,6 +1792,9 @@ document.addEventListener('DOMContentLoaded',function(){
   spyInit();
   if('serviceWorker' in navigator){ window.addEventListener('load',function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); }); }
 });
+  window.renderEssays = renderEssays;
+  window.renderProblems = renderProblems;
+  window.autoGradeEssays = autoGradeEssays;
 })();
 </script>
 </body>
